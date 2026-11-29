@@ -5,6 +5,7 @@ import worker,{taskRequest,generateDue,advanceDay,localDay,localMidnight} from "
 const sqlite=new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys=ON");
 sqlite.exec(readFileSync(new URL("./0001_tasks.sql",import.meta.url),"utf8"));
+sqlite.exec(readFileSync(new URL("./0002_actions.sql",import.meta.url),"utf8"));
 const db={prepare(sql){return {bind(...args){return {sql,args,async first(){return sqlite.prepare(sql).get(...args)||null},async all(){return {results:sqlite.prepare(sql).all(...args)}}}}}},async batch(statements){sqlite.exec("BEGIN");try{const r=statements.map(s=>({meta:{changes:Number(sqlite.prepare(s.sql).run(...s.args).changes)}}));sqlite.exec("COMMIT");return r}catch(e){sqlite.exec("ROLLBACK");throw e}}};
 const json=(x,status=200)=>Response.json(x,{status});
 async function call(method,path,input,origin="https://vegassidekick.com"){
@@ -114,3 +115,16 @@ assert.ok(briefing.briefing.events.some(x=>x.event_type==="created"&&x.period===
 assert.ok(briefing.briefing.changes.length);
 assert.ok(Array.isArray(briefing.briefing.upcoming));
 console.log("Daily briefing and priority ranking tests passed");
+
+const [as,ar]=await call("POST","/actions",{title:"Check proposed change",department:"shows",priority:2,finding:"Possible issue",proposal:"Verify source first"});
+assert.equal(as,201);const aid=ar.action.id;
+assert.equal((await call("GET","/actions"))[1].actions.length,1);
+assert.equal((await call("PATCH","/actions/"+aid,{revision:1,status:"completed",note:"not approved"}))[0],400);
+assert.equal((await call("PATCH","/actions/"+aid,{revision:1,status:"approved"}))[0],200);
+assert.equal((await call("PATCH","/actions/"+aid,{revision:1,status:"rejected"}))[0],409);
+assert.equal((await call("PATCH","/actions/"+aid,{revision:2,status:"completed"}))[0],400);
+assert.equal((await call("PATCH","/actions/"+aid,{revision:2,status:"completed",note:"Verified independently"}))[0],200);
+assert.equal((await call("GET","/actions?status=completed"))[1].actions.length,1);
+assert.equal((await call("DELETE","/actions/"+aid))[0],405);
+assert.equal((await call("GET","/activity?q=Check proposed change"))[1].activity.length,3);
+console.log("Action Center review lifecycle tests passed");

@@ -57,6 +57,7 @@ async function body(request){
 export async function taskRequest(request,db,actor,json){
  const url=new URL(request.url),path=url.pathname,method=request.method;
  const match=path.match(/^\/hub\/api\/tasks\/([^/]+)(\/activity)?$/);
+ if(path==="/hub/api/actions"||path.startsWith("/hub/api/actions/"))return actionRequest(request,db,actor,json);
  if(path==="/hub/api/dashboard")return dashboardRequest(request,db,json);
  if(path==="/hub/api/activity")return activityRequest(request,db,json);
  if(path==="/hub/api/recurrences"||path.startsWith("/hub/api/recurrences/"))return recurrenceRequest(request,db,actor,json);
@@ -298,4 +299,42 @@ export function localMidnight(day){
  const fmt=new Intl.DateTimeFormat("en-US",{timeZone:recurrenceZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
  for(let i=0;i<3;i++){const p=Object.fromEntries(fmt.formatToParts(new Date(guess)).map(x=>[x.type,x.value]));guess+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)}
  return new Date(guess).toISOString();
+}
+
+async function actionRequest(request,db,actor,json){
+ const path=new URL(request.url).pathname,method=request.method,q=(sql,...args)=>db.prepare(sql).bind(...args);
+ const match=path.match(/^\/hub\/api\/actions\/([^/]+)$/);
+ const stateSet=new Set(["pending","approved","rejected","deferred","completed"]);
+ try{
+ if(method==="GET"&&path==="/hub/api/actions"){
+ const p=new URL(request.url).searchParams,status=p.get("status")||"pending",limit=Number(p.get("limit")||50),offset=Number(p.get("offset")||0);
+ if((status!=="all"&&!stateSet.has(status))||!Number.isInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0)throw new InputError("Invalid filters");
+ const rows=await q("SELECT * FROM action_items"+(status==="all"?"":" WHERE status=?")+" ORDER BY priority,created_at DESC,id DESC LIMIT ? OFFSET ?",...(status==="all"?[]:[status]),limit+1,offset).all();
+ return json({actions:rows.results.slice(0,limit),has_more:rows.results.length>limit});
+ }
+ if(method==="POST"&&path==="/hub/api/actions"){
+ const x=await body(request);
+ if(!x||typeof x!=="object"||Array.isArray(x)||Object.keys(x).some(k=>!["title","department","priority","finding","proposal","evidence"].includes(k)))throw new InputError("Invalid action fields");
+ for(const k of ["title","finding","proposal"])if(typeof x[k]!=="string"||!x[k].trim()||x[k].length>(k==="title"?200:10000))throw new InputError("Invalid "+k);
+ if(!departments.has(x.department)||!Number.isInteger(x.priority)||x.priority<1||x.priority>4||typeof(x.evidence??"")!=="string"||(x.evidence??"").length>10000)throw new InputError("Invalid action details");
+ const id=crypto.randomUUID(),now=new Date().toISOString(),detail={action_id:id,title:x.title.trim(),status:"pending",finding:x.finding,proposal:x.proposal,evidence:x.evidence??""};
+ await db.batch([q("INSERT INTO action_items(id,title,department,priority,finding,proposal,evidence,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",id,x.title.trim(),x.department,x.priority,x.finding,x.proposal,x.evidence??"",now,now),q("INSERT INTO activity(id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) VALUES(?,?,?,?,?,?,?,?)",crypto.randomUUID(),x.department,"action_created","manual",actor,x.priority,JSON.stringify(detail),now)]);
+ return json({action:await q("SELECT * FROM action_items WHERE id=?",id).first()},201);
+ }
+ if(method==="PATCH"&&match&&uuid.test(match[1])){
+ const x=await body(request);
+ if(!x||Array.isArray(x)||typeof x!=="object"||Object.keys(x).some(k=>!["revision","status","note"].includes(k))||!Number.isSafeInteger(x.revision)||!stateSet.has(x.status)||typeof(x.note??"")!=="string"||(x.note??"").length>10000)throw new InputError("Invalid decision");
+ const old=await q("SELECT * FROM action_items WHERE id=?",match[1]).first();
+ if(!old)return json({error:"Not found"},404);
+ if(old.revision!==x.revision)return json({error:"Action changed; refresh before deciding"},409);
+ const allowed={pending:["approved","rejected","deferred"],deferred:["pending","approved","rejected"],approved:["completed","pending"],rejected:["pending"],completed:[]};
+ if(!allowed[old.status].includes(x.status))throw new InputError("Invalid status transition");
+ if(x.status==="completed"&&!(x.note??"").trim())throw new InputError("Completion requires evidence or verification notes");
+ const now=new Date().toISOString(),note=(x.note??"").trim(),detail=JSON.stringify({action_id:old.id,title:old.title,before:{status:old.status},after:{status:x.status},verification:x.status==="completed"?note:null,note,revision:old.revision+1});
+ const r=await db.batch([q("INSERT INTO activity(id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) SELECT ?,department,?,'manual',?,priority,?,? FROM action_items WHERE id=? AND revision=?",crypto.randomUUID(),"action_"+x.status,actor,detail,now,old.id,old.revision),q("UPDATE action_items SET status=?,decision_note=?,updated_at=?,revision=revision+1 WHERE id=? AND revision=?",x.status,note,now,old.id,old.revision)]);
+ if(r[1].meta.changes!==1)return json({error:"Action changed; refresh before deciding"},409);
+ return json({action:await q("SELECT * FROM action_items WHERE id=?",old.id).first()});
+ }
+ return json({error:"Method not allowed"},405);
+ }catch(e){if(e instanceof InputError)return json({error:e.message},400);if(/no such table: action_items/.test(String(e)))return json({error:"Action Center database setup pending"},503);return json({error:"Could not process action"},500)}
 }
