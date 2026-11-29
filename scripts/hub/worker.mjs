@@ -281,9 +281,21 @@ async function dashboardRequest(request,db,json){
  const urgent=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND priority=1 ORDER BY coalesce(due_on,'9999'),created_at,id LIMIT 50").all();
  const overdue=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND due_on<? AND priority<>1 ORDER BY priority,due_on,created_at,id LIMIT 10",today).all();
  const todayTasks=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND due_on=? AND priority<>1 ORDER BY priority,created_at,id LIMIT 10",today).all();
- const focus=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND priority<>1 AND (due_on IS NULL OR due_on>?) AND status IN ('todo','in_progress') ORDER BY priority,coalesce(due_on,'9999'),created_at,id LIMIT 5",today).all();
+ const focus=await q("SELECT "+columns+", CASE WHEN due_on<? THEN 'overdue' WHEN due_on=? THEN 'due_today' WHEN due_on<=? THEN 'upcoming' WHEN status='in_progress' THEN 'in_progress' ELSE 'priority' END AS reason FROM tasks WHERE "+open+" AND status IN ('todo','in_progress') ORDER BY CASE WHEN priority=1 THEN 0 WHEN due_on<? THEN 1 WHEN due_on=? THEN 2 WHEN due_on<=? THEN 3 ELSE 4 END,priority,coalesce(due_on,'9999'),CASE WHEN status='in_progress' THEN 0 ELSE 1 END,created_at,id LIMIT 5",today,today,advanceDay(today,"daily",3),today,today,advanceDay(today,"daily",3)).all();
  const departments=await q("SELECT department,count(*) AS open,sum(priority=1) AS critical FROM tasks WHERE "+open+" GROUP BY department ORDER BY department").all();
  const recent=await q("SELECT a.id,a.event_type,a.actor_type,a.created_at,a.department,a.detail_json,t.title AS task_title,p.title AS project_title FROM activity a LEFT JOIN tasks t ON a.task_id=t.id LEFT JOIN projects p ON a.project_id=p.id ORDER BY a.created_at DESC,a.id DESC LIMIT 5").all();
- return json({today,counts,urgent:urgent.results,overdue:overdue.results,today_tasks:todayTasks.results,focus:focus.results,departments:departments.results,recent:recent.results});
+ const midnight=localMidnight(today),yesterday=new Date(today+"T00:00:00Z");yesterday.setUTCDate(yesterday.getUTCDate()-1);
+ const since=localMidnight(yesterday.toISOString().slice(0,10));
+ const events=await q("SELECT CASE WHEN created_at>=? THEN 'today' ELSE 'yesterday' END AS period,event_type,count(*) AS total FROM activity WHERE created_at>=? GROUP BY period,event_type",midnight,since).all();
+ const changes=await q("SELECT a.event_type,a.actor_type,a.created_at,a.department,a.detail_json,t.title AS task_title,p.title AS project_title FROM activity a LEFT JOIN tasks t ON a.task_id=t.id LEFT JOIN projects p ON p.id=a.project_id WHERE a.created_at>=? ORDER BY a.created_at DESC,a.id DESC LIMIT 10",since).all();
+ const upcoming=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND due_on>? AND due_on<=? ORDER BY due_on,priority,id LIMIT 10",today,advanceDay(today,"daily",7)).all();
+ return json({today,briefing:{since,events:events.results,changes:changes.results,upcoming:upcoming.results},counts,urgent:urgent.results,overdue:overdue.results,today_tasks:todayTasks.results,focus:focus.results,departments:departments.results,recent:recent.results});
  }catch{return json({error:"Could not load dashboard"},500)}
+}
+
+export function localMidnight(day){
+ const target=Date.parse(day+"T00:00:00Z");let guess=target;
+ const fmt=new Intl.DateTimeFormat("en-US",{timeZone:recurrenceZone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+ for(let i=0;i<3;i++){const p=Object.fromEntries(fmt.formatToParts(new Date(guess)).map(x=>[x.type,x.value]));guess+=target-Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)}
+ return new Date(guess).toISOString();
 }

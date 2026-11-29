@@ -1,7 +1,7 @@
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import worker,{taskRequest,generateDue,advanceDay,localDay} from "./worker.mjs";
+import worker,{taskRequest,generateDue,advanceDay,localDay,localMidnight} from "./worker.mjs";
 const sqlite=new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys=ON");
 sqlite.exec(readFileSync(new URL("./0001_tasks.sql",import.meta.url),"utf8"));
@@ -104,3 +104,13 @@ assert.ok(!dash.today_tasks.some(x=>x.id===criticalTask.task.id));
 assert.equal((await call("POST","/dashboard",{}))[0],405);
 assert.equal((await worker.fetch(new Request("https://vegassidekick.com/hub/api/dashboard"),{ACCESS_TEAM_DOMAIN:"test.cloudflareaccess.com",ACCESS_AUD:"test",DB:db})).status,401);
 console.log("Operational dashboard tests passed");
+
+assert.equal(localMidnight("2026-11-29"),"2026-11-29T08:00:00.000Z");
+assert.equal(localMidnight("2026-07-01"),"2026-07-01T07:00:00.000Z");
+const briefing=(await call("GET","/dashboard"))[1];
+assert.equal(briefing.focus[0].id,criticalTask.task.id);
+assert.equal(briefing.focus[0].reason,"due_today");
+assert.ok(briefing.briefing.events.some(x=>x.event_type==="created"&&x.period==="today"));
+assert.ok(briefing.briefing.changes.length);
+assert.ok(Array.isArray(briefing.briefing.upcoming));
+console.log("Daily briefing and priority ranking tests passed");
