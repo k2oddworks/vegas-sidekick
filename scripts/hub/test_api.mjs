@@ -67,3 +67,14 @@ rule=(await call("GET","/recurrences"))[1].recurrences[0];
 assert.equal((await call("POST","/recurrences/"+rid+"/skip",{expected:rule}))[1].recurrence.next_due_on,"2026-12-03");
 assert.equal((await call("POST","/recurrences",{title:"Invalid",department:"shows",frequency:"daily",next_due_on:"2026-02-30"}))[0],400);
 console.log("Recurrence scheduling tests passed");
+
+const today=localDay();
+const [scheduledStatus,scheduledRule]=await call("POST","/recurrences",{title:"Scheduled test",department:"shows",frequency:"daily",next_due_on:today});
+assert.equal(scheduledStatus,201);
+await worker.scheduled({scheduledTime:Date.now(),cron:"0 * * * *"},{DB:db});
+await worker.scheduled({scheduledTime:Date.now(),cron:"0 * * * *"},{DB:db});
+const generated=sqlite.prepare("SELECT * FROM tasks WHERE recurrence_id=?").all(scheduledRule.recurrence.id);
+assert.equal(generated.length,1);
+assert.equal(generated[0].source,"automation");
+assert.equal(sqlite.prepare("SELECT actor_id FROM activity WHERE task_id=?").get(generated[0].id).actor_id,"hub-scheduler");
+console.log("Scheduled handler smoke tests passed");

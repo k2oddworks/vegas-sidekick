@@ -1,4 +1,9 @@
 export default {
+ async scheduled(controller,env){
+ const result=await generateDue(env.DB,localDay(),"hub-scheduler");
+ console.log("Hub recurrence scheduler",JSON.stringify(result));
+ if(result.conflicts)throw new Error("Recurrence scheduling conflicts; retry on next run");
+ },
  async fetch(request, env) {
  const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
  try {
@@ -180,7 +185,7 @@ async function updateRule(db,q,r,next,actor,event){
 }
 export async function generateDue(db,today=localDay(),actor="hub-scheduler"){
  const q=(sql,...args)=>db.prepare(sql).bind(...args);
- const rows=await q("SELECT * FROM recurrence_rules WHERE paused=0 AND next_due_on<=? ORDER BY next_due_on,id LIMIT 100",today).all();
+ const rows=await q("SELECT * FROM recurrence_rules WHERE paused=0 AND next_due_on<=? ORDER BY EXISTS(SELECT 1 FROM tasks t WHERE t.recurrence_id=recurrence_rules.id AND t.status<>'completed' AND t.archived_at IS NULL),next_due_on,id LIMIT 100",today).all();
  let created=0,blocked=0,conflicts=0;
  for(const r of rows.results){
  const id=crypto.randomUUID(),now=new Date().toISOString(),next=nextAfter(r,today);
