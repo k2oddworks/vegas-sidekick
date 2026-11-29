@@ -52,6 +52,7 @@ async function body(request){
 export async function taskRequest(request,db,actor,json){
  const url=new URL(request.url),path=url.pathname,method=request.method;
  const match=path.match(/^\/hub\/api\/tasks\/([^/]+)(\/activity)?$/);
+ if(path==="/hub/api/recurrences"||path.startsWith("/hub/api/recurrences/"))return recurrenceRequest(request,db,actor,json);
  if(path==="/hub/api/projects"||path.startsWith("/hub/api/projects/"))return projectRequest(request,db,actor,json);
  if(path!=="/hub/api/tasks"&&!match)return json({error:"Not found"},404);
  if(match&&!uuid.test(match[1]))return json({error:"Not found"},404);
@@ -89,6 +90,7 @@ export async function taskRequest(request,db,actor,json){
  await checkHierarchy(q,t,old);
  const changed=fields.filter(k=>t[k]!==old[k]);
  if(!changed.length)return json({task:old});
+ if(old.recurrence_id&&old.status==="completed"&&t.status!=="completed"&&await q("SELECT id FROM tasks WHERE recurrence_id=? AND status<>\'completed\' AND archived_at IS NULL AND id<>?",old.recurrence_id,old.id).first())return json({error:"Another occurrence is already open"},409);
  const completing=t.status==="completed"&&old.status!=="completed",reopening=t.status!=="completed"&&old.status==="completed";
  const completedAt=t.status==="completed"?(old.completed_at||now):null,completedBy=t.status==="completed"?(old.completed_by||actor):null;
  const event=completing?"completed":reopening?"reopened":"updated";
@@ -101,7 +103,7 @@ export async function taskRequest(request,db,actor,json){
  return json({task:{...old,...Object.fromEntries(fields.map(k=>[k,t[k]])),completed_at:completedAt,completed_by:completedBy,updated_at:now,revision:old.revision+1}});
  }
  return json({error:"Method not allowed"},405);
- }catch(e){if(e instanceof InputError)return json({error:e.message},400);if(/Invalid parent task or project|Cannot invalidate child tasks/.test(String(e)))return json({error:"Task hierarchy changed; refresh before editing"},409);return json({error:"Request failed"},500);}
+ }catch(e){if(e instanceof InputError)return json({error:e.message},400);if(/UNIQUE constraint failed: tasks.recurrence_id/.test(String(e)))return json({error:"Another occurrence is already open"},409);if(/Invalid parent task or project|Cannot invalidate child tasks/.test(String(e)))return json({error:"Task hierarchy changed; refresh before editing"},409);return json({error:"Request failed"},500);}
 }
 
 async function checkHierarchy(q,t,old){
@@ -128,6 +130,113 @@ async function projectRequest(request,db,actor,json){
  const id=crypto.randomUUID(),now=new Date().toISOString();
  await db.batch([q("INSERT INTO projects(id,title,description,department,created_at,updated_at) VALUES(?,?,?,?,?,?)",id,t.title.trim(),t.description??"",t.department,now,now),q("INSERT INTO activity(id,project_id,department,event_type,actor_type,actor_id,detail_json,created_at) VALUES(?,?,?,?,?,?,?,?)",crypto.randomUUID(),id,t.department,"project_created","manual",actor,JSON.stringify({title:t.title.trim()}),now)]);
  return json({project:await q("SELECT * FROM projects WHERE id=?",id).first()},201);
+ }
+ return json({error:"Method not allowed"},405);
+ }catch(e){if(e instanceof InputError)return json({error:e.message},400);return json({error:"Request failed"},500);}
+}
+
+const recurrenceZone="America/Los_Angeles";
+const frequencies=new Set(["daily","weekly","monthly"]);
+export function localDay(now=new Date()){
+ const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:recurrenceZone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now).map(x=>[x.type,x.value]));
+ return p.year+"-"+p.month+"-"+p.day;
+}
+function validDay(s){
+ if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s)||s<"2000-01-01"||s>"2099-12-31")return false;
+ const d=new Date(s+"T00:00:00Z");return Number.isFinite(+d)&&d.toISOString().slice(0,10)===s;
+}
+export function advanceDay(day,frequency,interval=1){
+ const d=new Date(day+"T00:00:00Z");
+ if(frequency==="monthly"){
+ const n=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+interval);
+ const last=new Date(d);last.setUTCMonth(last.getUTCMonth()+1,0);
+ d.setUTCDate(Math.min(n,last.getUTCDate()));
+ }else d.setUTCDate(d.getUTCDate()+interval*(frequency==="weekly"?7:1));
+ return d.toISOString().slice(0,10);
+}
+function nextAfter(rule,today){
+ let next=rule.next_due_on;
+ while(next<=today)next=advanceDay(next,rule.frequency,rule.interval_count);
+ return next;
+}
+const ruleFields=["title","department","priority","frequency","interval_count","next_due_on","paused"];
+function validateRule(input,old){
+ if(!input||typeof input!=="object"||Array.isArray(input)||Object.keys(input).some(k=>!ruleFields.includes(k)&&!(old&&k==="expected")))throw new InputError("Invalid recurrence fields");
+ const r={...(old||{priority:3,interval_count:1,paused:0}),...input};
+ if(typeof r.title!=="string"||!r.title.trim()||r.title.trim().length>200||!departments.has(r.department)||!frequencies.has(r.frequency)||!Number.isInteger(r.priority)||r.priority<1||r.priority>4||!Number.isInteger(r.interval_count)||r.interval_count<1||r.interval_count>365||![0,1].includes(r.paused)||!validDay(r.next_due_on))throw new InputError("Invalid recurrence details");
+ r.title=r.title.trim();return r;
+}
+// Compare all editable fields to prevent stale edits and scheduler races.
+const ruleWhere="id=? AND title=? AND department=? AND priority=? AND frequency=? AND interval_count=? AND next_due_on=? AND paused=?";
+const ruleArgs=r=>[r.id,...ruleFields.map(k=>r[k])];
+function ruleSnapshot(r){return Object.fromEntries(ruleFields.map(k=>[k,r[k]]))}
+async function updateRule(db,q,r,next,actor,event){
+ const now=new Date().toISOString();
+ const result=await db.batch([
+ q("INSERT INTO activity(id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) SELECT ?,department,?,?,?,?,?,? FROM recurrence_rules WHERE "+ruleWhere,crypto.randomUUID(),event,"manual",actor,r.priority,JSON.stringify({recurrence_id:r.id,before:ruleSnapshot(r),after:ruleSnapshot(next)}),now,...ruleArgs(r)),
+ q("UPDATE recurrence_rules SET title=?,department=?,priority=?,frequency=?,interval_count=?,next_due_on=?,paused=? WHERE "+ruleWhere,...ruleFields.map(k=>next[k]),...ruleArgs(r))
+ ]);
+ return result[1].meta.changes===1;
+}
+export async function generateDue(db,today=localDay(),actor="hub-scheduler"){
+ const q=(sql,...args)=>db.prepare(sql).bind(...args);
+ const rows=await q("SELECT * FROM recurrence_rules WHERE paused=0 AND next_due_on<=? ORDER BY next_due_on,id LIMIT 100",today).all();
+ let created=0,blocked=0,conflicts=0;
+ for(const r of rows.results){
+ const id=crypto.randomUUID(),now=new Date().toISOString(),next=nextAfter(r,today);
+ // Only advance after inserting an occurrence; unfinished work retains its original due date.
+ const result=await db.batch([
+ q("INSERT INTO tasks(id,title,department,priority,status,source,recurrence_id,occurrence_on,due_on,created_at,updated_at) SELECT ?,title,department,priority,'todo','automation',id,next_due_on,next_due_on,?,? FROM recurrence_rules WHERE "+ruleWhere+" AND NOT EXISTS(SELECT 1 FROM tasks WHERE recurrence_id=? AND (occurrence_on=? OR (status<>'completed' AND archived_at IS NULL)))",id,now,now,...ruleArgs(r),r.id,r.next_due_on),
+ q("INSERT INTO activity(id,task_id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) SELECT ?,id,department,'created','automation',?,priority,?,? FROM tasks WHERE id=?",crypto.randomUUID(),actor,JSON.stringify({recurrence_id:r.id,occurrence_on:r.next_due_on,next_due_on:next,revision:1,status:"todo"}),now,id),
+ q("UPDATE recurrence_rules SET next_due_on=? WHERE "+ruleWhere+" AND EXISTS(SELECT 1 FROM tasks WHERE id=?)",next,...ruleArgs(r),id)
+ ]);
+ if(result[0].meta.changes===1)created++;else if(await q("SELECT id FROM tasks WHERE recurrence_id=? AND status<>'completed' AND archived_at IS NULL",r.id).first())blocked++;else{
+ // A manually rescheduled date may already have a historical occurrence.
+ const existing=await q("SELECT id FROM tasks WHERE recurrence_id=? AND occurrence_on=?",r.id,r.next_due_on).first();
+ if(existing){
+ const res=await db.batch([
+ q("INSERT INTO activity(id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) SELECT ?,department,'recurrence_already_recorded','automation',?,priority,?,? FROM recurrence_rules WHERE "+ruleWhere,crypto.randomUUID(),actor,JSON.stringify({recurrence_id:r.id,occurrence_on:r.next_due_on,next_due_on:next}),now,...ruleArgs(r)),
+ q("UPDATE recurrence_rules SET next_due_on=? WHERE "+ruleWhere,next,...ruleArgs(r))
+ ]);if(res[1].meta.changes!==1)conflicts++;
+ }else conflicts++;
+ }
+ }
+ return {created,blocked,conflicts,examined:rows.results.length};
+}
+async function recurrenceRequest(request,db,actor,json){
+ const path=new URL(request.url).pathname,method=request.method;
+ const q=(sql,...args)=>db.prepare(sql).bind(...args);
+ const match=path.match(/^\/hub\/api\/recurrences\/([^/]+)(\/skip)?$/);
+ try{
+ if(method==="GET"&&path==="/hub/api/recurrences"){
+ const url=new URL(request.url),limit=Number(url.searchParams.get("limit")||100),offset=Number(url.searchParams.get("offset")||0);
+ if(!Number.isInteger(limit)||limit<1||limit>200||!Number.isSafeInteger(offset)||offset<0)return json({error:"Invalid pagination"},400);
+ const rows=await q("SELECT r.*, (SELECT id FROM tasks t WHERE t.recurrence_id=r.id AND t.status<>'completed' AND t.archived_at IS NULL LIMIT 1) AS open_task_id FROM recurrence_rules r ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?",limit,offset).all();
+ return json({recurrences:rows.results,limit,offset,today:localDay()});
+ }
+ if(method==="POST"&&path==="/hub/api/recurrences/run"){
+ const input=await body(request);if(!input||Array.isArray(input)||typeof input!=="object"||Object.keys(input).length)throw new InputError("Expected empty object");
+ return json(await generateDue(db,localDay(),actor));
+ }
+ if(method==="POST"&&path==="/hub/api/recurrences"){
+ const r=validateRule(await body(request)),id=crypto.randomUUID(),now=new Date().toISOString();
+ await db.batch([
+ q("INSERT INTO recurrence_rules(id,title,department,priority,frequency,interval_count,next_due_on,paused,timezone,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",id,...ruleFields.map(k=>r[k]),recurrenceZone,now),
+ q("INSERT INTO activity(id,department,event_type,actor_type,actor_id,importance,detail_json,created_at) VALUES(?,?,?,?,?,?,?,?)",crypto.randomUUID(),r.department,"recurrence_created","manual",actor,r.priority,JSON.stringify({recurrence_id:id,after:ruleSnapshot(r)}),now)
+ ]);
+ return json({recurrence:await q("SELECT * FROM recurrence_rules WHERE id=?",id).first()},201);
+ }
+ if(match&&uuid.test(match[1])&&((method==="PATCH"&&!match[2])||(method==="POST"&&match[2]))){
+ const input=await body(request),old=await q("SELECT * FROM recurrence_rules WHERE id=?",match[1]).first();
+ if(!old)return json({error:"Not found"},404);
+ if(!input||!input.expected||ruleFields.some(k=>input.expected[k]!==old[k]))return json({error:"Schedule changed; refresh before editing"},409);
+ let next,event;
+ if(match[2]){
+ if(Object.keys(input).some(k=>k!=="expected"))throw new InputError("Unsupported field");
+ next={...old,next_due_on:advanceDay(old.next_due_on,old.frequency,old.interval_count)};event="recurrence_skipped";
+ }else{next=validateRule(input,old);event="recurrence_updated";}
+ if(!await updateRule(db,q,old,next,actor,event))return json({error:"Schedule changed; refresh before editing"},409);
+ return json({recurrence:await q("SELECT * FROM recurrence_rules WHERE id=?",old.id).first()});
  }
  return json({error:"Method not allowed"},405);
  }catch(e){if(e instanceof InputError)return json({error:e.message},400);return json({error:"Request failed"},500);}

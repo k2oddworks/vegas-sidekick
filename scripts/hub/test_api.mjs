@@ -1,7 +1,7 @@
 import {DatabaseSync} from "node:sqlite";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-import worker,{taskRequest} from "./worker.mjs";
+import worker,{taskRequest,generateDue,advanceDay,localDay} from "./worker.mjs";
 const sqlite=new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys=ON");
 sqlite.exec(readFileSync(new URL("./0001_tasks.sql",import.meta.url),"utf8"));
@@ -43,3 +43,27 @@ assert.equal((await call("PATCH","/tasks/"+child,{revision:1,parent_task_id:null
 assert.equal((await call("PATCH","/tasks/"+id,{revision:3,project_id:pid}))[0],200);
 assert.equal((await call("GET","/tasks/"+id))[1].task.project_id,pid);
 console.log("Project and subtask tests passed");
+
+assert.equal(advanceDay("2028-01-31","monthly"),"2028-02-29");
+assert.equal(advanceDay("2027-01-31","monthly"),"2027-02-28");
+assert.equal(advanceDay("2026-12-31","weekly"),"2027-01-07");
+assert.equal(localDay(new Date("2026-11-29T07:00:00Z")),"2026-11-28");
+const [rs,rr]=await call("POST","/recurrences",{title:"Daily audit",department:"shows",frequency:"daily",next_due_on:"2026-11-25"});
+assert.equal(rs,201);const rid=rr.recurrence.id;
+assert.equal((await generateDue(db,"2026-11-29")).created,1);
+assert.equal((await generateDue(db,"2026-11-29")).created,0);
+assert.equal((await generateDue(db,"2026-11-30")).blocked,1);
+const first=sqlite.prepare("SELECT * FROM tasks WHERE recurrence_id=?").get(rid);
+assert.equal(first.due_on,"2026-11-25");assert.equal(first.source,"automation");
+assert.equal((await call("PATCH","/tasks/"+first.id,{revision:1,status:"completed"}))[0],200);
+assert.equal((await generateDue(db,"2026-12-01")).created,1);
+assert.equal((await call("PATCH","/tasks/"+first.id,{revision:2,status:"todo"}))[0],409);
+let rule=(await call("GET","/recurrences"))[1].recurrences[0];
+assert.equal(rule.next_due_on,"2026-12-02");
+assert.equal((await call("PATCH","/recurrences/"+rid,{expected:rule,paused:1}))[0],200);
+assert.equal((await generateDue(db,"2026-12-03")).examined,0);
+assert.equal((await call("PATCH","/recurrences/"+rid,{expected:rule,paused:0}))[0],409);
+rule=(await call("GET","/recurrences"))[1].recurrences[0];
+assert.equal((await call("POST","/recurrences/"+rid+"/skip",{expected:rule}))[1].recurrence.next_due_on,"2026-12-03");
+assert.equal((await call("POST","/recurrences",{title:"Invalid",department:"shows",frequency:"daily",next_due_on:"2026-02-30"}))[0],400);
+console.log("Recurrence scheduling tests passed");
