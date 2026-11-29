@@ -27,6 +27,7 @@ html[data-theme="light"]{color-scheme:light;--bg:#f5f6f2;--panel:#fff;--line:#d6
 #recurrence-panel{padding:16px}#recurrence-form{border-top:1px solid var(--line);padding-top:16px;margin:16px 0}#recurrence-form .empty-toggle{display:flex;align-items:center}#recurrence-form .empty-toggle input{width:20px;min-height:20px;height:20px;flex:none}.recurrence-due{color:var(--amber);font-weight:700}#recurrence-open{width:100%}#recurrence-panel button:disabled{opacity:.55}
 #recurrence-panel .task-actions .primary{background:var(--brand-lime);color:#111;border:0}#recurrence-panel .task-actions .primary:focus-visible{outline-color:var(--lime)}
 #activity-filters .primary{background:var(--brand-lime);color:#111}#activity-list details{margin-top:10px}#activity-list summary{cursor:pointer;min-height:44px;padding:10px 0}#activity-list .activity-detail{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin:6px 0}#activity-more{width:100%}
+.dashboard-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.dashboard-metric{padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.dashboard-metric strong{display:block;font-size:30px;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.dashboard-metric.alert strong{color:var(--amber)}.dashboard-critical{border-color:var(--amber)}.dashboard-row{padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.dashboard-row strong{display:block;margin-bottom:4px}.dashboard-row .small{margin:3px 0}.dashboard-row:first-child{border-top:0}.dashboard-dept{display:flex;justify-content:space-between;gap:12px;align-items:center}.dashboard-dept span:last-child{flex:none}.dashboard-row a{display:inline-flex;min-height:44px;align-items:center;color:var(--lime);font-size:13px}#home .primary{background:var(--brand-lime);color:#111}@media(min-width:760px){.dashboard-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -35,16 +36,18 @@ html[data-theme="light"]{color-scheme:light;--bg:#f5f6f2;--panel:#fff;--line:#d6
 <header class="header"><div class="brand"><div class="mark" aria-hidden="true">VS</div><div><div class="wordmark">VEGAS <span>SIDEKICK</span></div><div class="small">HUB / INTERNAL OPERATIONS</div></div></div><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg></button></header>
 <main id="main" class="content">
 <section id="home" class="view" tabindex="-1" aria-labelledby="home-title">
-<div class="label date" id="date"></div><h1 id="home-title">Your workspace.</h1><p>One place to manage Vegas Sidekick.</p>
-<div class="panel"><div class="status"><span class="dot"></span> Application foundation</div><h2>Getting the Hub ready</h2><p>The operational tools will appear here as they become available. Open Tasks to manage work. Use non-sensitive test tasks until the remaining security checks are complete.</p><ol class="steps">
-<li><span class="stepmark done" aria-hidden="true">✓</span>Private access<span class="small">Basic access tested</span></li>
-<li><span class="stepmark done" aria-hidden="true">✓</span>Application shell<span class="small">Built</span></li>
-<li><span class="stepmark done" aria-hidden="true">✓</span>App installation<span class="small">Tested</span></li>
-<li><span class="stepmark done" aria-hidden="true">✓</span>Secure storage<span class="small">Connected</span></li>
-<li><span class="stepmark current" aria-hidden="true">5</span>Task management<span class="small">Pilot</span></li>
-</ol></div>
-<div class="small footer-note">Vegas Sidekick Hub · Task management pilot</div>
-</section>
+<div class="label date" id="date"></div><h1 id="home-title">Command Center</h1><p>Your operational workload, in one place.</p>
+<div class="task-actions"><button type="button" class="action" id="dashboard-refresh">Refresh</button><a class="action primary" href="#tasks">Open tasks</a></div>
+<p id="dashboard-message" role="status" aria-live="polite"></p>
+<div id="dashboard-content" hidden>
+<div class="dashboard-metrics" id="dashboard-metrics"></div>
+<section class="panel dashboard-critical" id="dashboard-critical" hidden><h2>Critical priorities</h2><div id="dashboard-urgent"></div></section>
+<section class="panel"><h2>Overdue</h2><div id="dashboard-overdue"></div></section>
+<section class="panel"><h2>Due today</h2><div id="dashboard-today"></div></section>
+<section class="panel"><h2>Next up</h2><p class="small">Open to-do and in-progress tasks, ordered by priority and due date.</p><div id="dashboard-focus"></div></section>
+<section class="panel"><h2>Departments</h2><div id="dashboard-departments"></div></section>
+<section class="panel"><h2>Recent activity</h2><div id="dashboard-recent"></div><a class="action" href="#activity">View full history</a></section>
+</div><p class="small footer-note">Internal pilot · Use non-sensitive test data until remaining security checks are complete.</p></section>
 <section id="tasks" class="view" tabindex="-1" aria-labelledby="tasks-title" hidden>
 <div class="label date">Operations</div><h1 id="tasks-title">Tasks</h1>
 <p>Manage your workload across Vegas Sidekick.</p>
@@ -94,11 +97,12 @@ function syncTheme(){const light=document.documentElement.dataset.theme==='light
 toggle.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('vs-hub-theme',next)}catch(e){}syncTheme()});syncTheme();
 document.getElementById('date').textContent=new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'America/Los_Angeles'}).format(new Date());
 const buttons=[...document.querySelectorAll('[data-view]')];
-function showView(focus){const name=['settings','tasks','activity'].includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const id of ['home','tasks','activity','settings'])document.getElementById(id).hidden=id!==name;for(const b of buttons){if(b.dataset.view===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(name==='tasks')window.dispatchEvent(new Event('hub-tasks-open'));if(name==='activity')window.dispatchEvent(new Event('hub-activity-open'));if(focus){window.scrollTo(0,0);document.getElementById(name).focus({preventScroll:true})}}
+function showView(focus){const name=['settings','tasks','activity'].includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const id of ['home','tasks','activity','settings'])document.getElementById(id).hidden=id!==name;for(const b of buttons){if(b.dataset.view===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}if(name==='home')window.dispatchEvent(new Event('hub-dashboard-open'));if(name==='tasks')window.dispatchEvent(new Event('hub-tasks-open'));if(name==='activity')window.dispatchEvent(new Event('hub-activity-open'));if(focus){window.scrollTo(0,0);document.getElementById(name).focus({preventScroll:true})}}
 for(const b of buttons)b.addEventListener('click',()=>{location.hash=b.dataset.view;if(location.hash==='#'+b.dataset.view)showView(true)});
 window.addEventListener('hashchange',()=>showView(true));showView(false);
 </script>
 <script src="/hub/tasks.js?v=5" defer></script>
 <script src="/hub/recurrences.js?v=1" defer></script>
 <script src="/hub/activity.js?v=1" defer></script>
+<script src="/hub/dashboard.js?v=1" defer></script>
 </body></html>

@@ -57,6 +57,7 @@ async function body(request){
 export async function taskRequest(request,db,actor,json){
  const url=new URL(request.url),path=url.pathname,method=request.method;
  const match=path.match(/^\/hub\/api\/tasks\/([^/]+)(\/activity)?$/);
+ if(path==="/hub/api/dashboard")return dashboardRequest(request,db,json);
  if(path==="/hub/api/activity")return activityRequest(request,db,json);
  if(path==="/hub/api/recurrences"||path.startsWith("/hub/api/recurrences/"))return recurrenceRequest(request,db,actor,json);
  if(path==="/hub/api/projects"||path.startsWith("/hub/api/projects/"))return projectRequest(request,db,actor,json);
@@ -268,4 +269,21 @@ async function activityRequest(request,db,json){
  const rows=await db.prepare("SELECT a.*,t.title AS task_title,p.title AS project_title FROM activity a LEFT JOIN tasks t ON t.id=a.task_id LEFT JOIN projects p ON p.id=a.project_id"+(clauses.length?" WHERE "+clauses.join(" AND "):"")+" ORDER BY a.created_at DESC,a.id DESC LIMIT ? OFFSET ?").bind(...args,limit+1,offset).all();
  return json({activity:rows.results.slice(0,limit),has_more:rows.results.length>limit,offset,limit});
  }catch{return json({error:"Could not load activity"},500)}
+}
+
+async function dashboardRequest(request,db,json){
+ if(request.method!=="GET")return json({error:"Method not allowed"},405);
+ const today=localDay(),q=(sql,...args)=>db.prepare(sql).bind(...args);
+ const open="archived_at IS NULL AND status<>'completed'";
+ try{
+ const counts=await q("SELECT count(*) AS open,coalesce(sum(priority=1),0) AS critical,coalesce(sum(due_on<?),0) AS overdue,coalesce(sum(due_on=?),0) AS due_today,coalesce(sum(status='awaiting'),0) AS awaiting,coalesce(sum(status='verification'),0) AS verification FROM tasks WHERE "+open,today,today).first();
+ const columns="id,title,department,priority,status,due_on";
+ const urgent=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND priority=1 ORDER BY coalesce(due_on,'9999'),created_at,id LIMIT 50").all();
+ const overdue=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND due_on<? AND priority<>1 ORDER BY priority,due_on,created_at,id LIMIT 10",today).all();
+ const todayTasks=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND due_on=? AND priority<>1 ORDER BY priority,created_at,id LIMIT 10",today).all();
+ const focus=await q("SELECT "+columns+" FROM tasks WHERE "+open+" AND priority<>1 AND (due_on IS NULL OR due_on>?) AND status IN ('todo','in_progress') ORDER BY priority,coalesce(due_on,'9999'),created_at,id LIMIT 5",today).all();
+ const departments=await q("SELECT department,count(*) AS open,sum(priority=1) AS critical FROM tasks WHERE "+open+" GROUP BY department ORDER BY department").all();
+ const recent=await q("SELECT a.id,a.event_type,a.actor_type,a.created_at,a.department,a.detail_json,t.title AS task_title,p.title AS project_title FROM activity a LEFT JOIN tasks t ON a.task_id=t.id LEFT JOIN projects p ON a.project_id=p.id ORDER BY a.created_at DESC,a.id DESC LIMIT 5").all();
+ return json({today,counts,urgent:urgent.results,overdue:overdue.results,today_tasks:todayTasks.results,focus:focus.results,departments:departments.results,recent:recent.results});
+ }catch{return json({error:"Could not load dashboard"},500)}
 }

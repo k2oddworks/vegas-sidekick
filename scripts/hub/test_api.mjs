@@ -89,3 +89,18 @@ assert.equal((await call("GET","/activity?from=invalid"))[0],400);
 assert.equal((await call("POST","/activity",{}))[0],405);
 assert.equal((await worker.fetch(new Request("https://vegassidekick.com/hub/api/activity"),{ACCESS_TEAM_DOMAIN:"test.cloudflareaccess.com",ACCESS_AUD:"test",DB:db})).status,401);
 console.log("Central activity history tests passed");
+
+const [ds,dd]=await call("GET","/dashboard");
+assert.equal(ds,200);
+assert.equal(dd.today,localDay());
+assert.equal(dd.counts.open,sqlite.prepare("SELECT count(*) AS n FROM tasks WHERE archived_at IS NULL AND status<>'completed'").get().n);
+assert.ok(dd.today_tasks.some(x=>x.id===generated[0].id));
+assert.ok(dd.recent.length);
+const [criticalStatus,criticalTask]=await call("POST","/tasks",{title:"Critical dashboard test",department:"shows",priority:1,due_on:localDay()});
+assert.equal(criticalStatus,201);
+const dash=(await call("GET","/dashboard"))[1];
+assert.ok(dash.urgent.some(x=>x.id===criticalTask.task.id));
+assert.ok(!dash.today_tasks.some(x=>x.id===criticalTask.task.id));
+assert.equal((await call("POST","/dashboard",{}))[0],405);
+assert.equal((await worker.fetch(new Request("https://vegassidekick.com/hub/api/dashboard"),{ACCESS_TEAM_DOMAIN:"test.cloudflareaccess.com",ACCESS_AUD:"test",DB:db})).status,401);
+console.log("Operational dashboard tests passed");
