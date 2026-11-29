@@ -78,3 +78,14 @@ assert.equal(generated.length,1);
 assert.equal(generated[0].source,"automation");
 assert.equal(sqlite.prepare("SELECT actor_id FROM activity WHERE task_id=?").get(generated[0].id).actor_id,"hub-scheduler");
 console.log("Scheduled handler smoke tests passed");
+
+const [activityStatus,activityResult]=await call("GET","/activity?department=shows&limit=2");
+assert.equal(activityStatus,200);assert.equal(activityResult.activity.length,2);assert.equal(activityResult.has_more,true);
+const automation=(await call("GET","/activity?source=automation"))[1].activity;
+assert.ok(automation.length);assert.ok(automation.every(a=>a.actor_type==="automation"));
+assert.ok((await call("GET","/activity?q=Audit"))[1].activity.some(a=>a.task_title==="Audit"));
+assert.equal((await call("GET","/activity?department=invalid"))[0],400);
+assert.equal((await call("GET","/activity?from=invalid"))[0],400);
+assert.equal((await call("POST","/activity",{}))[0],405);
+assert.equal((await worker.fetch(new Request("https://vegassidekick.com/hub/api/activity"),{ACCESS_TEAM_DOMAIN:"test.cloudflareaccess.com",ACCESS_AUD:"test",DB:db})).status,401);
+console.log("Central activity history tests passed");

@@ -57,6 +57,7 @@ async function body(request){
 export async function taskRequest(request,db,actor,json){
  const url=new URL(request.url),path=url.pathname,method=request.method;
  const match=path.match(/^\/hub\/api\/tasks\/([^/]+)(\/activity)?$/);
+ if(path==="/hub/api/activity")return activityRequest(request,db,json);
  if(path==="/hub/api/recurrences"||path.startsWith("/hub/api/recurrences/"))return recurrenceRequest(request,db,actor,json);
  if(path==="/hub/api/projects"||path.startsWith("/hub/api/projects/"))return projectRequest(request,db,actor,json);
  if(path!=="/hub/api/tasks"&&!match)return json({error:"Not found"},404);
@@ -245,4 +246,26 @@ async function recurrenceRequest(request,db,actor,json){
  }
  return json({error:"Method not allowed"},405);
  }catch(e){if(e instanceof InputError)return json({error:e.message},400);return json({error:"Request failed"},500);}
+}
+
+async function activityRequest(request,db,json){
+ if(request.method!=="GET")return json({error:"Method not allowed"},405);
+ const p=new URL(request.url).searchParams,limit=Number(p.get("limit")||50),offset=Number(p.get("offset")||0);
+ if(!Number.isInteger(limit)||limit<1||limit>100||!Number.isSafeInteger(offset)||offset<0)return json({error:"Invalid pagination"},400);
+ const clauses=[],args=[];
+ const add=(sql,value)=>{clauses.push(sql);args.push(value)};
+ const department=p.get("department"),source=p.get("source"),importance=p.get("importance"),from=p.get("from"),to=p.get("to"),search=p.get("q")?.trim();
+ if(department){if(!departments.has(department))return json({error:"Invalid department"},400);add("a.department=?",department)}
+ if(source){if(!["manual","chatgpt","automation"].includes(source))return json({error:"Invalid source"},400);add("a.actor_type=?",source)}
+ if(importance){if(!["1","2","3","4"].includes(importance))return json({error:"Invalid importance"},400);add("a.importance=?",Number(importance))}
+ // Date bounds are UTC instants supplied by the client.
+ const instant=s=>typeof s==="string"&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
+ if(from){if(!instant(from))return json({error:"Invalid start date"},400);add("a.created_at>=?",from)}
+ if(to){if(!instant(to))return json({error:"Invalid end date"},400);add("a.created_at<?",to)}
+ if(from&&to&&from>=to)return json({error:"Invalid date range"},400);
+ if(search){if(search.length>200)return json({error:"Search too long"},400);add("instr(lower(coalesce(t.title,'')||' '||coalesce(p.title,'')||' '||a.event_type||' '||a.detail_json),lower(?))>0",search)}
+ try{
+ const rows=await db.prepare("SELECT a.*,t.title AS task_title,p.title AS project_title FROM activity a LEFT JOIN tasks t ON t.id=a.task_id LEFT JOIN projects p ON p.id=a.project_id"+(clauses.length?" WHERE "+clauses.join(" AND "):"")+" ORDER BY a.created_at DESC,a.id DESC LIMIT ? OFFSET ?").bind(...args,limit+1,offset).all();
+ return json({activity:rows.results.slice(0,limit),has_more:rows.results.length>limit,offset,limit});
+ }catch{return json({error:"Could not load activity"},500)}
 }
