@@ -1,8 +1,61 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-24",
+  "updated_on": "2026-11-29",
   "source": "Vegas Sidekick Show Database",
   "records": [
+    {
+      "slug": "aussie-heat",
+      "name": "Aussie Heat",
+      "category": "adult",
+      "status": "active",
+      "our_price": 65,
+      "regular_price": null,
+      "runtime_minutes": 90,
+      "age_summary": "18+",
+      "venue": "Rio Hotel & Casino",
+      "showroom": "The Venue at Masquerade Village",
+      "schedule_summary": "Thu, Fri, Sat · 9 PM",
+      "ticket_url": "https://spotlight.vegas/shows/adult/aussie-heat/ref/vegassidekick",
+      "official_trailer": "",
+      "page_path": "/shows/adult/aussie-heat/",
+      "verified_on": "2026-11-29",
+      "freshness_label": "November 2026",
+      "verification": "verified_spotlight",
+      "notes": "Spotlight lists tickets from $65. Rio and show operator corroborate venue and regular show details.",
+      "spotlight": {
+        "name": "Aussie Heat",
+        "our_price": 65,
+        "regular_price": null,
+        "location": "The Venue at Masquerade Village · Rio Hotel & Casino",
+        "runtime_minutes": 90,
+        "age_rule": "All guests must be 18 years of age or older.",
+        "schedule_days": {
+          "Thursday": [
+            "9 PM"
+          ],
+          "Friday": [
+            "9 PM"
+          ],
+          "Saturday": [
+            "9 PM"
+          ]
+        },
+        "schedule_summary": "Thu, Fri, Sat · 9 PM",
+        "schedule_variable": false,
+        "schedule_raw": [
+          "Thursday - 9:00pm",
+          "Friday - 9:00pm",
+          "Saturday - 9:00pm"
+        ],
+        "spotlight_url": "https://spotlight.vegas/shows/adult/aussie-heat/",
+        "affiliate_url": "https://spotlight.vegas/shows/adult/aussie-heat/ref/vegassidekick",
+        "age_label": "18+"
+      },
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-11-29"
+    },
     {
       "slug": "absinthe",
       "name": "Absinthe",
