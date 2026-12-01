@@ -4,6 +4,67 @@
   "source": "Vegas Sidekick Show Database",
   "records": [
     {
+      "slug": "eddie-griffin",
+      "name": "Eddie Griffin",
+      "category": "comedy",
+      "status": "active",
+      "our_price": 87,
+      "regular_price": 120,
+      "runtime_minutes": 75,
+      "age_summary": "18+",
+      "venue": "Planet Hollywood",
+      "showroom": "Saxe Theater",
+      "schedule_summary": "Mon, Tue, Wed, Fri, Sat · 8:30 PM",
+      "ticket_url": "https://spotlight.vegas/shows/comedy/eddie-griffin/ref/vegassidekick",
+      "official_trailer": "https://www.youtube.com/watch?v=YqmSuyzIRUc",
+      "page_path": "/shows/comedy/eddie-griffin/",
+      "verified_on": "2026-11-30",
+      "freshness_label": "November 2026",
+      "verification": "verified_spotlight",
+      "notes": "75+ minutes. Photo ID required for box-office pickup. Phone-free performance.",
+      "spotlight": {
+        "name": "Eddie Griffin",
+        "our_price": 87,
+        "regular_price": 120,
+        "location": "Saxe Theater · Planet Hollywood",
+        "runtime_minutes": 75,
+        "age_rule": "All guests must be 18 years of age or older.",
+        "schedule_days": {
+          "Monday": [
+            "8:30 PM"
+          ],
+          "Tuesday": [
+            "8:30 PM"
+          ],
+          "Wednesday": [
+            "8:30 PM"
+          ],
+          "Friday": [
+            "8:30 PM"
+          ],
+          "Saturday": [
+            "8:30 PM"
+          ]
+        },
+        "schedule_summary": "Mon, Tue, Wed, Fri, Sat · 8:30 PM",
+        "schedule_variable": false,
+        "schedule_raw": [
+          "Monday - 8:30pm",
+          "Tuesday - 8:30pm",
+          "Wednesday - 8:30pm",
+          "Friday - 8:30pm",
+          "Saturday - 8:30pm"
+        ],
+        "spotlight_url": "https://spotlight.vegas/shows/comedy/eddie-griffin/",
+        "affiliate_url": "https://spotlight.vegas/shows/comedy/eddie-griffin/ref/vegassidekick",
+        "age_label": "18+"
+      },
+      "savings_amount": 33,
+      "savings_percent": 28,
+      "is_deal": true,
+      "price_source_last_checked_on": "2026-11-30"
+    },
+    {
       "slug": "aussie-heat",
       "name": "Aussie Heat",
       "category": "adult",
