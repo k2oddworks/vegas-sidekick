@@ -1,0 +1,15 @@
+.saxe-griffin-guide{display:grid;grid-template-columns:minmax(0,32rem) minmax(0,1fr);gap:1.25rem;align-items:start;margin-top:1.25rem}
+.saxe-griffin-map{position:relative;width:100%;max-width:32rem}
+.saxe-griffin-map img{display:block;width:100%;height:auto;border-radius:16px}
+.saxe-griffin-hit{display:none;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.saxe-griffin-guide.vs-seat-unified .saxe-griffin-hit{display:block}
+.saxe-griffin-guide.vs-seat-unified .saxe-griffin-hit.is-active{background:rgba(255,255,255,.45)}
+.saxe-griffin-tiers{display:grid;gap:.65rem}
+.saxe-griffin-tier{padding:.7rem .85rem;border:1px solid #e2d9eb;border-left:4px solid var(--tier-color);border-radius:10px;background:#fff}
+.saxe-griffin-tier button{width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.saxe-griffin-tier button:focus-visible{outline:2px solid #6d28d9;outline-offset:2px;border-radius:4px}
+.saxe-griffin-tier:has(button.is-active){border-color:var(--tier-color)}
+.saxe-griffin-guide.vs-seat-unified .saxe-griffin-tier-label{display:none}
+.saxe-griffin-tier p{margin:.2rem 0 0;font-size:.88rem;line-height:1.5}
+.saxe-griffin-tiers .cta{justify-self:start}
+@media(max-width:700px){.saxe-griffin-guide{grid-template-columns:minmax(0,1fr)}}
