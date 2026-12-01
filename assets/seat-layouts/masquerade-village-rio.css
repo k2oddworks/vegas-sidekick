@@ -1,0 +1,15 @@
+.rio-seat-guide{display:grid;grid-template-columns:minmax(0,32rem) minmax(0,1fr);gap:1.25rem;align-items:start;margin-top:1.25rem}
+.rio-seat-map{position:relative;width:100%;max-width:32rem}
+.rio-seat-map img{display:block;width:100%;height:auto;border-radius:16px}
+.rio-seat-hit{display:none;position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+.rio-seat-guide.vs-seat-unified .rio-seat-hit{display:block}
+.rio-seat-guide.vs-seat-unified .rio-seat-hit.is-active{outline:2px solid #fff;outline-offset:-2px}
+.rio-seat-tiers{display:grid;gap:.65rem}
+.rio-seat-tier{padding:.7rem .85rem;border:1px solid #e2d9eb;border-left:4px solid var(--tier-color);border-radius:10px;background:#fff}
+.rio-seat-tier button{width:100%;min-height:44px;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;text-align:left;cursor:pointer}
+.rio-seat-tier button:focus-visible{outline:2px solid #6d28d9;outline-offset:2px;border-radius:4px}
+.rio-seat-tier:has(button.is-active){border-color:var(--tier-color)}
+.rio-seat-guide.vs-seat-unified .rio-seat-tier-label{display:none}
+.rio-seat-tier p{margin:.2rem 0 0;font-size:.88rem;line-height:1.5}
+.rio-seat-tiers .cta{justify-self:start}
+@media(max-width:700px){.rio-seat-guide{grid-template-columns:minmax(0,1fr)}}
