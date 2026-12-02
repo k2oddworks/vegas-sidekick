@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-11-29",
+  "updated_on": "2026-12-02",
   "source": "Vegas Sidekick Show Database",
   "records": [
     {
@@ -69,7 +69,7 @@
       "name": "Aussie Heat",
       "category": "adult",
       "status": "active",
-      "our_price": 65,
+      "our_price": 71,
       "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "18+",
@@ -82,10 +82,10 @@
       "verified_on": "2026-11-29",
       "freshness_label": "November 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight lists tickets from $65. Rio and show operator corroborate venue and regular show details.",
+      "notes": "Spotlight lists tickets from $71. Rio and show operator corroborate venue and regular show details.",
       "spotlight": {
         "name": "Aussie Heat",
-        "our_price": 65,
+        "our_price": 71,
         "regular_price": null,
         "location": "The Venue at Masquerade Village · Rio Hotel & Casino",
         "runtime_minutes": 90,
@@ -115,7 +115,7 @@
       "savings_amount": null,
       "savings_percent": null,
       "is_deal": false,
-      "price_source_last_checked_on": "2026-11-29"
+      "price_source_last_checked_on": "2026-12-02"
     },
     {
       "slug": "absinthe",
@@ -3130,8 +3130,8 @@
       "name": "Shin Lim: LIMITLESS",
       "category": "magic",
       "status": "active",
-      "our_price": 67,
-      "regular_price": 102,
+      "our_price": 74,
+      "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "4+",
       "venue": "Palazzo Theatre - Palazzo Hotel",
@@ -3146,8 +3146,8 @@
       "notes": "Official Venetian age policy: ages 4+; site owner reconfirmed November 10, 2026. Spotlight text conflicts; use venue age rule.",
       "spotlight": {
         "name": "Shin Lim Las Vegas",
-        "our_price": 67,
-        "regular_price": 102,
+        "our_price": 74,
+        "regular_price": null,
         "location": "Palazzo Theatre - Palazzo Hotel",
         "runtime_minutes": 90,
         "age_rule": "No children ages 4 and under",
@@ -3183,10 +3183,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/magic/shin-lim/ref/vegassidekick",
         "age_label": "4+"
       },
-      "savings_amount": 35,
-      "savings_percent": 34,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-02"
     },
     {
       "slug": "sinatra-live",
