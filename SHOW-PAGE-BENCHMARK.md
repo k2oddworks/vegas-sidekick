@@ -31,9 +31,9 @@ Preferred active-show flow:
 3. Seamless ticker
 4. Sticky section navigation
 5. What is [Show]? descriptive overview
-6. Quick Take
-7. Showtimes / booking module
-8. Photos
+6. Photos
+7. Quick Take
+8. Showtimes / booking module
 9. Official trailer when a verified video exists
 10. Seat Guide when useful
 11. FAQ
@@ -43,9 +43,9 @@ Preferred active-show flow:
 15. Final ticket CTA
 16. Mobile sticky ticket bar
 
-The buyer journey is intentional: **What is this? → Is it for me? → Can I go? → What does it look like? → Where should I sit? → Buy.** The descriptive overview explains the entertainment product before Quick Take makes a decision-oriented recommendation. The full **Find your showtime** module belongs immediately after Quick Take so a customer with strong purchase intent can answer the practical availability question without reading half the page first.
+The buyer journey is intentional: **What is this? → What does it look like? → Is it for me? → Can I go? → Where should I sit? → Buy.** The descriptive overview explains the entertainment product before Quick Take makes a decision-oriented recommendation. The full **Find your showtime** module belongs immediately after Quick Take so a customer with strong purchase intent can answer the practical availability question without reading half the page first.
 
-Optional sections simply collapse out. A page without a verified trailer should move directly from Photos to Seat Guide, for example. Do not add sections just because a template has room for them. Empty-calorie UI is worse than a shorter page.
+Optional sections simply collapse out. A page without a verified trailer should move directly from Showtimes to Seat Guide, for example. Do not add sections just because a template has room for them. Empty-calorie UI is worse than a shorter page.
 
 ---
 
@@ -393,7 +393,7 @@ Preserve useful `alt` text on the original on-page images.
 
 ## 12a. Official video component
 
-When a verified official YouTube trailer exists, use the shared Vegas Sidekick video component rather than a one-off iframe or custom click handler. In the standard flow, place it **after Photos and before Seat Guide**.
+When a verified official YouTube trailer exists, use the shared Vegas Sidekick video component rather than a one-off iframe or custom click handler. In the standard flow, place it **after Showtimes and before Seat Guide**.
 
 - Assets: `assets/show-video.css` and `assets/show-video.js`.
 - Standard markup uses `.vs-video-shell` containing `.vs-video[data-youtube-id]`, a thumbnail image and `.vs-video-play`.

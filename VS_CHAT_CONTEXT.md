@@ -129,9 +129,9 @@ Current canonical show pages generally use:
 3. Ticker
 4. Sticky section navigation
 5. What is [Show]? descriptive overview
-6. Quick Take + compact Good Fit
-7. Showtimes / booking module
-8. Photos
+6. Photos
+7. Quick Take + compact Good Fit
+8. Showtimes / booking module
 9. Official trailer when verified
 10. Interactive seat guide where useful
 11. FAQ
