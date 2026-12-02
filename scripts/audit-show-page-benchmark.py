@@ -85,9 +85,9 @@ def main():
         photos = position(text, "photos")
 
         if min(about, quick, showtimes, photos) >= 0:
-            if not (about < quick < showtimes < photos):
+            if not (about < photos < quick < showtimes):
                 issues.append(
-                    f"{rel}: buyer journey order must be about → quick → showtimes → photos"
+                    f"{rel}: buyer journey order must be about → photos → quick → showtimes"
                 )
 
         if not EVENT_TYPE.search(text):
