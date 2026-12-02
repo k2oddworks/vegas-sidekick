@@ -937,3 +937,8 @@ Vegas Sidekick's recurring **Good to Know** social series is governed by `GOOD-T
 
 The social series is separate from the optional **Good to know** information card used on show pages. The shared name does not change show-page rules: only use that page card when there is a genuinely useful buyer fact.
 
+
+
+## Location-first quick facts — approved December 2, 2026
+
+Every active show page uses the approved Mat Franco location treatment: a solid Sidekick lime (#C6F22E) hero property pill with dark text and a decorative location pin (`chip chip-location`), followed by five quick facts (`wrap facts-grid facts-with-location`). Location comes first, then starting price, start time(s), runtime and age guidance. Use the short recognizable property name, with the actual theater/showroom as secondary text (`fact fact-location`); for standalone venues use the venue name and a verified address or useful secondary detail. Preserve all existing factual qualifications. Desktop uses five columns with a pale-lime location cell; mobile at 800px and below uses a full-width lime location row followed by a 2×2 grid. Reuse `assets/show-canonical.css?v=8` or its current successor, not per-page styles. Do not add location to the sticky purchase bar. Mat Franco is the visual reference for this component; Nathan Burton remains the overall benchmark. Closed pages are excluded.
