@@ -165,3 +165,25 @@
 .show-share-icon{font-size:.95rem;line-height:1}
 @media(max-width:800px){.show-share-wrap{margin-top:13px}.show-share{padding:9px 12px;font-size:.74rem}}
 @media(prefers-reduced-motion:reduce){.show-share{transition:none}}
+
+/* Location-first quick facts — opt-in pilot; other show pages are unchanged. */
+.chip.chip-location{display:inline-flex;align-items:center;gap:6px;background:#C6F22E;color:#182400;border-color:#C6F22E;font-weight:800}
+.chip-location svg,.fact-location svg{width:1em;height:1em;flex:none;vertical-align:-.12em}
+.facts-grid.facts-with-location{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.facts-with-location .fact{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:20px 8px}
+.facts-with-location .fact strong{font-size:clamp(1.05rem,2.4vw,2.15rem);line-height:1.2;overflow-wrap:anywhere}
+.facts-with-location .fact span{line-height:1.3}
+.facts-with-location .fact-location{background:#F4F9E5}
+.facts-with-location .fact-location strong{color:#426000;display:flex;align-items:center;justify-content:center;gap:6px}
+.facts-with-location .fact-location small{font-size:.75rem;font-weight:600;line-height:1.3;color:#35451a}
+@media(max-width:800px){
+  .facts-grid.facts-with-location{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;max-width:none;width:100%}
+  .facts-with-location .fact{padding:15px 8px;border:0;border-bottom:1px solid var(--line)}
+  .facts-with-location .fact:nth-child(2),.facts-with-location .fact:nth-child(4){border-right:1px solid var(--line)}
+  .facts-with-location .fact strong{font-size:clamp(1.3rem,5.5vw,1.85rem);white-space:normal}
+  .facts-with-location .fact span{font-size:.65rem}
+  .facts-with-location .fact-location{grid-column:1/-1;background:#C6F22E;padding:14px 12px;gap:4px}
+  .facts-with-location .fact-location strong{color:#182400;font-size:1.35rem}
+  .facts-with-location .fact-location small{font-size:.82rem}
+  .facts-with-location .fact:nth-last-child(-n+2){border-bottom:0}
+}
