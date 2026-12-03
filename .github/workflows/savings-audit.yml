@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - 'data/show-database.json'
+      - 'components/search-data.js'
+      - 'scripts/audit-search-prices.py'
+      - '.github/workflows/savings-audit.yml'
       - 'shows/**'
       - 'assets/show-savings.css'
       - 'assets/catalog-savings.css'
@@ -23,6 +26,13 @@ permissions:
   contents: read
 
 jobs:
+  search-price-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit every active search entry against the Show Database
+        run: python3 scripts/audit-search-prices.py
+
   savings-system:
     runs-on: ubuntu-latest
     steps:
