@@ -3,7 +3,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Vegas Sidekick — https://vegassidekick.com/sidekick-index/headliners-residencies/",
-  "verified_on": "2026-11-10",
+  "verified_on": "2026-12-03",
   "city": "Las Vegas",
   "state": "NV",
   "venues": [
@@ -1153,13 +1153,19 @@
         "2027-01-15",
         "2027-01-16",
         "2027-01-22",
-        "2027-01-23"
+        "2027-01-23",
+        "2027-03-26",
+        "2027-03-27"
       ],
       "sources": [
         "https://www.sphereentertainmentco.com/eagles-live-in-concert-at-sphere-due-to-demand-more-shows-added-2/",
         "https://www.thesphere.com/shows/eagles",
-        "https://eagles.com/blogs/news/eagles-at-sphere-january-8"
-      ]
+        "https://eagles.com/blogs/news/eagles-at-sphere-january-8",
+        "https://eagles.com/blogs/news/eagles-live-in-concert-at-sphere-5",
+        "https://www.ticketmaster.com/eagles-live-at-sphere-las-vegas-nevada-03-26-2027/event/1700654C9E598994",
+        "https://www.ticketmaster.com/eagles-live-at-sphere-las-vegas-nevada-03-27-2027/event/1700654C9E6089A2"
+      ],
+      "notes": "March 26 and 27, 2027 at 8:30 PM Las Vegas time. Artist presale Dec. 9, 2026 at 10 AM PT; general on-sale Dec. 11 at 10 AM PT."
     },
     {
       "act": "Kill Tony",
@@ -1384,6 +1390,20 @@
       "sources": [
         "https://www.ticketmaster.com/MGM-Grand-Garden-Arena-tickets-Las-Vegas/venue/376839"
       ]
+    },
+    {
+      "act": "Journey",
+      "venue_id": "the-chelsea-cosmopolitan",
+      "type": "Headliner",
+      "official_url": "https://cosmopolitanlasvegas.mgmresorts.com/en/entertainment/journey.html",
+      "dates": [
+        "2026-12-31"
+      ],
+      "sources": [
+        "https://cosmopolitanlasvegas.mgmresorts.com/en/entertainment/journey.html",
+        "https://www.ticketmaster.com/journey-las-vegas-nevada-12-31-2026/event/17006579B06CCDF8"
+      ],
+      "notes": "New Year’s Eve: doors 8:30 PM, show 9:45 PM Las Vegas time. The venue says there is no midnight countdown."
     },
     {
       "act": "Scott Bradlee’s Postmodern Jukebox",
