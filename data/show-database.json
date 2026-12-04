@@ -733,7 +733,7 @@
       "name": "Blue Man Group",
       "category": "music",
       "status": "active",
-      "our_price": 65,
+      "our_price": 64,
       "regular_price": 74,
       "runtime_minutes": 90,
       "age_summary": "3+",
@@ -746,10 +746,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight product page from $65, regular $74 (2026-10-09).",
+      "notes": "Spotlight catalog from $64, regular $74 (2026-12-03).",
       "spotlight": {
         "name": "Blue Man Group Las Vegas",
-        "our_price": 65,
+        "our_price": 64,
         "regular_price": 74,
         "location": "Blue Man Theater - Luxor Hotel",
         "runtime_minutes": 90,
@@ -801,10 +801,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/production/blue-man-group/ref/vegassidekick",
         "age_label": "3+"
       },
-      "savings_amount": 9,
-      "savings_percent": 12,
+      "savings_amount": 10,
+      "savings_percent": 14,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-03"
     },
     {
       "slug": "brad-garretts-comedy-club",
@@ -1925,7 +1925,7 @@
       "name": "Magic Mike Live",
       "category": "adult",
       "status": "active",
-      "our_price": 47,
+      "our_price": 58,
       "regular_price": 87,
       "runtime_minutes": 90,
       "age_summary": "All guests must be at least 18 years old to attend the show ",
@@ -1938,10 +1938,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight product page from $69, regular $87 (2026-10-09).",
+      "notes": "Spotlight catalog from $58, regular $87 (2026-12-03).",
       "spotlight": {
         "name": "Magic Mike Las Vegas",
-        "our_price": 47,
+        "our_price": 58,
         "regular_price": 87,
         "location": "MAGIC MIKE LIVE Theater - SAHARA Las Vegas",
         "runtime_minutes": 90,
@@ -1957,10 +1957,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/magic-mike-live/ref/vegassidekick",
         "age_label": "All guests must be at least 18 years old to attend the show "
       },
-      "savings_amount": 40,
-      "savings_percent": 46,
+      "savings_amount": 29,
+      "savings_percent": 33,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-03"
     },
     {
       "slug": "marc-savard-comedy-hypnosis",
