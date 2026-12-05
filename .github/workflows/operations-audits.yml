@@ -18,6 +18,9 @@ on:
       - '_headers'
       - 'assets/showtimes-booking.css'
       - 'assets/showtimes-booking.js'
+      - 'assets/catalog-savings.js'
+      - 'data/show-database.json'
+      - 'scripts/audit-catalog-discounts.cjs'
       - '_redirects'
       - 'scripts/audit-*.py'
       - '.github/workflows/operations-audits.yml'
@@ -204,6 +207,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Audit closed shows in active catalogs
         run: python3 scripts/audit-closed-show-catalog-leaks.py
+
+  catalog-discounts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test shared discount eligibility and filter
+        run: node scripts/audit-catalog-discounts.cjs
 
   catalog-js-syntax:
     runs-on: ubuntu-latest

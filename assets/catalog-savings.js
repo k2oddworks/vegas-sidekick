@@ -1,19 +1,19 @@
 /* Savings category badges are derived from verified show data, never a manual show allowlist. */
 (()=>{'use strict';
-const DEAL_MIN=5,LARGE_MIN=20,MAX_AGE_DAYS=30;let records=new Map();
+const LARGE_MIN=20,MAX_AGE_DAYS=30;let records=new Map(), minSaving=5;
 const slugOf=c=>(c.querySelector('a[href^="/shows/"]')?.getAttribute('href')||'').split('/').filter(Boolean).pop();
 const money=n=>'$'+(Number.isInteger(n)?String(n):n.toFixed(2));
-const fresh=value=>{
+const fresh=(value,now=Date.now())=>{
  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
- const stamp=Date.parse(value+'T00:00:00Z'),age=Math.floor((Date.now()-stamp)/86400000);
+ const stamp=Date.parse(value+'T00:00:00Z'),age=Math.floor((now-stamp)/86400000);
  return Number.isFinite(stamp)&&age>=0&&age<=MAX_AGE_DAYS;
 };
-const deal=r=>{
+const deal=(r,now=Date.now())=>{
  if(!r||r.status!=='active'||typeof r.our_price!=='number'||typeof r.regular_price!=='number'||!Number.isFinite(r.our_price)||!Number.isFinite(r.regular_price))return null;
  const saving=r.regular_price-r.our_price;
- if(saving<DEAL_MIN)return null;
+ if(saving<minSaving)return null;
  // Fail closed on expired large-price evidence rather than repeating stale discounts.
- if(saving>=LARGE_MIN&&!fresh(r.price_source_last_checked_on))return null;
+ if(saving>=LARGE_MIN&&!fresh(r.price_source_last_checked_on,now))return null;
  return {amount:Math.round(saving),large:saving>=LARGE_MIN,regular:r.regular_price};
 };
 const setText=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
@@ -43,9 +43,14 @@ window.vsDealsFilter=function(btn){
  cards.forEach(c=>{c.style.display=active&&c.dataset.vsDeal!=='1'?'none':'';});
  // Availability totals intentionally not shown in customer-facing catalogs.
 };
-fetch('/data/show-database.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Show Database unavailable');return r.json();}).then(db=>{
- records=new Map((db.records||[]).filter(r=>r.status==='active').map(r=>[r.slug,r]));decorate();
+const ready=fetch('/data/show-database.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Show Database unavailable');return r.json();}).then(db=>{
+ minSaving=Number.isFinite(db.deal_threshold_dollars)?db.deal_threshold_dollars:5;
+ records=new Map((db.records||[]).filter(r=>r.status==='active').map(r=>[r.slug,r]));
+ decorate();
  const grid=document.querySelector('.show-grid');
  if(grid)new MutationObserver(decorate).observe(grid,{childList:true,subtree:true});
-}).catch(()=>{/* Do not invent savings when the source data is unavailable. */});
+ return records;
+});
+window.vsCatalogSavings={ready,dealFor:slug=>deal(records.get(slug)),eligibleSlugs:()=>new Set([...records].filter(([,r])=>deal(r)).map(([slug])=>slug)),decorate};
+ready.catch(()=>{/* Do not invent savings when the source data is unavailable. */});
 })();
