@@ -192,8 +192,12 @@
     if (use2027InfoTheme) document.body.classList.add('vs-2027-info');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=1' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=1' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=3';
+    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=2' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=4';
     document.head.appendChild(theme);
+    const chrome = document.createElement('link');
+    chrome.rel = 'stylesheet';
+    chrome.href = '/assets/brand-chrome-2027.css?v=1';
+    document.head.appendChild(chrome);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';
     headingFont.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap';

@@ -50,11 +50,11 @@ if '<div class="deal-count">Current ticket discounts</div>' not in visible:
 cases = {
     "carrot-top": (62, 68, 6),
     "atomic-saloon": (100, None, None),
-    "blue-man-group": (65, 74, 9),
+    "blue-man-group": (64, 74, 10),
     "tournament-of-kings": (68, 88, 20),
     "purple-reign": (51, 95, 44),
     "wayne-newton": (66, 121, 55),
-    "magic-mike-live": (47, 87, 40),
+    "magic-mike-live": (58, 87, 29),
     "thunder-from-down-under": (49, 71, 22),
     "o": (121, None, None),
     "rupauls-drag-race-live": (74, 102, 28),

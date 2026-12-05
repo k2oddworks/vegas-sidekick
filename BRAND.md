@@ -5,11 +5,11 @@ Paste it into a fresh chat to bring it up to speed on *what we sound like and wh
 
 **Companion standards:** `AGENTS.md` governs execution and `SHOW-PAGE-BENCHMARK.md` governs current show-page UX. `CLAUDE.md` is legacy reference only. This document governs brand and editorial voice.
 
-*2027 creative identity updated November 27, 2026. Historical snapshots below retain their original dates.*
+*2027 creative identity updated December 5, 2026. Historical snapshots below retain their original dates.*
 
 ---
 
-## 2027 identity — approved creative direction (November 27, 2026)
+## 2027 identity — approved creative direction (December 5, 2026)
 
 **The Insider With a Weird Side.** Serious about entertainment information; unserious about ourselves.
 
@@ -17,49 +17,56 @@ Paste it into a fresh chat to bring it up to speed on *what we sound like and wh
 - Spike slogan: **You'll never want to do Vegas without Spike.**
 - Creative direction: bold modern surrealism with selective retro Vegas influences.
 - Use saturated color, realistic absurdity, clean composition, deadpan humor and selective nostalgia. One strong visual idea per execution.
-- The website remains a credible, functional entertainment resource. Social and advertising can be louder; do not globally recolor the website or change the established booking UI.
+- The website remains a credible, functional entertainment resource. Social and advertising can be louder; use the approved December 2026 website styling without changing booking behavior.
 - Spike is the Deadpan Insider (70%), Mysterious Celebrity (20%), Lovable Weirdo (10%). His existence is funny; he does not try to be funny. Never explain why he is a cactus. Fictional marketing scenarios are not evidence of real attendance or expertise.
 - Brand architecture: Vegas Sidekick is the information authority; Spike is the personality; Spike Television is an optional fictional creative vehicle, not a separate business.
 
-### Creative palette
-
-These are the working 2027 social/marketing color standards, adopted from the approved direction. Existing website functional tokens and category colors remain in force.
+### Creative palette — December 5, 2026 (current)
 
 | Color | Hex | Role |
 |---|---|---|
-| Electric Cyan | `#00CFE8` | Attention, profile background, large color fields |
-| Hot Magenta | `#F50080` | Brand recognition, outlines, wordmark accent |
-| Neon Lime | `#B7F000` | Selective highlights and starburst accents |
-| Midnight Navy | `#061630` | Dark backgrounds and contrast |
-| Pure White | `#FFFFFF` | Legibility and white sunglasses |
-| Warm Amber | `#FFB000` | Primary ticket purchase actions on site; unchanged |
+| Deep Midnight | `#0B0F1A` | Dark surfaces and text |
+| Sidekick Lime | `#B5D521` | Primary branded buttons and highlights |
+| Vintage Cream | `#F8EAD6` | Reading surfaces and light text |
+| Neon Magenta | `#EA087B` | Spike ornament and selective accents |
+| Warm Gold | `#FFC247` | Secondary accents and deals |
+| Vegas Amber | `#FF8A00` | Selective warm accent |
+| Cactus Green | `#267A0D` | Prices, links and selected states |
+| Slate Gray | `#6B7280` | Secondary text where contrast permits |
+| Pure White | `#FFFFFF` | Neutral surface and artwork |
 
-Palette values are design tokens, not a requirement to recolor approved raster artwork. Use navy/white for readable text; check contrast for actual text/background combinations. Avoid white text on cyan or lime and avoid relying on color alone for information.
+Use dark text on lime and gold. Preserve venue and seat-tier color semantics. The approved 2027 website theme uses lime primary ticket buttons; legacy Warm Amber #FFB000 remains the fallback outside that theme. Existing booking behavior is unchanged.
 
 ### Typography and composition
 
-- Plus Jakarta Sans 700/800: display, headlines, campaign titles. Inter 400–700: body and UI. IBM Plex Mono: optional utility labels. Cormorant Garamond italic remains limited to the existing show editorial treatment.
-- Use the supplied wordmark artwork rather than retyping or approximating it.
-- Social graphics: one dominant headline or subject; supporting text secondary; no dense copy or gratuitous glow. Keep critical content within platform-specific crop-safe areas.
-- Preserve logo aspect ratio, sufficient clear space, and readable scale. Never stretch, recolor, or add effects to approved logos.
-- Prefer the transparent pill for horizontal navigation, transparent circle for badge placements, and text-free cyan avatar at small social sizes. Preserve the dark interior of both badges.
+- Barlow Condensed 700/800 for prominent display headings; Inter for body and UI. Retain Plus Jakarta Sans for existing secondary UI, IBM Plex Mono for utility labels and Cormorant Garamond for editorial accents.
+- Use approved wordmark artwork, preserve aspect ratio and clear space.
+- Keep marketing compositions clean and crop-safe; use cream avatar as the default social identity.
 
 ### Canonical assets
 
-All paths relative to the site root; originals retained.
+All current masters live in `/images/brand/2027/`.
 
-| Asset | Path |
+| Asset | Filename |
 |---|---|
-| Header pill (transparent exterior) | `/images/brand/vegas-sidekick-pill-logo-transparent.svg` |
-| Circle badge (transparent exterior) | `/images/brand/vegas-sidekick-circle-logo-transparent.svg` |
-| Original pill | `/images/brand/vegas-sidekick-pill-logo.webp` |
-| Original circle | `/images/brand/vegas-sidekick-circle-logo.webp` |
-| Social avatar | `/images/brand/spike-profile-avatar.webp` |
-| General sharing cover | `/images/brand/vegas-sidekick-social-cover.webp` |
-| Browser favicon | `/favicon.png`, `/favicon.ico`, `/images/brand/favicons/favicon.svg` |
-| Mobile icon derivatives | `/images/brand/favicons/` |
+| Header | vegas-sidekick-logo-pill.png |
+| Badge | vegas-sidekick-logo-circle.png |
+| Stacked wordmark | vegas-sidekick-logo-stacked.png |
+| Default avatar | spike-avatar-cream.png |
+| Dark avatar | spike-avatar-midnight.png |
+| Standalone character | spike-mascot-transparent.png |
+| Flat icon | spike-icon-flat.png |
+| Detailed icon | spike-icon-detailed.png |
+| General sharing cover | vegas-sidekick-facebook-cover.png |
+| Reference sheet | brand-reference-sheet.png |
+| Browser icons | favicon-32.png, favicon-64.png, favicon-192.png, favicon.ico |
+| Apple icon | apple-touch-icon.png |
 
-Use dedicated show/news/guide artwork for relevant sharing previews. Never substitute generated event imagery for actual show photography. The public deployment and crop/contrast checks remain separate QA tasks.
+Root favicon files mirror the new set. Serve smaller derivatives where available; retain original masters. Show and article sharing art remains specific to the subject. Historical imagery remains archived.
+
+### Website implementation
+
+Approved homepage and Aussie Heat establish visual direction; Nathan Burton remains the functional show-page benchmark. Shared route-specific themes load through components/header.js. Use the shared chrome stylesheet for navigation and footer; avoid new page-local copies. Preserve booking links, structured data, seating geometry, price consistency and existing accessibility behavior.
 
 ### Scope of this standard
 
@@ -96,7 +103,7 @@ will tell you which ones are worth it and which are not.
 > Independent Las Vegas show recommendations, practical ticket guidance and practical booking context.
 > Your Vegas insider without the sales-floor nonsense.
 
-**The homepage headline:** *More Vegas. Less "how much?"*
+**The homepage headline:** *Vegas has a show for that.*
 
 **What we are not:** a coupon site, a hype machine, a review aggregator, or a
 comprehensive database. We list ~60 shows because we have something to say about ~60
@@ -258,7 +265,7 @@ section labels. Scroll-reveal `fadeUp` via `IntersectionObserver`, Ken Burns her
 sliders, `pulseGlowCta` on primary buttons. Breakpoints: 900px tablet, 480px mobile.
 Every page must honour `prefers-reduced-motion`.
 
-**The primary ticket CTA is Warm Amber (`#FFB000`) with dark text.** Pink stays a brand/highlight color, not the purchase-action color.
+**The primary ticket CTA in the approved 2027 theme is Sidekick Lime (`#B5D521`) with dark text. Legacy pages retain Warm Amber (`#FFB000`) as a fallback.** Pink stays a brand/highlight color, not the purchase-action color.
 
 ---
 

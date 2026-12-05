@@ -1,6 +1,6 @@
 # Spike — 2027 Character Bible
 
-Approved direction established November 2026. Production guidance for Vegas Sidekick marketing, social media and character artwork. Read alongside [BRAND.md](BRAND.md). This document does not authorize changes to existing logos or website layouts.
+Approved direction established November 2026; artwork refreshed December 5, 2026. Production guidance for Vegas Sidekick marketing, social media and character artwork. Read alongside [BRAND.md](BRAND.md). This document does not authorize changes to existing logos or website layouts.
 
 ## 1. Character premise
 
@@ -20,7 +20,7 @@ These are creative emphasis guidelines, not a quota for each scene.
 
 ## 2. Visual source of truth
 
-![Canonical realistic Spike avatar](images/brand/spike-profile-avatar.webp)
+![Canonical realistic Spike avatar](images/brand/2027/spike-avatar-cream.png)
 
 The realistic social avatar above is the primary appearance reference for new character artwork. Use it as an actual image reference when the generator supports one; do not rely on text alone.
 
@@ -28,10 +28,10 @@ The realistic social avatar above is the primary appearance reference for new ch
 |---|---|
 | Silhouette | Compact, rounded, vertically ribbed barrel/hedgehog cactus; not a tall saguaro, human body or flat paddle cactus |
 | Surface | Natural deep and medium greens, realistic plant texture, pale golden radial spine clusters |
-| Eyewear | Oversized white wayfarer-style frames; opaque white lenses, no visible eyes or recognizable reflected scenery. Subtle neutral material shading is acceptable in realistic images; use flat white in graphic icons |
-| Signature ornament | One offset four-point Vegas-inspired starburst near the upper left as viewed from the front; magenta with lime center in the primary realistic reference |
+| Eyewear | Oversized white wayfarer-style frames; light lenses, no visible eyes; reflections may match the approved artwork. Subtle neutral material shading is acceptable in realistic images; use flat white in graphic icons |
+| Signature ornament | Pink floral/starburst accent as shown in the approved December reference artwork |
 | Face | No mouth, eyebrows, nose, teeth or expressive human facial features |
-| Arms | Optional short rounded cactus offshoots for full-body compositions; never long human arms, hands or fingers. The canonical close-up avatar has no visible arms |
+| Arms | Optional short rounded cactus offshoots for full-body compositions; never long human arms, hands or fingers. Match the approved avatar or standalone mascot |
 | Proportions | Compact, slightly taller than wide; large eyewear across the upper-middle body; keep silhouette and eyewear consistent between shots |
 | Color | Natural cactus green first; selective lime highlights, not an entirely fluorescent plant |
 | Scale | Can vary with the fictional setting; preserve body proportions rather than implying a fixed real-world height |
@@ -42,13 +42,13 @@ Do not invent exact spine counts or physical dimensions. Match the supplied refe
 
 | Variant | Reference | Use |
 |---|---|---|
-| Realistic avatar | [spike-profile-avatar.webp](images/brand/spike-profile-avatar.webp) | Master character reference, social avatar, recommendations |
-| Social cover | [vegas-sidekick-social-cover.webp](images/brand/vegas-sidekick-social-cover.webp) | Wide brand artwork and general sharing |
-| Horizontal badge | [transparent pill](images/brand/vegas-sidekick-pill-logo-transparent.svg) | Website navigation and promotional lockups |
-| Circular badge | [transparent circle](images/brand/vegas-sidekick-circle-logo-transparent.svg) | Branded badge placements |
-| Micro icon | [favicon.svg](images/brand/favicons/favicon.svg) | Browser and small-scale interface identity |
+| Realistic avatar | [spike-profile-avatar.webp](images/brand/2027/spike-avatar-cream.png) | Master character reference, social avatar, recommendations |
+| Social cover | [vegas-sidekick-social-cover.webp](images/brand/2027/vegas-sidekick-facebook-cover.png) | Wide brand artwork and general sharing |
+| Horizontal badge | [transparent pill](images/brand/2027/vegas-sidekick-logo-pill.png) | Website navigation and promotional lockups |
+| Circular badge | [transparent circle](images/brand/2027/vegas-sidekick-logo-circle.png) | Branded badge placements |
+| Micro icon | [favicon.svg](images/brand/2027/favicon-192.png) | Browser and small-scale interface identity |
 
-Existing approved logos are fixed artwork, not anatomy references. The pill uses simplified graphics and dark lenses; the circle retains a flower and short arms. These are permitted legacy/brand-lockup exceptions, not permission to introduce those features into new realistic campaigns. The simplified favicon omits small details for legibility. Do not regenerate approved logos, stretch them or redraw their typography.
+Existing approved logos are fixed artwork. Match the December 2026 master references; do not regenerate approved logos, stretch them or redraw their typography.
 
 ## 4. Performance and personality
 
