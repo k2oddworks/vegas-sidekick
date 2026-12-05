@@ -3,11 +3,14 @@
 (function () {
   'use strict';
 
+  // Opt in only on individual show pages. Existing approved pilots retain their own styling.
+  const use2027ShowTheme = /^\/shows\/(adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/(?:index\.html)?$/.test(location.pathname + (location.pathname.endsWith('/') || location.pathname.endsWith('.html') ? '' : '/')) && !document.body.classList.contains('vs-2027');
+
   const html = `
 <nav id="vs-nav" aria-label="Primary navigation">
   <a class="vs-announce" href="/shows/deals/">&#127903;&#65039; Going to a Vegas show? <span>Check the deals first. &rarr;</span></a>
   <div class="vs-nav-row">
-    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="/images/brand/vegas-sidekick-pill-logo-transparent.svg" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
+    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027ShowTheme ? '/images/brand/2027/vegas-sidekick-logo-pill.png' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
 
     <div class="nav-desktop">
       <div class="nav-dropdown-wrap">
@@ -169,6 +172,57 @@
   const target = document.getElementById('vs-header');
   if (!target) return;
   target.innerHTML = styles + html;
+
+  if (use2027ShowTheme) {
+    document.body.classList.add('vs-2027');
+    const theme = document.createElement('link');
+    theme.rel = 'stylesheet';
+    theme.href = '/assets/show-brand-2027.css?v=1';
+    document.head.appendChild(theme);
+    const headingFont = document.createElement('link');
+    headingFont.rel = 'stylesheet';
+    headingFont.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap';
+    document.head.appendChild(headingFont);
+
+    function apply2027ShowArt() {
+      const pairs = [
+        ['.vs-footer-badge','vegas-sidekick-logo-circle.png'],
+        ['.vs-footer-spike','spike-avatar-cream.png'],
+        ['.vs-deal-spike','spike-avatar-cream.png']
+      ];
+      pairs.forEach(function(pair) {
+        const image = document.querySelector(pair[0]);
+        const src = '/images/brand/2027/' + pair[1];
+        if (image && image.getAttribute('src') !== src) image.setAttribute('src', src);
+      });
+      const tagline = document.querySelector('.vs-footer-tagline strong');
+      if (tagline && tagline.textContent !== 'Vegas has a show for that.') tagline.textContent = 'Vegas has a show for that.';
+      document.querySelectorAll('#main .take > span:first-child').forEach(function(span) {
+        if (span.textContent.trim() !== '🌵') return;
+        const img = document.createElement('img');
+        img.src = '/images/brand/2027/spike-icon-flat.png';
+        img.alt = '';
+        img.width = 100;
+        img.height = 100;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        span.replaceWith(img);
+      });
+      const final = document.querySelector('#main .final-section > .wrap, #main .final');
+      if (final && !final.querySelector('.vs-2027-slogan')) {
+        const tagline = document.createElement('p');
+        tagline.className = 'vs-2027-slogan';
+        tagline.textContent = 'Vegas has a show for that.';
+        final.appendChild(tagline);
+      }
+    }
+    apply2027ShowArt();
+    // Footer and canonical runtime can mount asynchronously. Watch child additions only.
+    const brandObserver = new MutationObserver(apply2027ShowArt);
+    brandObserver.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function() { brandObserver.disconnect(); apply2027ShowArt(); }, 15000);
+  }
+
   // The mobile announcement is part of the fixed header. Reserve its exact
   // rendered height in document flow so hero images and other content are not covered.
   const syncMobileAnnouncementHeight = function () {

@@ -1,0 +1,111 @@
+
+/* 2027 product theme. Loaded only on individual show routes by shared header. */
+body.vs-2027{--ink:#0B0F1A;--gold:#B5D521;--pink:#EA087B;--purple:#267A0D;--lav:#F8EAD6;--muted:#6B7280;--line:#ded2bd;--orange:#FF8A00;--cyan:#267A0D;background:#0B0F1A;color:#0B0F1A}
+.vs-2027 .vs-nav-row{background:#0B0F1A}
+.vs-2027 .vs-nav-row::after{background:linear-gradient(90deg,#B5D521,#FFC247)}
+.vs-2027 .hero{background:radial-gradient(ellipse at 12% 0%,#26331c 0,transparent 58%),#0B0F1A;color:#F8EAD6}
+.vs-2027 .hero-copy{padding-top:40px}
+.vs-2027 .hero h1,.vs-2027 #main h2{font-family:'Barlow Condensed','Arial Narrow','Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:-.025em;text-transform:uppercase}
+.vs-2027 .hero h1{font-size:clamp(3.8rem,8vw,7.4rem);line-height:.95;color:#F8EAD6}
+.vs-2027 .hero-dek,.vs-2027 .hero .crumbs,.vs-2027 .hero .crumbs a{color:#F8EAD6}
+.vs-2027 .hero .eyebrow,.vs-2027 .price,.vs-2027 .mobile-price{color:#B5D521}
+.vs-2027 .buybox{border:1px solid #B5D521;background:#151c22;border-radius:12px}
+.vs-2027 .price small,.vs-2027 .mobile-price small{color:#F8EAD6}
+.vs-2027 .hero-media:after{background:linear-gradient(90deg,#0B0F1A,transparent 25%);pointer-events:none}
+.vs-2027 .chip.chip-location{background:#B5D521;border-color:#B5D521;color:#0B0F1A}
+.vs-2027 .facts{background:#F8EAD6}
+.vs-2027 .facts-with-location .fact-location{background:#B5D521}
+.vs-2027 .facts-with-location .fact-location strong,.vs-2027 .facts-with-location .fact-location small,.vs-2027 .fact span{color:#0B0F1A}
+.vs-2027 .ticker{background:#B5D521;color:#0B0F1A}
+.vs-2027 .ticker-sep{color:#0B0F1A}
+.vs-2027 .subnav{background:#0B0F1A;border-color:#FFC247}
+.vs-2027 .subnav a{color:#F8EAD6}
+.vs-2027 #main>.section{background:#F8EAD6;padding-block:clamp(36px,5vw,68px)}
+.vs-2027 #main>.section.alt{background:#fffaf0}
+.vs-2027 #main .eyebrow{color:#267A0D}
+.vs-2027 #main h2{font-size:clamp(2.4rem,5vw,4rem)}
+.vs-2027 .lede-highlight{border-color:#267A0D;background:#fffaf0}
+.vs-2027 .take{background:#0B0F1A;border:1px solid #B5D521;border-radius:18px;align-items:flex-start}
+.vs-2027 .take>img{width:clamp(64px,12vw,100px);height:auto;flex:none}
+.vs-2027 .take b{color:#B5D521}
+.vs-2027 .take p{color:#F8EAD6}
+.vs-2027 .decision-card,.vs-2027 .related-card,.vs-2027 .next-card,.vs-2027 .author-card,.vs-2027 .rio-seat-tier{background:#fffaf0}
+.vs-2027 .next-card{border-top-color:#267A0D}
+.vs-2027 #main #showtimes{background:#0B0F1A}
+.vs-2027 #showtimes .wrap{background:#18221a;border:1px solid #B5D521;padding-block:clamp(20px,4vw,48px)}
+.vs-2027 .vs-booking-shell{background:#F8EAD6;color:#0B0F1A}
+.vs-2027 .vs-booking-pill{background:#0B0F1A;color:#B5D521}
+.vs-2027 .vs-booking-summary strong,.vs-2027 .vs-booking-summary span{color:#42474d}
+.vs-2027 .vs-day-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vs-2027 .vs-day.is-active,.vs-2027 .vs-time-grid a.is-selected{background:#267A0D;color:#fff;border-color:#267A0D;box-shadow:none}
+.vs-2027 .vs-day.is-active:after{color:#267A0D}
+.vs-2027 .vs-time-grid a,.vs-2027 .vs-all-dates{color:#267A0D;border-color:#267A0D}
+.vs-2027 .faq details{--faqc:#267A0D;background:#fffaf0}
+.vs-2027 .faq details:nth-child(n){--faqc:#267A0D}
+.vs-2027 .faq details:nth-child(2n){--faqc:#B5D521}
+.vs-2027 .faq details:nth-child(2n) summary::before{color:#0B0F1A}
+.vs-2027 #main .final-section{background:#0B0F1A;color:#F8EAD6;border-top:2px solid #FFC247}
+.vs-2027 #main .final-section h2{color:#F8EAD6}
+.vs-2027 .vs-2027-slogan{margin:28px 0 0;color:#B5D521;font-weight:800;font-size:clamp(1.15rem,3vw,1.7rem)}
+.vs-2027 .mobile-bar{background:#0B0F1A}
+body.vs-2027 a.vs-ticket-primary,body.vs-2027 .mobile-bar a.vs-ticket-primary{background:#B5D521!important;color:#0B0F1A!important;border-color:#B5D521!important;box-shadow:0 6px 18px rgba(181,213,33,.2)!important;border-radius:999px!important}
+body.vs-2027 a.vs-ticket-primary:hover{background:#d0eb58!important}
+body.vs-2027 a.vs-ticket-primary:active{background:#a4c31b!important}
+body.vs-2027 a.vs-ticket-primary:focus-visible{outline:3px solid #FFC247!important;outline-offset:3px}
+@media(max-width:800px){.vs-2027 .hero-copy{padding-top:24px}.vs-2027 .hero-media[data-mobile-fit="safe"]{background:#0B0F1A}.vs-2027 .hero-media[data-mobile-fit="safe"]::after{background:linear-gradient(0deg,#0B0F1A,transparent 22%)}.vs-2027 #showtimes .wrap{padding-inline:12px}.vs-2027 .take{padding:16px;gap:12px}}
+
+/* Shared chrome, scoped to the 2027 product theme. */
+body.vs-2027 #vs-nav .vs-announce{background:#0B0F1A;color:#F8EAD6}
+body.vs-2027 #vs-nav .vs-announce span{color:#B5D521}
+body.vs-2027 #vs-nav .vs-nav-row{padding-inline:16px;gap:12px}
+body.vs-2027 #vs-nav .nav-logo img{width:300px;height:56px;max-width:100%;object-fit:contain;object-position:left center}
+body.vs-2027 #vs-nav .nav-cta{background:#B5D521;color:#0B0F1A!important;box-shadow:none}
+body.vs-2027 #vs-nav .nav-dropdown,body.vs-2027 #vs-nav .nav-search-popover,body.vs-2027 #vs-nav .nav-mobile-search-panel{background:#0B0F1A;border-color:#53602c}
+body.vs-2027 #vs-nav .nav-search-popover button,body.vs-2027 #vs-nav .nav-mobile-search-panel button{background:#B5D521;color:#0B0F1A}
+body.vs-2027 #vsMobileDrawer{background:#0B0F1A;border-left:1px solid #B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-x{color:#F8EAD6}
+body.vs-2027 #vsMobileDrawer .drawer-primary{box-shadow:none}
+body.vs-2027 #vsMobileDrawer .primary-all{background:#B5D521;color:#0B0F1A!important}
+body.vs-2027 #vsMobileDrawer .primary-deals{background:#FFC247!important;color:#0B0F1A!important;border-color:#FFC247}
+body.vs-2027 #vsMobileDrawer .primary-guides{background:#F8EAD6;color:#0B0F1A!important}
+body.vs-2027 #vsMobileDrawer .drawer-section-label{color:#B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-categories a{--accent:#FFC247!important;--tint:#18212a!important;color:#F8EAD6;border-color:#303943;border-left-color:#FFC247}
+body.vs-2027 #vsMobileDrawer .drawer-categories a:hover{background:#283422;border-color:#B5D521}
+body.vs-2027 #vsMobileDrawer .cat-arrow{color:#B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-dispatch{background:#18212a;border-color:#53602c;border-left-color:#B5D521;color:#F8EAD6!important}
+body.vs-2027 #vsMobileDrawer .drawer-dispatch small{color:#d7cdbb}
+body.vs-2027 #vs-footer-inner{background:#0B0F1A;color:#F8EAD6}
+body.vs-2027 #vs-footer-inner:before{background:linear-gradient(90deg,#B5D521,#FFC247)}
+body.vs-2027 #vs-footer .vs-email-bar{background:#18221a;color:#F8EAD6;border-color:#53602c}
+body.vs-2027 #vs-footer .vs-email-bar-badge,body.vs-2027 #vs-footer .vs-footer-nav h2,body.vs-2027 #vs-footer .vs-footer-logo span{color:#B5D521}
+body.vs-2027 #vs-footer .vs-email-bar-proof,body.vs-2027 #vs-footer .vs-footer-tagline,body.vs-2027 #vs-footer .vs-footer-seo,body.vs-2027 #vs-footer .vs-footer-bottom{color:#d7cdbb}
+body.vs-2027 #vs-footer .vs-footer-logo,body.vs-2027 #vs-footer .vs-footer-tagline strong{color:#F8EAD6}
+body.vs-2027 #vs-footer .vs-footer-nav a{color:#F8EAD6}
+body.vs-2027 #vs-footer .vs-footer-nav a:after{background:#B5D521}
+body.vs-2027 #vs-footer .vs-footer-feature,body.vs-2027 #vs-footer .vs-footer-easter{color:#FFC247!important}
+body.vs-2027 #vs-footer .vs-footer-feature span{color:#B5D521}
+body.vs-2027 #vs-footer .vs-email-form button,body.vs-2027 #vs-footer .vs-footer-search button{background:#B5D521;color:#0B0F1A;border-color:#B5D521}
+body.vs-2027 #vs-footer .vs-spike-ring{border-color:#B5D521}
+body.vs-2027 #vs-footer .vs-footer-spike-button.is-sparkling .vs-spike-ring{border-color:#FFC247;box-shadow:0 0 42px #ffc24788}
+body.vs-2027 .vs-deal-card{background:#0B0F1A;border-color:#53602c;border-top-color:#B5D521}
+body.vs-2027 .vs-deal-btn{background:#B5D521;color:#0B0F1A}
+body.vs-2027 .vs-deal-input{background:#18212a}
+@media(min-width:981px) and (max-width:1200px){body.vs-2027 #vs-nav .nav-logo img{width:245px}body.vs-2027 #vs-nav .vs-nav-row{gap:8px}}
+@media(max-width:980px){body.vs-2027 #vs-nav .vs-nav-row{padding-inline:8px 12px;gap:6px}body.vs-2027 #vs-nav .nav-logo{height:60px;min-width:0}body.vs-2027 #vs-nav .nav-logo img{width:min(270px,calc(100vw - 106px));height:60px;max-width:100%}body.vs-2027 #vs-nav .nav-cta{display:none}}
+
+/* Catalog-wide adaptations: do not change the seating map's tier colors or geometry. */
+.vs-2027 .hero .vs-regular-price{color:#d7cdbb}
+.vs-2027.vs-savings-pilot .hero .vs-deal-line .vs-regular-price{color:#36652e}
+.vs-2027 .fact strong{color:#267A0D}
+.vs-2027 .final{background:#0B0F1A;color:#F8EAD6;border:1px solid #53602c}
+.vs-2027 #main .final h2{color:#F8EAD6}
+.vs-2027 .final p{color:#F8EAD6}
+.vs-2027 .vs-final-savings-section .vs-final-savings-copy span{color:#36652e}
+.vs-2027 .vs-alternative-show-link{color:#267A0D;border-color:#267A0D;background:#fffaf0}
+.vs-2027 .vs-alternative-show-link:hover{background:#F8EAD6;border-color:#267A0D}
+.vs-2027 .vs-booking-unavailable-panel strong{color:#F8EAD6}
+.vs-2027 .vs-booking-unavailable-panel span{color:#e6dfd0}
+.vs-2027 .vs-2027-slogan{text-align:center}
+.vs-2027 .vs-footer-spark{color:#FFC247!important}
+.vs-2027 .vs-footer-spark:nth-of-type(3n){color:#B5D521!important}
+.vs-2027 .vs-footer-spark:nth-of-type(5n){color:#EA087B!important}
