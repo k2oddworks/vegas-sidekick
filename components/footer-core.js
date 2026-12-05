@@ -71,6 +71,7 @@
         <a href="/about/">About Vegas Sidekick</a>
         <a href="/about/kris-kidd/">About Kris Kidd</a>
         <a href="/contact/">Contact</a>
+        <a href="/press/">Press Room</a>
       </nav>
 
       <nav class="vs-footer-nav" aria-label="Legal and policies">

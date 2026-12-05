@@ -11,7 +11,7 @@
   const use2027GuideTheme = /^\/guides(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027DispatchTheme = /^\/news(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027IndexTheme = /^\/sidekick-index(?:\/(?:headliners-residencies|touring-shows-concerts|show-price-index))?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
-  const use2027InfoTheme = /^(?:\/(?:about(?:\/kris-kidd)?|contact|affiliate-disclosure|privacy|terms|data-license|podcast)(?:\/index\.html|\/)?|\/404\.html)$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027InfoTheme = /^(?:\/(?:about(?:\/kris-kidd)?|contact|affiliate-disclosure|privacy|terms|data-license|podcast|press(?:\/[^/.]+)?)(?:\/index\.html|\/)?|\/404\.html)$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027GameChrome = /^\/play\/(?:spikes-plinko|walk-the-strip)(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027Brand = use2027ShowTheme || use2027CatalogTheme || use2027SearchTheme || use2027VenueTheme || use2027GuideTheme || use2027DispatchTheme || use2027IndexTheme || use2027InfoTheme || use2027GameChrome;
 
