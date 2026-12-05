@@ -192,7 +192,7 @@
     if (use2027InfoTheme) document.body.classList.add('vs-2027-info');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=1' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=1' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
+    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=1' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=1' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=3';
     document.head.appendChild(theme);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';
@@ -215,7 +215,7 @@
       document.querySelectorAll('#main .take > span:first-child').forEach(function(span) {
         if (span.textContent.trim() !== '🌵') return;
         const img = document.createElement('img');
-        img.src = '/images/brand/2027/spike-icon-flat.png';
+        img.src = '/images/brand/2027/favicon-192.png';
         img.alt = '';
         img.width = 100;
         img.height = 100;
@@ -269,15 +269,15 @@
     }
     favicon.type = 'image/png';
     favicon.href = '/favicon.png';
-    favicon.setAttribute('sizes','96x96');
+    favicon.setAttribute('sizes','64x64');
     function addIcon(rel, href, type, sizes) {
       let link = Array.from(document.querySelectorAll('link')).find(l => l.rel === rel && l.getAttribute('href') === href);
       if (!link) { link = document.createElement('link'); link.rel = rel; link.href = href; document.head.appendChild(link); }
       if (type) link.type = type;
       if (sizes) link.setAttribute('sizes', sizes);
     }
-    addIcon('icon','/images/brand/favicons/favicon.svg','image/svg+xml','any');
-    addIcon('apple-touch-icon','/images/brand/favicons/apple-touch-icon.png','image/png','180x180');
+    addIcon('icon','/images/brand/2027/favicon-32.png','image/png','32x32');
+    addIcon('apple-touch-icon','/images/brand/2027/apple-touch-icon.png','image/png','180x180');
   })();
 
   window.vsToggleMenu = function () {

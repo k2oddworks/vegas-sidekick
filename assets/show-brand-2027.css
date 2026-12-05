@@ -115,3 +115,9 @@ body.vs-2027 #main .section.final-section,body.vs-2027 #main .section.alt.final-
 body.vs-2027 #main .final-section h2,body.vs-2027 #main .final-section .lede{color:#F8EAD6!important}
 body.vs-2027 #main .final-section .vs-2027-slogan{color:#B5D521!important}
 body.vs-2027 .progress,body.vs-2027 .mobile-progress{background:linear-gradient(90deg,#B5D521,#FFC247)}
+
+/* Selected time must override legacy important purple rule. */
+body.vs-2027 .vs-time-grid a.is-selected{background:#267A0D!important;color:#fff!important;border-color:#267A0D!important;box-shadow:none!important}
+body.vs-2027 .subnav a.is-active{background:#B5D521;color:#0B0F1A;box-shadow:inset 0 -2px 0 #FFC247}
+body.vs-2027 .hero-media.vs-placeholder{background:radial-gradient(ellipse at 65% 35%,#26331c,#0B0F1A);color:#F8EAD6}
+body.vs-2027 .hero-media.vs-placeholder::before,body.vs-2027 .hero-media.vs-placeholder::after{display:none}

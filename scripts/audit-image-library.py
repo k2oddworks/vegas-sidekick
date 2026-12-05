@@ -18,7 +18,7 @@ TEXT_FILENAMES = {"_redirects", "_headers", "robots.txt", "wrangler.toml"}
 ALLOWED_TOP_LEVEL_DIRS = {
     "brand", "good-to-know", "guides", "misc", "news", "oddworks-digital",
     "play", "podcast", "product-photos", "seating-charts", "sidekick-index",
-    "site", "venue-photos"
+    "site", "venue-photos", "qr"
 }
 
 issues = []
