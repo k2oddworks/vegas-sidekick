@@ -42,6 +42,11 @@ jobs:
           print(f"Validated tracked Media Library deploy asset: {count} images")
           PY
 
+      - name: Generate optimized 2027 web artwork
+        run: |
+          python3 -m pip install Pillow
+          python3 scripts/generate-brand-web-assets.py
+
       - name: Generate Hub installation icons
         run: |
           python3 -m pip install Pillow
@@ -61,6 +66,28 @@ jobs:
           # with no `main` script), which Wrangler v3 rejects as "missing entry-point".
           wranglerVersion: "4"
           command: deploy
+
+      - name: Verify optimized brand artwork on production
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import time, urllib.request
+          root = Path('images/brand/2027')
+          for file in sorted(root.glob('*-*.webp')):
+              url = 'https://vegassidekick.com/images/brand/2027/' + file.name
+              for attempt in range(6):
+                  try:
+                      with urllib.request.urlopen(url, timeout=15) as response:
+                          live = response.read()
+                      if live == file.read_bytes():
+                          print('Verified', file.name, len(live), 'bytes')
+                          break
+                  except Exception as exc:
+                      print(file.name, exc)
+                  time.sleep(5)
+              else:
+                  raise SystemExit('Production derivative not verified: ' + file.name)
+          PY
 
       - name: Verify production Media Library inventory
         env:

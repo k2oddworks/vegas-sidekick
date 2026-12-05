@@ -193,7 +193,7 @@
       '@id':'https://vegassidekick.com/#organization',
       name:'Vegas Sidekick',
       url:'https://vegassidekick.com/',
-      logo:{'@type':'ImageObject',url:'https://vegassidekick.com/images/brand/vegas-sidekick-circle-logo.webp'},
+      logo:{'@type':'ImageObject',url:'https://vegassidekick.com/images/brand/2027/vegas-sidekick-logo-circle.png'},
       founder:{'@type':'Person','@id':'https://vegassidekick.com/about/kris-kidd/#kris',name:'Kris Kidd',url:'https://vegassidekick.com/about/kris-kidd/'}
     });
     document.head.appendChild(script);

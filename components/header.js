@@ -19,7 +19,7 @@
 <nav id="vs-nav" aria-label="Primary navigation">
   <a class="vs-announce" href="/shows/deals/">&#127903;&#65039; Going to a Vegas show? <span>Check the deals first. &rarr;</span></a>
   <div class="vs-nav-row">
-    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027Brand ? '/images/brand/2027/vegas-sidekick-logo-pill.png' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
+    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027Brand ? '/images/brand/2027/vegas-sidekick-logo-pill-720.webp' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
 
     <div class="nav-desktop">
       <div class="nav-dropdown-wrap">
@@ -205,9 +205,9 @@
 
     function apply2027ShowArt() {
       const pairs = [
-        ['.vs-footer-badge','vegas-sidekick-logo-circle.png'],
-        ['.vs-footer-spike','spike-avatar-cream.png'],
-        ['.vs-deal-spike','spike-avatar-cream.png']
+        ['.vs-footer-badge','vegas-sidekick-logo-circle-480.webp'],
+        ['.vs-footer-spike','spike-avatar-cream-480.webp'],
+        ['.vs-deal-spike','spike-avatar-cream-480.webp']
       ];
       pairs.forEach(function(pair) {
         const image = document.querySelector(pair[0]);
