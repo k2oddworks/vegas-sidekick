@@ -5,12 +5,14 @@
 
   // Opt in only on individual show pages. Existing approved pilots retain their own styling.
   const use2027ShowTheme = /^\/shows\/(adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/(?:index\.html)?$/.test(location.pathname + (location.pathname.endsWith('/') || location.pathname.endsWith('.html') ? '' : '/')) && !document.body.classList.contains('vs-2027');
+  const use2027CatalogTheme = /^\/shows(?:\/(?:adult|cirque|comedy|family|magic|music|spectaculars|deals))?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027Brand = use2027ShowTheme || use2027CatalogTheme;
 
   const html = `
 <nav id="vs-nav" aria-label="Primary navigation">
   <a class="vs-announce" href="/shows/deals/">&#127903;&#65039; Going to a Vegas show? <span>Check the deals first. &rarr;</span></a>
   <div class="vs-nav-row">
-    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027ShowTheme ? '/images/brand/2027/vegas-sidekick-logo-pill.png' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
+    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027Brand ? '/images/brand/2027/vegas-sidekick-logo-pill.png' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
 
     <div class="nav-desktop">
       <div class="nav-dropdown-wrap">
@@ -173,11 +175,11 @@
   if (!target) return;
   target.innerHTML = styles + html;
 
-  if (use2027ShowTheme) {
+  if (use2027Brand) {
     document.body.classList.add('vs-2027');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = '/assets/show-brand-2027.css?v=1';
+    theme.href = use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=1';
     document.head.appendChild(theme);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';

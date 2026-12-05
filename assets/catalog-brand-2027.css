@@ -1,0 +1,78 @@
+
+/* 2027 catalog theme: presentation only, no catalog or filtering changes. */
+body.vs-2027{--navy:#0B0F1A;--blue:#267A0D;--blue-lt:#B5D521;--orange:#267A0D;--orange-lt:#B5D521;--white:#fffaf0;--page-bg:#F8EAD6;--border:#ded2bd;--text:#0B0F1A;--muted:#52565c;--primary:#267A0D;--primary-lt:#B5D521;background:#F8EAD6;color:#0B0F1A}
+body.vs-2027 .vs-nav-row{background:#0B0F1A}
+body.vs-2027 .vs-nav-row::after{background:linear-gradient(90deg,#B5D521,#FFC247)}
+body.vs-2027 .cat-hero,body.vs-2027 main>.hero{background:radial-gradient(ellipse at 75% 30%,#26331c,transparent 65%),#0B0F1A;color:#F8EAD6}
+body.vs-2027 .cat-hero::before{background:none}
+body.vs-2027 .cat-hero::after{background:linear-gradient(90deg,#B5D521,#FFC247)}
+body.vs-2027 .cat-headline,body.vs-2027 main>.hero h1{font-family:'Barlow Condensed','Arial Narrow','Plus Jakarta Sans',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.015em;color:#F8EAD6}
+body.vs-2027 .cat-badge,body.vs-2027 .cat-stat-num,body.vs-2027 .deal-count,body.vs-2027 main>.hero .eyebrow{color:#B5D521!important}
+body.vs-2027 .cat-badge-dot{background:#FFC247}
+body.vs-2027 .cat-stat-lbl,body.vs-2027 .cat-sub,body.vs-2027 main>.hero p{color:#e6dfd0}
+body.vs-2027 .cat-nav-bar,body.vs-2027 .filter-bar,body.vs-2027 .cat-intro,body.vs-2027 .cat-desc{background:#fffaf0;border-color:#ded2bd}
+body.vs-2027 .cat-intro p,body.vs-2027 .cat-desc p{color:#52565c}
+body.vs-2027 .cat-desc h2{font-family:'Barlow Condensed','Arial Narrow','Plus Jakarta Sans',sans-serif;font-weight:800;text-transform:uppercase;color:#0B0F1A}
+body.vs-2027 .cat-nav-link,body.vs-2027 .cat-other-link,body.vs-2027 .filter-btn{background:#F8EAD6!important;color:#0B0F1A!important;border-color:#cfc2ac!important}
+body.vs-2027 .cat-nav-link.current,body.vs-2027 .filter-btn.active,body.vs-2027 .filter-btn.active:not([class*="fb-"]){background:#B5D521!important;color:#0B0F1A!important;border-color:#B5D521!important}
+body.vs-2027 .filter-btn:hover,body.vs-2027 .cat-nav-link:hover{background:#e5efb9!important;color:#0B0F1A!important}
+body.vs-2027 .shows-search{background:#fff;color:#0B0F1A;border-color:#cfc2ac}
+body.vs-2027 .show-card,body.vs-2027 .deal-card{background:#fffaf0;border-color:#ded2bd;box-shadow:none}
+body.vs-2027 .show-card.selected{border-color:#267A0D;box-shadow:0 0 0 2px #B5D521}
+body.vs-2027 .card-name,body.vs-2027 .cmp-col-name{color:#0B0F1A}
+body.vs-2027 .card-price,body.vs-2027 .cmp-row-price,body.vs-2027 .deal-pricing strong{color:#267A0D!important}
+body.vs-2027 .card-price-row::after{color:#267A0D}
+body.vs-2027 .card-cta,body.vs-2027 .cmp-col-cta,body.vs-2027 .compare-go:not(:disabled),body.vs-2027 .deal-cta{background:#B5D521!important;color:#0B0F1A!important;border-radius:999px}
+body.vs-2027 .card-cta:hover,body.vs-2027 .cmp-col-cta:hover,body.vs-2027 .compare-go:not(:disabled):hover{background:#d0eb58!important}
+body.vs-2027 .card-cat-tag{background:#0B0F1A;color:#F8EAD6}
+body.vs-2027 .card-sp-badge{background:#B5D521;color:#0B0F1A;border-color:#B5D521}
+body.vs-2027 .card-pill{background:#e7e0d1;color:#0B0F1A}
+body.vs-2027 .cb-label input:checked~.cb-custom{background:#267A0D;border-color:#B5D521}
+body.vs-2027 .compare-bar{background:#0B0F1A;border-color:#FFC247}
+body.vs-2027 .compare-info,body.vs-2027 .compare-clr{color:#F8EAD6}
+body.vs-2027 .cmp-panel,body.vs-2027 .cmp-header{background:#fffaf0}
+body.vs-2027 .deal-cat{color:#267A0D}
+body.vs-2027 .deal-card{--deal-outline:#ded2bd!important}
+body.vs-2027 .deal-card.vs-savings-large{border-color:#B5D521}
+body.vs-2027 .deal-body p,body.vs-2027 .deal-pricing span{color:#52565c}
+body.vs-2027 .trust{background:#18221a;border-color:#53602c;color:#F8EAD6}
+body.vs-2027 :focus-visible{outline:2px solid #267A0D;outline-offset:3px}
+
+body.vs-2027 #vs-nav .vs-announce{background:#0B0F1A;color:#F8EAD6}
+body.vs-2027 #vs-nav .vs-announce span{color:#B5D521}
+body.vs-2027 #vs-nav .vs-nav-row{padding-inline:16px;gap:12px}
+body.vs-2027 #vs-nav .nav-logo img{width:300px;height:56px;max-width:100%;object-fit:contain;object-position:left center}
+body.vs-2027 #vs-nav .nav-cta{background:#B5D521;color:#0B0F1A!important;box-shadow:none}
+body.vs-2027 #vs-nav .nav-dropdown,body.vs-2027 #vs-nav .nav-search-popover,body.vs-2027 #vs-nav .nav-mobile-search-panel{background:#0B0F1A;border-color:#53602c}
+body.vs-2027 #vs-nav .nav-search-popover button,body.vs-2027 #vs-nav .nav-mobile-search-panel button{background:#B5D521;color:#0B0F1A}
+body.vs-2027 #vsMobileDrawer{background:#0B0F1A;border-left:1px solid #B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-x{color:#F8EAD6}
+body.vs-2027 #vsMobileDrawer .drawer-primary{box-shadow:none}
+body.vs-2027 #vsMobileDrawer .primary-all{background:#B5D521;color:#0B0F1A!important}
+body.vs-2027 #vsMobileDrawer .primary-deals{background:#FFC247!important;color:#0B0F1A!important;border-color:#FFC247}
+body.vs-2027 #vsMobileDrawer .primary-guides{background:#F8EAD6;color:#0B0F1A!important}
+body.vs-2027 #vsMobileDrawer .drawer-section-label{color:#B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-categories a{--accent:#FFC247!important;--tint:#18212a!important;color:#F8EAD6;border-color:#303943;border-left-color:#FFC247}
+body.vs-2027 #vsMobileDrawer .drawer-categories a:hover{background:#283422;border-color:#B5D521}
+body.vs-2027 #vsMobileDrawer .cat-arrow{color:#B5D521}
+body.vs-2027 #vsMobileDrawer .drawer-dispatch{background:#18212a;border-color:#53602c;border-left-color:#B5D521;color:#F8EAD6!important}
+body.vs-2027 #vsMobileDrawer .drawer-dispatch small{color:#d7cdbb}
+body.vs-2027 #vs-footer-inner{background:#0B0F1A;color:#F8EAD6}
+body.vs-2027 #vs-footer-inner:before{background:linear-gradient(90deg,#B5D521,#FFC247)}
+body.vs-2027 #vs-footer .vs-email-bar{background:#18221a;color:#F8EAD6;border-color:#53602c}
+body.vs-2027 #vs-footer .vs-email-bar-badge,body.vs-2027 #vs-footer .vs-footer-nav h2,body.vs-2027 #vs-footer .vs-footer-logo span{color:#B5D521}
+body.vs-2027 #vs-footer .vs-email-bar-proof,body.vs-2027 #vs-footer .vs-footer-tagline,body.vs-2027 #vs-footer .vs-footer-seo,body.vs-2027 #vs-footer .vs-footer-bottom{color:#d7cdbb}
+body.vs-2027 #vs-footer .vs-footer-logo,body.vs-2027 #vs-footer .vs-footer-tagline strong{color:#F8EAD6}
+body.vs-2027 #vs-footer .vs-footer-nav a{color:#F8EAD6}
+body.vs-2027 #vs-footer .vs-footer-nav a:after{background:#B5D521}
+body.vs-2027 #vs-footer .vs-footer-feature,body.vs-2027 #vs-footer .vs-footer-easter{color:#FFC247!important}
+body.vs-2027 #vs-footer .vs-footer-feature span{color:#B5D521}
+body.vs-2027 #vs-footer .vs-email-form button,body.vs-2027 #vs-footer .vs-footer-search button{background:#B5D521;color:#0B0F1A;border-color:#B5D521}
+body.vs-2027 #vs-footer .vs-spike-ring{border-color:#B5D521}
+body.vs-2027 #vs-footer .vs-footer-spike-button.is-sparkling .vs-spike-ring{border-color:#FFC247;box-shadow:0 0 42px #ffc24788}
+body.vs-2027 .vs-deal-card{background:#0B0F1A;border-color:#53602c;border-top-color:#B5D521}
+body.vs-2027 .vs-deal-btn{background:#B5D521;color:#0B0F1A}
+body.vs-2027 .vs-deal-input{background:#18212a}
+@media(min-width:981px) and (max-width:1200px){body.vs-2027 #vs-nav .nav-logo img{width:245px}body.vs-2027 #vs-nav .vs-nav-row{gap:8px}}
+@media(max-width:980px){body.vs-2027 #vs-nav .vs-nav-row{padding-inline:8px 12px;gap:6px}body.vs-2027 #vs-nav .nav-logo{height:60px;min-width:0}body.vs-2027 #vs-nav .nav-logo img{width:min(270px,calc(100vw - 106px));height:60px;max-width:100%}body.vs-2027 #vs-nav .nav-cta{display:none}}
+
