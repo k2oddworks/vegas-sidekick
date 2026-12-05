@@ -109,3 +109,9 @@ body.vs-2027 .vs-deal-input{background:#18212a}
 .vs-2027 .vs-footer-spark{color:#FFC247!important}
 .vs-2027 .vs-footer-spark:nth-of-type(3n){color:#B5D521!important}
 .vs-2027 .vs-footer-spark:nth-of-type(5n){color:#EA087B!important}
+
+/* Final purchase block: outrank alternating section backgrounds. */
+body.vs-2027 #main .section.final-section,body.vs-2027 #main .section.alt.final-section{background:#0B0F1A!important;color:#F8EAD6!important}
+body.vs-2027 #main .final-section h2,body.vs-2027 #main .final-section .lede{color:#F8EAD6!important}
+body.vs-2027 #main .final-section .vs-2027-slogan{color:#B5D521!important}
+body.vs-2027 .progress,body.vs-2027 .mobile-progress{background:linear-gradient(90deg,#B5D521,#FFC247)}

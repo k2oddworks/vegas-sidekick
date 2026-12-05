@@ -183,7 +183,7 @@
     if (use2027VenueTheme) document.body.classList.add('vs-2027-venue');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=1' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=1';
+    theme.href = use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
     document.head.appendChild(theme);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';

@@ -85,3 +85,8 @@ body.vs-2027 .vs-deal-input{background:#18212a}
 @media(min-width:981px) and (max-width:1200px){body.vs-2027 #vs-nav .nav-logo img{width:245px}body.vs-2027 #vs-nav .vs-nav-row{gap:8px}}
 @media(max-width:980px){body.vs-2027 #vs-nav .vs-nav-row{padding-inline:8px 12px;gap:6px}body.vs-2027 #vs-nav .nav-logo{height:60px;min-width:0}body.vs-2027 #vs-nav .nav-logo img{width:min(270px,calc(100vw - 106px));height:60px;max-width:100%}body.vs-2027 #vs-nav .nav-cta{display:none}}
 
+
+/* Search guide is a block link, not an inline box fragmented around block children. */
+body.vs-2027-search #guideLink{display:block;width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:16px 18px;background:#fffaf0;border:1px solid #ded2bd;border-left:5px solid #267A0D;border-radius:12px;box-shadow:none}
+body.vs-2027-search #guideLink small,body.vs-2027-search #guideLink b{display:block;margin:0}
+body.vs-2027-search #guideLink b{margin-top:5px;color:#0B0F1A}

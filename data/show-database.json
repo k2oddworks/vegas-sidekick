@@ -3309,8 +3309,8 @@
       "name": "Steve Falcon's Comedy Hypnosis Hour",
       "category": "comedy",
       "status": "active",
-      "our_price": 45,
-      "regular_price": 72,
+      "our_price": 72,
+      "regular_price": null,
       "runtime_minutes": 85,
       "age_summary": "16+. Guests under 18 must be accompanied by an adult.",
       "venue": "The Underground Theater - MGM Grand",
@@ -3325,8 +3325,8 @@
       "notes": "",
       "spotlight": {
         "name": "Steve Falcon Las Vegas",
-        "our_price": 45,
-        "regular_price": 72,
+        "our_price": 72,
+        "regular_price": null,
         "location": "The Underground Theater - MGM Grand",
         "runtime_minutes": 85,
         "age_rule": "16 years and over. Guest under the 18 must be accompanied by an adult.",
@@ -3369,10 +3369,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/comedy/steve-falcons-comedy-hypnosis-hour/ref/vegassidekick",
         "age_label": "16+"
       },
-      "savings_amount": 27,
-      "savings_percent": 38,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-05"
     },
     {
       "slug": "tape-face",
