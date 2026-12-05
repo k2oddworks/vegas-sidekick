@@ -11,7 +11,9 @@
   const use2027GuideTheme = /^\/guides(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027DispatchTheme = /^\/news(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027IndexTheme = /^\/sidekick-index(?:\/(?:headliners-residencies|touring-shows-concerts|show-price-index))?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
-  const use2027Brand = use2027ShowTheme || use2027CatalogTheme || use2027SearchTheme || use2027VenueTheme || use2027GuideTheme || use2027DispatchTheme || use2027IndexTheme;
+  const use2027InfoTheme = /^(?:\/(?:about(?:\/kris-kidd)?|contact|affiliate-disclosure|privacy|terms|data-license|podcast)(?:\/index\.html|\/)?|\/404\.html)$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027GameChrome = /^\/play\/(?:spikes-plinko|walk-the-strip)(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027Brand = use2027ShowTheme || use2027CatalogTheme || use2027SearchTheme || use2027VenueTheme || use2027GuideTheme || use2027DispatchTheme || use2027IndexTheme || use2027InfoTheme || use2027GameChrome;
 
   const html = `
 <nav id="vs-nav" aria-label="Primary navigation">
@@ -187,9 +189,10 @@
     if (use2027GuideTheme) document.body.classList.add('vs-2027-guide');
     if (use2027DispatchTheme) document.body.classList.add('vs-2027-dispatch');
     if (use2027IndexTheme) document.body.classList.add('vs-2027-index');
+    if (use2027InfoTheme) document.body.classList.add('vs-2027-info');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027IndexTheme ? '/assets/index-brand-2027.css?v=1' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
+    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=1' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=1' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
     document.head.appendChild(theme);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';
