@@ -8,7 +8,9 @@
   const use2027CatalogTheme = /^\/shows(?:\/(?:adult|cirque|comedy|family|magic|music|spectaculars|deals))?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027SearchTheme = /^\/search(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
   const use2027VenueTheme = /^\/venues(?:\/(?:alexis-park|excalibur-luxor-mandalay-bay|horseshoe|linq-flamingo-harrahs|mgm-grand|planet-hollywood|rio|the-strat))?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
-  const use2027Brand = use2027ShowTheme || use2027CatalogTheme || use2027SearchTheme || use2027VenueTheme;
+  const use2027GuideTheme = /^\/guides(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027DispatchTheme = /^\/news(?:\/(?!index\.html$)[^/.]+)?(?:\/index\.html|\/)?$/.test(location.pathname) && !document.body.classList.contains('vs-2027');
+  const use2027Brand = use2027ShowTheme || use2027CatalogTheme || use2027SearchTheme || use2027VenueTheme || use2027GuideTheme || use2027DispatchTheme;
 
   const html = `
 <nav id="vs-nav" aria-label="Primary navigation">
@@ -181,9 +183,11 @@
     document.body.classList.add('vs-2027');
     if (use2027SearchTheme) document.body.classList.add('vs-2027-search');
     if (use2027VenueTheme) document.body.classList.add('vs-2027-venue');
+    if (use2027GuideTheme) document.body.classList.add('vs-2027-guide');
+    if (use2027DispatchTheme) document.body.classList.add('vs-2027-dispatch');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
+    theme.href = use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=1' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=2' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=1' : '/assets/show-brand-2027.css?v=2';
     document.head.appendChild(theme);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';
