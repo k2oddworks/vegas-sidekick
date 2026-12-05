@@ -72,6 +72,7 @@
         <a href="/about/kris-kidd/">About Kris Kidd</a>
         <a href="/contact/">Contact</a>
         <a href="/press/">Press Room</a>
+        <a href="/press/#media-inquiries">Media Inquiries</a>
       </nav>
 
       <nav class="vs-footer-nav" aria-label="Legal and policies">
