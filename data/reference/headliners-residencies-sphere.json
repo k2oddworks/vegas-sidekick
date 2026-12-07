@@ -1,7 +1,7 @@
 {
   "name": "Vegas Sidekick Index — Headliners & Residencies",
   "scope": "Sphere",
-  "verified_on": "2026-11-10",
+  "verified_on": "2026-12-06",
   "venue": {
     "name": "Sphere",
     "city": "Las Vegas",
@@ -185,11 +185,42 @@
         "2027-10-09",
         "2027-10-27",
         "2027-10-29",
-        "2027-10-30"
+        "2027-10-30",
+        "2027-11-03",
+        "2027-11-05",
+        "2027-11-06",
+        "2028-01-19",
+        "2028-01-21",
+        "2028-01-22",
+        "2028-01-26",
+        "2028-01-28",
+        "2028-01-29",
+        "2028-02-02",
+        "2028-02-04",
+        "2028-02-05",
+        "2028-02-23",
+        "2028-02-25",
+        "2028-02-26"
       ],
       "sources": [
         "https://www.venetianlasvegas.com/media/news-releases/2026/11-09-pink-announces-2027-residency-at-sphere-in-las-vegas.html",
-        "https://www.thesphere.com/shows/pink"
+        "https://www.thesphere.com/shows/pink",
+        "https://www.sphereentertainmentco.com/pnk-extends-sphere-residency-into-2028-due-to-overwhelming-demand/",
+        "https://www.sphereentertainmentco.com/pnk-announces-additional-dates-for-sphere-residency/"
+      ],
+      "notes": "Now 24 dates through February 26, 2028."
+    },
+    {
+      "act": "Insomniac x Tomorrowland: UNITY",
+      "type": "Limited engagement",
+      "official_url": "https://www.thesphere.com/shows",
+      "dates": [
+        "2027-02-12",
+        "2027-02-13"
+      ],
+      "sources": [
+        "https://www.sphereentertainmentco.com/insomniac-and-tomorrowland-bring-unity-back-to-sphere-in-las-vegas-for-2027-february-12-13/",
+        "https://www.thesphere.com/shows"
       ]
     }
   ]
