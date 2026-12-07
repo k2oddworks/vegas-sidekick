@@ -73,6 +73,7 @@
         <a href="/contact/">Contact</a>
         <a href="/press/">Press Room</a>
         <a href="/press/#media-inquiries">Media Inquiries</a>
+        <a href="/editorial/">Editorial Standards</a>
       </nav>
 
       <nav class="vs-footer-nav" aria-label="Legal and policies">
