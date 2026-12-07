@@ -3,7 +3,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Vegas Sidekick — https://vegassidekick.com/sidekick-index/headliners-residencies/",
-  "verified_on": "2026-12-03",
+  "verified_on": "2026-12-06",
   "city": "Las Vegas",
   "state": "NV",
   "venues": [
@@ -3013,13 +3013,21 @@
         "2028-01-22",
         "2028-01-26",
         "2028-01-28",
-        "2028-01-29"
+        "2028-01-29",
+        "2028-02-02",
+        "2028-02-04",
+        "2028-02-05",
+        "2028-02-23",
+        "2028-02-25",
+        "2028-02-26"
       ],
       "sources": [
         "https://www.venetianlasvegas.com/media/news-releases/2026/11-09-pink-announces-2027-residency-at-sphere-in-las-vegas.html",
         "https://www.thesphere.com/shows/pink",
-        "https://www.sphereentertainmentco.com/pnk-extends-sphere-residency-into-2028-due-to-overwhelming-demand/"
-      ]
+        "https://www.sphereentertainmentco.com/pnk-extends-sphere-residency-into-2028-due-to-overwhelming-demand/",
+        "https://www.sphereentertainmentco.com/pnk-announces-additional-dates-for-sphere-residency/"
+      ],
+      "notes": "Six February 2028 dates announced December 2, 2026; artist presale December 8 at 10 AM PT, general sale December 10 at 10 AM PT. Total 24 dates."
     },
     {
       "act": "Jo Koy",
@@ -3475,6 +3483,78 @@
       "sources": [
         "https://www.ticketmaster.com/palazzo-theatre-at-the-venetian-resort-tickets-las-vegas/venue/189346"
       ]
+    },
+    {
+      "act": "Insomniac x Tomorrowland: UNITY",
+      "venue_id": "sphere",
+      "type": "Limited engagement",
+      "official_url": "https://www.thesphere.com/shows",
+      "dates": [
+        "2027-02-12",
+        "2027-02-13"
+      ],
+      "sources": [
+        "https://www.sphereentertainmentco.com/insomniac-and-tomorrowland-bring-unity-back-to-sphere-in-las-vegas-for-2027-february-12-13/",
+        "https://www.thesphere.com/shows"
+      ],
+      "notes": "Return announced November 30, 2026. Featured artists ZHU and Alok • Maddix."
+    },
+    {
+      "act": "ZAYN: KONNAKOL LIVE",
+      "venue_id": "dolby-live",
+      "type": "Limited engagement",
+      "official_url": "https://parkmgm.mgmresorts.com/en/entertainment/zayn.html",
+      "dates": [
+        "2027-03-10",
+        "2027-03-12",
+        "2027-03-13"
+      ],
+      "sources": [
+        "https://parkmgm.mgmresorts.com/en/entertainment/zayn.html",
+        "https://newsroom.mgmresorts.com/press-releases?item=123064"
+      ],
+      "notes": "Announced December 1, 2026. March 10 at 8 PM, March 12 and 13 at 9 PM."
+    },
+    {
+      "act": "Keith Sweat",
+      "venue_id": "palms-pearl",
+      "type": "Headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater/keith-sweat",
+      "dates": [
+        "2027-03-27"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater/keith-sweat"
+      ],
+      "notes": "March 27, 2027 at 8 PM; doors 7 PM."
+    },
+    {
+      "act": "Aziz Ansari: Hypothetical Tour",
+      "venue_id": "bleaulive-theater",
+      "type": "Comedy headliner",
+      "official_url": "https://www.fontainebleaulasvegas.com/entertainment/aziz-ansari/",
+      "dates": [
+        "2027-01-29"
+      ],
+      "sources": [
+        "https://www.fontainebleaulasvegas.com/entertainment/aziz-ansari/"
+      ],
+      "notes": "January 29, 2027 at 8 PM; on sale December 4, 2026."
+    },
+    {
+      "act": "KC & the Sunshine Band",
+      "venue_id": "planet-hollywood-ph-live",
+      "type": "Headliner",
+      "official_url": "https://www.ticketmaster.com/kc-and-the-sunshine-band-tickets/artist/769791",
+      "dates": [
+        "2027-05-30",
+        "2027-09-05"
+      ],
+      "sources": [
+        "https://www.ticketmaster.com/event/39006579F69A9EA4",
+        "https://www.ticketmaster.com/event/39006579F69F9EAB"
+      ],
+      "notes": "PH Live May 30 and September 5, 2027, both at 8 PM."
     }
   ],
   "venue_groups": [
