@@ -1334,6 +1334,15 @@
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
     },
     {
+      "name": "Shelby Stone",
+      "date": "2026-12-07",
+      "doors": "9:30 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "the-space-las-vegas",
+      "official_url": "https://thespacelv.com/events/"
+    },
+    {
       "name": "Mark Chesnutt",
       "date": "2026-12-08",
       "doors": "See listing",
@@ -1509,6 +1518,15 @@
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
     },
     {
+      "name": "Baby Smoove",
+      "date": "2026-12-15",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://lasvegas.brooklynbowl.com/"
+    },
+    {
       "name": "Human Nature",
       "date": "2026-12-16",
       "doors": "See listing",
@@ -1573,6 +1591,15 @@
       "type": "Limited engagement",
       "venue_id": "south-point-showroom",
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
+      "name": "Sacred Skin",
+      "date": "2026-12-19",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
     },
     {
       "name": "Bronx Wanderers Christmas",
@@ -1857,6 +1884,15 @@
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
     },
     {
+      "name": "Crash Midnight",
+      "date": "2027-01-30",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
       "name": "Kodo One Earth Tour 2027: Luminance",
       "date": "2027-02-03",
       "doors": "See listing",
@@ -2008,6 +2044,15 @@
       "official_url": "https://thesmithcenter.com/tickets/myrons/"
     },
     {
+      "name": "Good Boy Daisy",
+      "date": "2027-02-20",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
       "name": "The Righteous Brothers — Hall of Fame Tour",
       "date": "2027-02-23",
       "doors": "See listing",
@@ -2054,6 +2099,15 @@
       "official_url": "https://thesmithcenter.com/tickets/myrons/"
     },
     {
+      "name": "The Budos Band",
+      "date": "2027-02-27",
+      "doors": "7:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
       "name": "Buena Vista Social Club",
       "subtitle": "Runs Mar 2–7",
       "date": "2027-03-02",
@@ -2093,6 +2147,15 @@
       "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
+      "name": "Caskets",
+      "date": "2027-03-05",
+      "doors": "7:30 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
       "name": "The Brubeck Brothers Quartet",
       "date": "2027-03-06",
       "doors": "See listing",
@@ -2101,6 +2164,24 @@
       "room": "Myron’s",
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/myrons/"
+    },
+    {
+      "name": "76th Street",
+      "date": "2027-03-13",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Cursive",
+      "date": "2027-03-17",
+      "doors": "7:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
     },
     {
       "name": "Lizzy & The Triggermen",
@@ -2192,6 +2273,33 @@
       "official_url": "https://www.axs.com/venues/125151/brooklyn-bowl-las-vegas-las-vegas-tickets"
     },
     {
+      "name": "Drakulas",
+      "date": "2027-03-31",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Meldrop",
+      "date": "2027-04-01",
+      "doors": "8:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Tribal Seeds",
+      "date": "2027-04-02",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://lasvegas.brooklynbowl.com/"
+    },
+    {
       "name": "Giggly Squad",
       "subtitle": "The Gehls Gehl Tour",
       "date": "2027-04-10",
@@ -2219,6 +2327,15 @@
       "type": "Concert",
       "venue_id": "bel-aire-backyard",
       "official_url": "https://www.belairebackyardlv.com/concertseries/"
+    },
+    {
+      "name": "Gang of Youths",
+      "date": "2027-04-14",
+      "doors": "7:00 PM",
+      "time_label": "Show",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
     },
     {
       "name": "The Damned",
@@ -2288,6 +2405,16 @@
       "type": "Concert",
       "venue_id": "house-of-blues-las-vegas",
       "official_url": "https://www.axs.com/venues/128643/house-of-blues-las-vegas-las-vegas-tickets"
+    },
+    {
+      "name": "Cavetown",
+      "date": "2027-05-15",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://lasvegas.brooklynbowl.com/",
+      "subtitle": "Running With Scissors North America Tour Pt. 2"
     },
     {
       "name": "Silversun Pickups",
