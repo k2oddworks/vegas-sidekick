@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-02",
+  "updated_on": "2026-12-06",
   "source": "Vegas Sidekick Show Database",
   "records": [
     {
@@ -2481,8 +2481,8 @@
       "name": "Now You See Me LIVE",
       "category": "magic",
       "status": "active",
-      "our_price": 58,
-      "regular_price": 72,
+      "our_price": 72,
+      "regular_price": null,
       "runtime_minutes": 120,
       "age_summary": "5+",
       "venue": "MGM Grand Theater - MGM Grand",
@@ -2491,14 +2491,14 @@
       "ticket_url": "https://spotlight.vegas/shows/magic/now-you-see-me-live/ref/vegassidekick",
       "official_trailer": "",
       "page_path": "/shows/magic/now-you-see-me-live/",
-      "verified_on": "2026-09-08",
-      "freshness_label": "September 2026",
+      "verified_on": "2026-12-06",
+      "freshness_label": "December 2026",
       "verification": "verified_spotlight",
       "notes": "",
       "spotlight": {
         "name": "Now You See Me Live Las Vegas",
-        "our_price": 58,
-        "regular_price": 72,
+        "our_price": 72,
+        "regular_price": null,
         "location": "MGM Grand Theater - MGM Grand",
         "runtime_minutes": 120,
         "age_rule": "Guest must be 5 years of age or older to attend. Under eighteen 18 years of age must be accompanied by an adult.",
@@ -2513,10 +2513,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/magic/now-you-see-me-live/ref/vegassidekick",
         "age_label": "5+"
       },
-      "savings_amount": 14,
-      "savings_percent": 19,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-06"
     },
     {
       "slug": "o",
