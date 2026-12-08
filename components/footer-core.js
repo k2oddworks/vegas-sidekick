@@ -81,6 +81,7 @@
         <a href="/press/">Press Room</a>
         <a href="/press/#media-inquiries">Media Inquiries</a>
         <a href="/editorial/">Editorial Standards</a>
+        <a href="/badges/">What Our Badges Mean</a>
       </nav>
 
       
