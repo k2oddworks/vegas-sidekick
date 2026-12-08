@@ -1,0 +1,42 @@
+name: Dispatch feeds
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'news/**/index.html'
+      - 'scripts/update-dispatch.py'
+      - 'scripts/validate-dispatch.py'
+      - '.github/workflows/dispatch-update.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dispatch-feeds-main
+  cancel-in-progress: false
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Test and regenerate
+        run: |
+          python3 scripts/validate-dispatch.py
+          python3 scripts/update-dispatch.py
+          python3 scripts/update-dispatch.py --check
+      - name: Commit only generated XML
+        run: |
+          git add -- news/rss.xml news-sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Feeds already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Dispatch feeds"
+          git push origin HEAD:main
