@@ -22,7 +22,7 @@
   }
   addStyle('/assets/site-polish.css?v=4','data-vs-site-polish');
   add('/assets/site-polish.js?v=5','data-vs-site-polish-script');
-  add('/components/footer-core.js?v=21','data-vs-footer-core');
+  add('/components/footer-core.js?v=22','data-vs-footer-core');
   if(/^\/shows\/(adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/?$/.test(location.pathname)){
     addStyle('/assets/show-video.css?v=4','data-vs-show-video-style');
     add('/assets/show-video.js?v=4','data-vs-show-video-script');

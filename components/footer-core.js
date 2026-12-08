@@ -45,7 +45,7 @@
 
       <div class="vs-footer-left"><nav class="vs-footer-nav" aria-label="Las Vegas show categories">
         <h2>Shows</h2>
-        <a href="/shows/" class="vs-footer-all">All Shows</a>
+        <a href="/shows/" class="vs-footer-all">All Las Vegas Shows</a>
         <a href="/shows/comedy/">Comedy</a>
         <a href="/shows/magic/">Magic</a>
         <a href="/shows/cirque/">Cirque &amp; Acrobatic</a>
@@ -69,12 +69,12 @@
           <input id="vsFooterSearchInput" name="q" type="search" placeholder="Search shows&hellip;" autocomplete="off">
           <button type="submit" aria-label="Search">&#128269;</button>
         </form>
-        <a href="/venues/">Shows by Venue</a>
-        <a href="/sidekick-index/">Sidekick Index</a>
+        <a href="/venues/">Las Vegas Shows by Venue</a>
+        <a href="/sidekick-index/">Sidekick Index — Concerts &amp; Residencies</a>
         <a href="/guides/" class="vs-footer-feature vs-feature-guides"><span>●</span> Vegas Guides</a>
         <a href="/guides/best-shows-for-first-timers/">Best Shows for First-Timers</a>
-        <a href="/shows/deals/" class="vs-footer-feature vs-feature-deals"><span>●</span> Current Show Deals</a>
-        <a href="/news/" class="vs-footer-feature vs-feature-dispatch"><span>●</span> Vegas Dispatch</a>
+        <a href="/shows/deals/" class="vs-footer-feature vs-feature-deals"><span>●</span> Las Vegas Show Deals</a>
+        <a href="/news/" class="vs-footer-feature vs-feature-dispatch"><span>●</span> Vegas Dispatch — Entertainment News</a>
         <a href="/about/">About Vegas Sidekick</a>
         <a href="/about/kris-kidd/">About Kris Kidd</a>
         <a href="/contact/">Contact</a>
