@@ -214,7 +214,7 @@
 <meta name="twitter:title" content="Las Vegas Comedy Show Tickets &amp; Discounts | Vegas Sidekick">
 <meta name="twitter:description" content="Find Las Vegas comedy tickets for Carrot Top, Tape Face and comedy clubs. Compare verified discounts, starting prices and seating tips.">
 <meta name="twitter:image" content="https://vegassidekick.com/images/site/home-og.jpg">
-</head>
+<style>.card-sp-badge.kris-top-pick{background:#E7C77E!important;color:#242424!important;border-color:#E7C77E!important;text-decoration:none;z-index:3;white-space:nowrap}.card-sp-badge.kris-top-pick svg{flex:none}@media(max-width:520px){.card-sp-badge.kris-top-pick svg{width:9px;height:9px}}</style></head>
 <body>
 <div id="vs-header"></div>
 
@@ -346,7 +346,7 @@ function renderGrid() {
     return `<div class="show-card${on?' selected':''}${dis?' compare-disabled':''}" data-category="${s.cat||'comedy'}" id="c-${s.slug}">
   <div class="card-img-wrap">
     <a href="${s.path||'/shows/comedy/'+s.slug+'/'}" class="card-img-link"><img src="${s.img}" alt="${s.name} Las Vegas" loading="lazy" /></a>
-    ${s.sp ? '<div class="card-sp-badge">🌵 Sidekick Pick</div>' : ''}
+    ${["carrot-top","absinthe","vegas-the-show","rouge","mac-king","zombie-burlesque"].includes(s.slug) ? '<a class="card-sp-badge kris-top-pick" href="/badges/" aria-label="Kris&#39; Top Pick — what our badges mean"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l4 4 5-7 5 7 4-4-2 12H5z M5 21h14"/></svg> Kris&#39; Top Pick</a>' : s.sp ? '<div class="card-sp-badge">🌵 Sidekick Pick</div>' : ''}
     <label class="cb-label" title="${dis?'Max 3 selected — deselect one to swap':'Compare'}">
       <input type="checkbox" ${on?'checked':''} ${dis?'disabled':''} onchange="toggleSel('${s.slug}',this)" />
       <span class="cb-custom"></span>
@@ -426,7 +426,7 @@ function openCompare() {
       <div class="cmp-row"><div class="cmp-row-lbl">Duration</div><div class="cmp-row-val">${s.duration}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Age Requirement</div><div class="cmp-row-val">${s.age}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Schedule</div><div class="cmp-row-val">${s.schedule}</div></div>
-      <div class="cmp-row"><div class="cmp-row-lbl">Sidekick Pick</div><div class="cmp-row-val">${s.sp?'🌵 Yes':'—'}</div></div>
+      <div class="cmp-row"><div class="cmp-row-lbl">Recommendation</div><div class="cmp-row-val">${["carrot-top","absinthe","vegas-the-show","rouge","mac-king","zombie-burlesque"].includes(s.slug) ? "Kris\x27 Top Pick" : s.sp?"Sidekick Pick":"—"}</div></div>
       <a href="${s.path||'/shows/comedy/'+s.slug+'/'}" class="cmp-col-cta">See ${s.name} →</a>
     </div>`).join('');
   document.getElementById('cmp-modal').classList.add('visible');
