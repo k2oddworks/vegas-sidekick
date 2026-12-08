@@ -31,7 +31,7 @@ jobs:
           python3 scripts/update-dispatch.py --check
       - name: Commit only generated XML
         run: |
-          git add -- news/rss.xml news-sitemap.xml
+          git add -- dispatch-rss.xml news-sitemap.xml
           if git diff --cached --quiet; then
             echo "Feeds already current."
             exit 0

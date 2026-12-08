@@ -526,6 +526,10 @@
 /images/mj-one-seating-chart/part-05.txt /images/seating-charts/michael-jackson-one/source/part-05.txt 301
 /images/mj-one-seating-chart/part-06.txt /images/seating-charts/michael-jackson-one/source/part-06.txt 301
 
+# Keep existing Dispatch feed subscriptions working after the RSS move.
+/news/rss.xml /dispatch-rss.xml 301
+/news/rss.xml/ /dispatch-rss.xml 301
+
 # Dynamic redirects — keep after all static redirects (Cloudflare Workers requirement)
 /play/desert-crossing/* /play/walk-the-strip/ 301
 /shows/adult/absinthe/* /shows/spectaculars/absinthe/ 301

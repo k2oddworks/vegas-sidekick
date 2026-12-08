@@ -5,7 +5,7 @@
     <link>https://vegassidekick.com/news/</link>
     <description>Las Vegas entertainment news, concert announcements, reviews and industry analysis from Vegas Sidekick.</description>
     <language>en-us</language>
-    <atom:link href="https://vegassidekick.com/news/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://vegassidekick.com/dispatch-rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Carmine’s at the Forum Shops Is Worth Making a Night Of</title>
       <link>https://vegassidekick.com/news/carmines-las-vegas-restaurant-review/</link>

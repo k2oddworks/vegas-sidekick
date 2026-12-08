@@ -137,7 +137,7 @@ def generate(records, now):
     sub(channel, "link", BASE + "/news/")
     sub(channel, "description", "Las Vegas entertainment news, concert announcements, reviews and industry analysis from Vegas Sidekick.")
     sub(channel, "language", "en-us")
-    sub(channel, f"{{{ATOM}}}link", href=BASE + "/news/rss.xml", rel="self", type="application/rss+xml")
+    sub(channel, f"{{{ATOM}}}link", href=BASE + "/dispatch-rss.xml", rel="self", type="application/rss+xml")
     sitemap = ET.Element(f"{{{SM}}}urlset")
     count = 0
     for a in records:
@@ -166,7 +166,7 @@ def generate(records, now):
         sub(publication, f"{{{NEWS}}}language", "en")
         sub(news, f"{{{NEWS}}}publication_date", a["original"])
         sub(news, f"{{{NEWS}}}title", a["headline"])
-    outputs = {"news/rss.xml": serialize(rss), "news-sitemap.xml": serialize(sitemap)}
+    outputs = {"dispatch-rss.xml": serialize(rss), "news-sitemap.xml": serialize(sitemap)}
     for content in outputs.values():
         ET.fromstring(content)
     return outputs, count
