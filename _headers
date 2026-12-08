@@ -39,3 +39,6 @@
 # (belt-and-suspenders with the page's noindex meta). Orphan page, not in sitemap.
 /hq/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/dispatch-rss.xml
+  Content-Type: application/rss+xml; charset=UTF-8

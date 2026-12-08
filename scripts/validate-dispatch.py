@@ -24,7 +24,7 @@ class GeneratorTests(unittest.TestCase):
                    record("old", "NewsArticle", 49)]
         output, count = dispatch.generate(records, now)
         self.assertEqual(count, 1)
-        rss = ET.fromstring(output["news/rss.xml"])
+        rss = ET.fromstring(output["dispatch-rss.xml"])
         self.assertEqual(len(rss.findall("./channel/item")), 3)
         self.assertEqual(rss.findtext("./channel/item/title"), "A & B")
         self.assertEqual(parsedate_to_datetime(rss.findtext("./channel/item/pubDate")), records[0]["published"])

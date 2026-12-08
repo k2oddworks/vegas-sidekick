@@ -6,7 +6,7 @@ For every new or substantively revised article:
 - [ ] Use a visible named author with a link to the real author biography; Kris Kidd: /about/kris-kidd/. Identify reviews, analysis, news and promotional material accurately.
 - [ ] Include visible Published and, when substantively revised, Updated dates using time elements with datetime values. Preserve original publication dates; do not refresh dates for template changes.
 - [ ] Use NewsArticle for timely reporting, Article for reviews, analysis and evergreen guides. Include headline matching the visible article, description, representative image, datePublished, dateModified, author name and URL, publisher and canonical mainEntityOfPage. Validate JSON-LD and keep Open Graph dates consistent.
-- [ ] Include links to /editorial/#standards and /editorial/#corrections and /news/rss.xml. Record material factual corrections with dated correction notes. Disclose affiliate links, complimentary access and relevant conflicts.
+- [ ] Include links to /editorial/#standards and /editorial/#corrections and /dispatch-rss.xml. Record material factual corrections with dated correction notes. Disclose affiliate links, complimentary access and relevant conflicts.
 - [ ] Add the article to /news/ and sitemap.xml. RSS is generated automatically from article schema; never reset original publication dates for ordinary edits.
 - [ ] Check the Dispatch feeds GitHub Actions run. It generates news-sitemap.xml from NewsArticle entries published within the last 48 hours and removes expired entries. Do not remove older articles from the ordinary sitemap.
 - [ ] Check canonical URL, indexability, internal links, mobile layout, image rights, and validate RSS and sitemap XML.
