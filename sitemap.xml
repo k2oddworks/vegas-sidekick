@@ -1261,6 +1261,12 @@
     <lastmod>2026-12-07</lastmod>
     <image:image><image:loc>https://vegassidekick.com/images/news/sidekick-report-2027-las-vegas-entertainment.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://vegassidekick.com/badges/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
 
 
