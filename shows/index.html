@@ -278,7 +278,7 @@
       .show-grid .show-card .card-name{overflow-wrap:break-word;}
     }
 </style>
-<link rel="stylesheet" href="/assets/catalog-savings.css?v=price-audit-20261009"><link rel="stylesheet" href="/assets/skip-link.css?v=1"></head>
+<link rel="stylesheet" href="/assets/catalog-savings.css?v=price-audit-20261009"><link rel="stylesheet" href="/assets/skip-link.css?v=1"><style>.card-sp-badge.kris-top-pick{background:#E7C77E!important;color:#242424!important;border-color:#E7C77E!important;text-decoration:none;z-index:3;white-space:nowrap}.card-sp-badge.kris-top-pick svg{flex:none}@media(max-width:520px){.card-sp-badge.kris-top-pick svg{width:9px;height:9px}}</style></head>
 <body><a class="skip-link" href="#main">Skip to content</a>
 <div id="vs-header"></div><main id="main" tabindex="-1">
 
@@ -513,7 +513,7 @@ function renderGrid() {
     const dis = !on && sel.size >= 3;
     return `<div class="show-card${on?' selected':''}${dis?' compare-disabled':''}${s.sp?' has-sidekick-pick':''}" data-category="${s.cat}" id="c-${s.slug}">
   <div class="card-media-col">
-    ${s.sp ? '<div class="card-sp-badge">🌵 Sidekick Pick</div>' : ''}
+    ${["carrot-top","absinthe","vegas-the-show","rouge","mac-king","zombie-burlesque"].includes(s.slug) ? '<a class="card-sp-badge kris-top-pick" href="/badges/" aria-label="Kris&#39; Top Pick — what our badges mean"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6l4 4 5-7 5 7 4-4-2 12H5z M5 21h14"/></svg> Kris&#39; Top Pick</a>' : s.sp ? '<div class="card-sp-badge">🌵 Sidekick Pick</div>' : ''}
     <div class="card-img-wrap">
       <a href="${s.path||'/shows/'+s.cat+'/'+s.slug+'/'}" class="card-img-link"><img src="${s.img}" alt="${s.name} Las Vegas" loading="lazy" /></a>
       <div class="card-cat-tag">${CAT_LABELS[s.cat]}</div>
@@ -606,7 +606,7 @@ function openCompare() {
       <div class="cmp-row"><div class="cmp-row-lbl">Age Requirement</div><div class="cmp-row-val">${s.age}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Schedule</div><div class="cmp-row-val">${s.schedule}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Category</div><div class="cmp-row-val">${CAT_LABELS[s.cat]}</div></div>
-      <div class="cmp-row"><div class="cmp-row-lbl">Sidekick Pick</div><div class="cmp-row-val">${s.sp?'🌵 Yes':'—'}</div></div>
+      <div class="cmp-row"><div class="cmp-row-lbl">Recommendation</div><div class="cmp-row-val">${["carrot-top","absinthe","vegas-the-show","rouge","mac-king","zombie-burlesque"].includes(s.slug) ? "Kris\x27 Top Pick" : s.sp?"Sidekick Pick":"—"}</div></div>
       <a href="${s.path||'/shows/'+s.cat+'/'+s.slug+'/'}" class="cmp-col-cta">See ${s.name} →</a>
     </div>`).join('');
   document.getElementById('cmp-modal').classList.add('visible');
