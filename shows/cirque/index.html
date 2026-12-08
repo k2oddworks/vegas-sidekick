@@ -258,7 +258,7 @@
 <meta name="twitter:title" content="Las Vegas Cirque du Soleil Tickets &amp; Prices | Vegas Sidekick">
 <meta name="twitter:description" content="Compare Las Vegas Cirque du Soleil tickets for O, KÀ, Mystère and Michael Jackson ONE. Check starting prices, showtimes and seating guidance.">
 <meta name="twitter:image" content="https://vegassidekick.com/images/guides/guide-cirque-cover.jpg">
-</head>
+<style>.card-sp-badge.vs-green-pick{background:#D9F36B!important;color:#242424!important;border-color:#D9F36B!important;cursor:pointer;font-family:inherit;z-index:3;white-space:nowrap}.card-sp-badge.vs-green-pick svg{flex:none}.vs-green-tip{position:fixed;z-index:9999;max-width:min(280px,calc(100vw - 16px));padding:12px 14px;border:1px solid #d5c59f;border-radius:12px;background:#fff;color:#242424;font:500 13px/1.5 Inter,Arial,sans-serif;box-shadow:0 6px 24px #0003}@media(max-width:520px){.card-sp-badge.vs-green-pick svg{width:9px;height:9px}}</style></head>
 <body>
 <div id="vs-header"></div>
 
@@ -380,7 +380,7 @@ function renderGrid() {
     return `<div class="show-card${on?' selected':''}${dis?' compare-disabled':''}${s.sp?' sp-pick':''}" data-category="${s.cat||'cirque'}" id="c-${s.slug}">
   <div class="card-img-wrap">
     <a href="/shows/cirque/${s.slug}/" class="card-img-link"><img src="${s.img}" alt="${s.name} Las Vegas" loading="lazy" /></a>
-    ${s.sp ? '<div class="card-sp-badge">🌵 Sidekick Pick</div>' : ''}
+    ${s.sp ? '<button type="button" class="card-sp-badge vs-green-pick" aria-expanded="false" aria-label="Sidekick Pick explanation"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg> Sidekick Pick</button>' : ''}
     <label class="cb-label" title="${dis?'Max 3 selected — deselect one to swap':'Compare'}">
       <input type="checkbox" ${on?'checked':''} ${dis?'disabled':''} onchange="toggleSel('${s.slug}',this)" />
       <span class="cb-custom"></span>
@@ -501,5 +501,5 @@ document.addEventListener('click', function (e) {
   if (link) window.location.href = link.getAttribute('href');
 });
 </script>
-<script src="/assets/catalog-savings.js?v=savings-stage5-20261009"></script></body>
+<script src="/assets/catalog-savings.js?v=savings-stage5-20261009"></script><script>(function(){var tip;function close(){if(tip){tip.remove();tip=null}document.querySelectorAll('.vs-green-pick[aria-expanded=true]').forEach(function(b){b.setAttribute('aria-expanded','false')})}document.addEventListener('click',function(e){var b=e.target.closest('button.vs-green-pick');if(!b){close();return}e.preventDefault();var was=b.getAttribute('aria-expanded')==='true';close();if(was)return;b.setAttribute('aria-expanded','true');tip=document.createElement('div');tip.className='vs-green-tip';tip.setAttribute('role','status');tip.textContent="A show we're happy to recommend. Some selections may be part of a disclosed promotion.";document.body.appendChild(tip);var r=b.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(r.bottom+tip.offsetHeight+8<innerHeight?r.bottom+6:Math.max(8,r.top-tip.offsetHeight-6))+'px'},true);document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});window.addEventListener('resize',close);window.addEventListener('scroll',close,true)})();</script></body>
 </html>
