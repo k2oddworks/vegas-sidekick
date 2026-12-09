@@ -59,6 +59,11 @@ function searchEgg(q){
  let note=form.querySelector('.vs-search-egg-note');
  if(!note){note=document.createElement('div');note.className='vs-search-egg-note';note.setAttribute('role','status');form.appendChild(note)}
  clearTimeout(eggTimer);clearTimeout(eggNoteTimer);row.querySelector('.vs-search-egg')?.remove();note.textContent='';
+ if(key==='spike'){
+  note.textContent="Flattered, but I'm not currently performing. — Spike";
+  eggNoteTimer=setTimeout(()=>{note.textContent=''},7000);
+  return;
+ }
  if(key!=='elvis'&&key!=='jackpot')return;
  const effect=document.createElement('div');effect.className='vs-search-egg';effect.setAttribute('aria-hidden','true');
  if(key==='elvis'){
