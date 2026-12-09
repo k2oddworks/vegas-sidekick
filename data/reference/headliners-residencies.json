@@ -3569,6 +3569,21 @@
         "https://www.ticketmaster.com/event/39006579F69F9EAB"
       ],
       "notes": "PH Live May 30 and September 5, 2027, both at 8 PM."
+    },
+    {
+      "act": "Beck",
+      "venue_id": "bleaulive-theater",
+      "type": "Headliner",
+      "official_url": "https://www.fontainebleaulasvegas.com/event/beck/",
+      "dates": [
+        "2027-05-07"
+      ],
+      "sources": [
+        "https://www.fontainebleaulasvegas.com/event/beck/",
+        "https://www.beck.com/tour/",
+        "https://news.livenationentertainment.com/news/beck-ride-lonesome-tour-north-america-2027-dates-announced"
+      ],
+      "notes": "Ride Lonesome Tour with special guest Wayne Faler; 8 PM. Announced December 8, 2026; general on-sale December 11 at 10 AM PT."
     }
   ],
   "venue_groups": [
