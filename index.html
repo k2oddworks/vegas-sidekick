@@ -139,10 +139,41 @@ body.vs-2027 .vs-deal-input{background:#18212a}
 @media(min-width:981px) and (max-width:1200px){body.vs-2027 #vs-nav .nav-logo img{width:245px}body.vs-2027 #vs-nav .vs-nav-row{gap:8px}}
 @media(max-width:980px){body.vs-2027 #vs-nav .vs-nav-row{padding-inline:8px 12px;gap:6px}body.vs-2027 #vs-nav .nav-logo{height:60px;min-width:0}body.vs-2027 #vs-nav .nav-logo img{width:min(270px,calc(100vw - 106px));height:60px;max-width:100%}body.vs-2027 #vs-nav .nav-cta{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/show-badges.css?v=1"><script defer src="/assets/show-badges.js?v=1"></script></head>
+<link rel="stylesheet" href="/assets/show-badges.css?v=1"><script defer src="/assets/show-badges.js?v=1"></script><style>
+.spike-egg{position:relative;min-width:0;width:min(100%,290px);justify-self:center;align-self:center}
+.spike-egg-button{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;position:relative;touch-action:manipulation;border-radius:20px}
+.vs-2027 .spike-egg-button .hero-mascot{width:100%;height:auto}
+.spike-egg-button:focus-visible{outline:2px solid #B5D521;outline-offset:3px}
+.spike-egg-bubble{position:absolute;z-index:3;right:0;bottom:90%;width:max-content;max-width:min(210px,65vw);padding:9px 13px;background:#F8EAD6;color:#0B0F1A;border:1px solid #B5D521;border-radius:12px;font-size:.8rem;font-weight:700;box-shadow:0 6px 20px #0005;pointer-events:none}
+.spike-egg-bubble:empty{display:none}
+.spike-egg-button[data-move="1"] img{animation:spikeHop .55s ease}
+.spike-egg-button[data-move="2"] img{animation:spikeSpin .65s ease}
+.spike-egg-button[data-move="3"] img{animation:spikeBloom .7s ease}
+.spike-egg-button[data-move="4"] img{animation:spikeShake .55s ease}
+.spike-egg-button[data-move="5"] img{animation:spikeLean .6s ease}
+.spike-egg-button[data-move="1"]:after,.spike-egg-button[data-move="3"]:after{content:"✦";position:absolute;top:28%;right:21%;color:#FFC247;font-size:clamp(16px,4vw,36px);text-shadow:0 0 12px #fff;animation:spikeSpark .65s ease both;pointer-events:none}
+.spike-egg-button[data-move="3"]:after{content:"✧ ✦ ✧";top:4%;right:5%;white-space:nowrap}
+@keyframes spikeHop{50%{transform:translateY(-13%) scale(1.05)}}
+@keyframes spikeSpin{45%{transform:rotateY(180deg)}90%{transform:rotateY(360deg) rotate(8deg)}100%{transform:none}}
+@keyframes spikeBloom{50%{transform:scale(1.1);filter:drop-shadow(0 0 15px #FFC247)}}
+@keyframes spikeShake{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes spikeLean{50%{transform:scale(1.13) rotate(-5deg)}}
+@keyframes spikeSpark{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.3)}}
+#spike-insider-dialog{position:fixed;inset:0;margin:auto;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #B5D521;border-radius:20px;background:#0B0F1A;color:#F8EAD6;padding:24px;box-shadow:0 20px 70px #0008}
+#spike-insider-dialog::backdrop{background:#0009}
+#spike-insider-dialog h2{font-size:1.35rem;line-height:1.2;margin-bottom:12px}
+#spike-insider-dialog p{font-size:.9rem;line-height:1.5;margin:10px 0}
+#spike-insider-dialog input{width:100%;padding:12px;border:1px solid #aaa;border-radius:9px;background:#fff;color:#0B0F1A;font-size:16px;margin:6px 0 10px}
+#spike-insider-dialog button{width:100%;min-height:44px;border:0;border-radius:9px;background:#B5D521;color:#0B0F1A;font-weight:800;cursor:pointer}
+#spike-insider-dialog .spike-skip{background:none;color:#F8EAD6;margin-top:8px;font-weight:500}
+#spike-insider-dialog button:disabled{opacity:.6;cursor:wait}
+#spike-insider-dialog :focus-visible{outline:2px solid #FFC247;outline-offset:3px}
+@media(max-width:760px){.spike-egg-bubble{bottom:100%;font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){.spike-egg-button img,.spike-egg-button:after{animation:none!important}.spike-egg-button:after{display:none}}
+</style></head>
 <body class="vs-2027"><a class="skip-link" href="#main">Skip to content</a>
 <div id="vs-header"></div><main id="main" tabindex="-1">
-<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow"><i></i> Las Vegas show tickets · built for comparison</div><h1>Vegas has a <span>show for that.</span></h1><p class="hero-copy">Vegas Sidekick puts actual shows and starting prices first. Compare the lineup, then use our local guides and practical booking context when you need help choosing.</p></div><img class="hero-mascot" src="/images/brand/2027/spike-mascot-transparent.png" alt="Spike, the Vegas Sidekick mascot" width="1254" height="1254" fetchpriority="high"></div></section>
+<section class="hero"><div class="wrap hero-inner"><div><div class="eyebrow"><i></i> Las Vegas show tickets · built for comparison</div><h1>Vegas has a <span>show for that.</span></h1><p class="hero-copy">Vegas Sidekick puts actual shows and starting prices first. Compare the lineup, then use our local guides and practical booking context when you need help choosing.</p></div><div class="spike-egg"><button type="button" class="spike-egg-button" aria-label="Interact with Spike"><img class="hero-mascot" src="/images/brand/2027/spike-mascot-transparent.png" alt="" width="1254" height="1254" fetchpriority="high"></button><span class="spike-egg-bubble" role="status" aria-live="polite"></span></div></div></section>
 <section aria-label="Browse Las Vegas shows" class="shop-tools"><div class="wrap"><form action="/search/" class="search-row" id="homeShowSearch" method="get" role="search"><input aria-label="Search all Vegas shows" autocomplete="off" id="homeShowQuery" name="q" placeholder="Search all shows, hotels, categories, prices…" type="search"/><button type="submit">Search</button></form><nav aria-label="Browse show categories" class="chips"><a class="chip active" href="/shows/">All</a><a class="chip" href="/shows/comedy/">Comedy</a><a class="chip" href="/shows/magic/">Magic</a><a class="chip cirque" href="/shows/cirque/">Cirque</a><a class="chip" href="/shows/music/">Music &amp; Variety</a><a class="chip" href="/shows/spectaculars/">Spectaculars</a><a class="chip" href="/shows/family/">Family</a><a class="chip" href="/shows/adult/">Adult</a></nav><div class="shop-deals-row"><a class="shop-deals-link" href="/shows/deals/">See Current Ticket Discounts →</a></div></div></section>
 <section class="catalog" id="catalog"><div class="wrap"><div class="section-head"><div><h2>Start with these 12.</h2></div><p>A mix of Vegas Sidekick favorites, big-name Vegas staples, useful price points and shows with schedules that make them realistic options for most trips.</p></div><div class="show-grid" id="featuredGrid">
 <a class="show-card" data-search="vegas the show classic showgirls music planet hollywood" href="/shows/music/vegas-the-show/"><div class="poster"><img alt="VEGAS! The Show" loading="eager" src="/images/product-photos/vegas-the-show/vegas-the-show-hero.webp"/></div><div class="card-body"><div class="card-name">VEGAS! The Show</div><div class="card-venue">Saxe Theater · Planet Hollywood</div><div class="price-row"><div><div class="from">From</div><div class="price">$63</div></div><span class="arrow">→</span></div></div></a>
@@ -198,4 +229,31 @@ body.vs-2027 .vs-deal-input{background:#18212a}
     setTimeout(function(){observer.disconnect();applyBrand();},15000);
   }
 })();</script>
-</body></html>
+<dialog id="spike-insider-dialog" aria-labelledby="spike-insider-title"><h2 id="spike-insider-title">Okay, that's enough. We're basically friends now. You owe me your email address.</h2><p>Join Spike's Insider List for occasional emails with ticket deals, Vegas entertainment news, show updates and who's coming to town. Free. Unsubscribe anytime.</p><form id="spike-insider-form"><label for="spike-insider-email">Email address</label><input id="spike-insider-email" type="email" autocomplete="email" required placeholder="your@email.com"><button type="submit">Fine, you win.</button></form><p id="spike-insider-status" role="status" aria-live="polite"></p><button class="spike-skip" type="button">Not today, prickly boy.</button></dialog>
+<script>
+(function(){
+'use strict';
+const button=document.querySelector('.spike-egg-button'),bubble=document.querySelector('.spike-egg-bubble'),dialog=document.getElementById('spike-insider-dialog'),form=document.getElementById('spike-insider-form'),status=document.getElementById('spike-insider-status'),skip=dialog.querySelector('.spike-skip'),email=document.getElementById('spike-insider-email'),submit=form.querySelector('button');
+let taps=0,timer,joined=false,offered=false,busy=false;
+const lines=["Oh, hey.","Yes, I'm a cactus.","You're easily entertained.","Don't you have a show to book?"];
+function say(message){clearTimeout(timer);bubble.textContent=message;timer=setTimeout(function(){bubble.textContent=''},2600)}
+function subscribed(){try{return joined||localStorage.getItem('vs_deal_alert_captured')==='1'}catch(e){return joined}}
+button.addEventListener('click',function(){
+ taps=taps%5+1;button.removeAttribute('data-move');void button.offsetWidth;button.dataset.move=String(taps);
+ if(taps<5){say(lines[taps-1]);return}
+ if(subscribed()){say("You're already in the club.");return}
+ if(offered){say("Still a cactus.");return}
+ offered=true;say("Okay, that's enough.");
+ if(typeof dialog.showModal==='function'){dialog.showModal();try{sessionStorage.setItem('vs_deal_alert_shown_session','1')}catch(e){}}
+ else{const footer=document.getElementById('vsEmailInput');if(footer)footer.focus()}
+});
+skip.addEventListener('click',function(){dialog.close()});
+dialog.addEventListener('close',function(){button.focus({preventScroll:true});if(!joined)say("Worth a shot.")});
+form.addEventListener('submit',async function(e){
+ e.preventDefault();if(busy||!form.reportValidity())return;busy=true;submit.disabled=true;submit.textContent='Joining…';status.textContent='';
+ try{const response=await fetch('https://subscribe.vegassidekick.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email.value.trim()})});if(!response.ok)throw Error('Subscription failed');joined=true;try{localStorage.setItem('vs_deal_alert_captured','1')}catch(e){}form.hidden=true;status.textContent="You're in. Spike's on it.";skip.textContent='Back to the shows';skip.focus();}
+ catch(e){status.textContent='Could not sign you up. Please try again.';submit.disabled=false;submit.textContent='Fine, you win.'}
+ finally{busy=false}
+});
+})();
+</script></body></html>
