@@ -160,6 +160,7 @@ body.vs-2027 .vs-deal-input{background:#18212a}
 @keyframes spikeLean{50%{transform:scale(1.13) rotate(-5deg)}}
 @keyframes spikeSpark{0%,100%{opacity:0;transform:scale(.3)}45%{opacity:1;transform:scale(1.3)}}
 #spike-insider-dialog{position:fixed;inset:0;margin:auto;width:min(400px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:1px solid #B5D521;border-radius:20px;background:#0B0F1A;color:#F8EAD6;padding:24px;box-shadow:0 20px 70px #0008}
+#spike-insider-dialog.spike-dialog-fallback{z-index:10001;box-shadow:0 0 0 100vmax #0009,0 20px 70px #0008}
 #spike-insider-dialog::backdrop{background:#0009}
 #spike-insider-dialog h2{font-size:1.35rem;line-height:1.2;margin-bottom:12px}
 #spike-insider-dialog p{font-size:.9rem;line-height:1.5;margin:10px 0}
@@ -234,20 +235,20 @@ body.vs-2027 .vs-deal-input{background:#18212a}
 (function(){
 'use strict';
 const button=document.querySelector('.spike-egg-button'),bubble=document.querySelector('.spike-egg-bubble'),dialog=document.getElementById('spike-insider-dialog'),form=document.getElementById('spike-insider-form'),status=document.getElementById('spike-insider-status'),skip=dialog.querySelector('.spike-skip'),email=document.getElementById('spike-insider-email'),submit=form.querySelector('button');
-let taps=0,timer,joined=false,offered=false,busy=false;
+let taps=0,timer,joined=false,busy=false;
 const lines=["Oh, hey.","Yes, I'm a cactus.","You're easily entertained.","Don't you have a show to book?"];
 function say(message){clearTimeout(timer);bubble.textContent=message;timer=setTimeout(function(){bubble.textContent=''},2600)}
-function subscribed(){try{return joined||localStorage.getItem('vs_deal_alert_captured')==='1'}catch(e){return joined}}
 button.addEventListener('click',function(){
  taps=taps%5+1;button.removeAttribute('data-move');void button.offsetWidth;button.dataset.move=String(taps);
  if(taps<5){say(lines[taps-1]);return}
- if(subscribed()){say("You're already in the club.");return}
- if(offered){say("Still a cactus.");return}
- offered=true;say("Okay, that's enough.");
- if(typeof dialog.showModal==='function'){dialog.showModal();try{sessionStorage.setItem('vs_deal_alert_shown_session','1')}catch(e){}}
- else{const footer=document.getElementById('vsEmailInput');if(footer)footer.focus()}
+ if(joined){say("You're already in the club.");return}
+ say("Okay, that's enough.");
+ if(!dialog.open){
+   try{dialog.showModal()}catch(e){dialog.setAttribute('open','');dialog.classList.add('spike-dialog-fallback')}
+   try{sessionStorage.setItem('vs_deal_alert_shown_session','1')}catch(e){}
+ }
 });
-skip.addEventListener('click',function(){dialog.close()});
+skip.addEventListener('click',function(){if(dialog.classList.contains('spike-dialog-fallback')){dialog.removeAttribute('open');dialog.classList.remove('spike-dialog-fallback');button.focus({preventScroll:true});if(!joined)say("Worth a shot.")}else{dialog.close()}});
 dialog.addEventListener('close',function(){button.focus({preventScroll:true});if(!joined)say("Worth a shot.")});
 form.addEventListener('submit',async function(e){
  e.preventDefault();if(busy||!form.reportValidity())return;busy=true;submit.disabled=true;submit.textContent='Joining…';status.textContent='';
