@@ -3379,7 +3379,7 @@
       "name": "Tape Face",
       "category": "comedy",
       "status": "active",
-      "our_price": 45,
+      "our_price": 57,
       "regular_price": 71,
       "runtime_minutes": 75,
       "age_summary": "All ages",
@@ -3395,7 +3395,7 @@
       "notes": "Spotlight product and current category show $57 compared with $71; reserve large green banner for $20+ only.",
       "spotlight": {
         "name": "Tape Face Las Vegas",
-        "our_price": 45,
+        "our_price": 57,
         "regular_price": 71,
         "location": "The Underground Theater - MGM Grand",
         "runtime_minutes": 75,
@@ -3435,10 +3435,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/comedy/tape-face/ref/vegassidekick",
         "age_label": "All ages"
       },
-      "savings_amount": 26,
-      "savings_percent": 37,
+      "savings_amount": 14,
+      "savings_percent": 20,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-08"
     },
     {
       "slug": "australian-bee-gees",
