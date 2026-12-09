@@ -24,6 +24,10 @@
 @keyframes vsReel{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
 .vs-search-egg-note{color:#FFC247;font-weight:700;font-size:.8rem;margin-top:8px;min-height:0}
 .vs-search-egg-note:empty{display:none}
+.vs-search-egg-note:has(.vs-search-egg-spike){display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #B5D52166;border-radius:12px;background:#B5D5210d;font-size:.95rem;line-height:1.35}
+.vs-search-egg-spike{width:48px;height:48px;flex:0 0 48px;object-fit:contain;transform-origin:center bottom;animation:vsMiniSpikeDance .85s ease-in-out 5}
+@keyframes vsMiniSpikeDance{0%,100%{transform:none}20%{transform:translateY(-5px) rotate(-13deg)}40%{transform:rotate(12deg)}60%{transform:translateY(-5px) rotate(13deg)}80%{transform:rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.vs-search-egg-spike{animation:none}}
 @media(prefers-reduced-motion:reduce){.vs-search-egg-star,.vs-search-egg-slot span b{animation:none!important}}
 </style></head>
 <body>
@@ -60,7 +64,9 @@ function searchEgg(q){
  if(!note){note=document.createElement('div');note.className='vs-search-egg-note';note.setAttribute('role','status');form.appendChild(note)}
  clearTimeout(eggTimer);clearTimeout(eggNoteTimer);row.querySelector('.vs-search-egg')?.remove();note.textContent='';
  if(key==='spike'){
-  note.textContent="Flattered, but I'm not currently performing. — Spike";
+  const mascot=document.createElement('img');mascot.className='vs-search-egg-spike';mascot.src='/images/brand/2027/spike-icon-flat.png';mascot.alt='';mascot.width=48;mascot.height=48;
+  const message=document.createElement('span');message.textContent="Flattered, but I'm not currently performing. — Spike";
+  note.replaceChildren(mascot,message);
   eggNoteTimer=setTimeout(()=>{note.textContent=''},7000);
   return;
  }
