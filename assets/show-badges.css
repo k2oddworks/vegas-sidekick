@@ -1,0 +1,11 @@
+/* Shared badge styles: all six types and paid placement disclosures. */
+.vs-badge-group{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0;margin:5px 0 8px;max-width:100%}
+.vs-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:28px;max-width:100%;padding:5px 9px;border:1px solid #24242440;border-radius:999px;background:var(--vs-badge-color);color:#242424;font:700 12px/1.2 Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer;white-space:normal;box-sizing:border-box}
+.vs-badge svg{width:14px;height:14px;flex:0 0 14px}
+.vs-badge:focus-visible{outline:2px solid #193c20;outline-offset:3px}
+.vs-badge-group--hero{margin:0 0 10px}.vs-badge-group--hero .vs-badge{min-height:32px;font-size:13px}
+.vs-badge-tip{position:fixed;z-index:10000;max-width:min(310px,calc(100vw - 16px));padding:12px 14px;border:1px solid #c8c8bc;border-radius:12px;background:#fff;color:#242424;font:500 14px/1.5 Inter,Arial,sans-serif;box-shadow:0 6px 24px #0003;box-sizing:border-box}
+.vs-promoted{display:block;color:#242424;background:#fff;border:1px solid #8a8a80;border-radius:6px;padding:5px 8px;font:700 12px/1.4 Inter,Arial,sans-serif}
+.vs-badge-group--sticky{display:none}
+@media(max-width:800px){.mobile-bar.vs-badge-sticky-visible .vs-badge-group--sticky{display:flex;margin:0 0 7px;justify-content:center}.vs-badge-group--sticky .vs-badge{min-height:28px;font-size:12px}body.vs-badge-sticky-active{padding-bottom:calc(165px + env(safe-area-inset-bottom))!important}}
+@media(max-width:520px){#show-grid .vs-badge-group--card{grid-column:1/-1;grid-row:4;margin:5px 0 0}.vs-badge-group--card .vs-badge{font-size:12px;min-height:28px;padding:4px 7px}.vs-badge-group--card .vs-badge svg{width:13px;height:13px;flex-basis:13px}}
