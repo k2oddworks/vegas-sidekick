@@ -269,16 +269,19 @@ h1{margin-top:12px;max-width:930px;font-size:clamp(2.6rem,6vw,5rem);line-height:
     });
   }
 
+  function isMyrons(e){return e.venue_id==='smith-center'&&/^myron['’]s$/i.test(e.room||'')}
+  function eventVenueName(e,v){return isMyrons(e)?"Myron's at the Smith Center":v.name}
+
   function cardMarkup(e){
     const v=venueById(e.venue_id);
     const extra=(e.subtitle?'<span class="event-subtitle">'+escapeHtml(e.subtitle)+'</span>':'')+
       (e.support?'<span class="support"><b>With:</b> '+escapeHtml(e.support)+'</span>':'');
-    const locationDetail=[v.property,e.room].filter(Boolean).join(' · ');
+    const locationDetail=[v.property,isMyrons(e)?null:e.room].filter(Boolean).join(' · ');
     const timeLabel=e.time_label||'Doors';
     return '<article class="event-row">'+
       '<div class="event-copy"><div class="event-name">'+escapeHtml(e.name)+'</div>'+extra+'<span class="badge">'+escapeHtml(e.type)+'</span></div>'+
       '<div class="date-wrap"><span class="date-pill"><strong>'+dayNum(e.date)+'</strong><small>'+escapeHtml(weekday(e.date))+'</small></span></div>'+
-      '<div class="venue">'+escapeHtml(v.name)+'<small>'+escapeHtml(locationDetail)+'</small></div>'+
+      '<div class="venue">'+escapeHtml(eventVenueName(e,v))+'<small>'+escapeHtml(locationDetail)+'</small></div>'+
       '<div class="door"><span>'+escapeHtml(timeLabel)+'</span><b>'+escapeHtml(e.doors)+'</b></div>'+
       '<a class="official" href="'+escapeHtml(e.official_url)+'" target="_blank" rel="noopener">Event / tickets ↗</a>'+
     '</article>';
@@ -315,7 +318,7 @@ h1{margin-top:12px;max-width:930px;font-size:clamp(2.6rem,6vw,5rem);line-height:
       return '<article class="act-card"><h3>'+escapeHtml(e.name)+'</h3>'+
         (e.subtitle?'<span class="event-subtitle">'+escapeHtml(e.subtitle)+'</span>':'')+
         (e.support?'<span class="support"><b>With:</b> '+escapeHtml(e.support)+'</span>':'')+
-        '<span class="venue">'+escapeHtml(v.name)+(e.room?' · '+escapeHtml(e.room):'')+'</span><div class="act-meta"><span class="mini-date">'+escapeHtml(monthShort(e.date))+' '+dayNum(e.date)+'</span><span class="mini-date">'+escapeHtml(e.time_label||'Doors')+' '+escapeHtml(e.doors)+'</span><span class="badge">'+escapeHtml(e.type)+'</span></div>'+
+        '<span class="venue">'+escapeHtml(eventVenueName(e,v))+(e.room&&!isMyrons(e)?' · '+escapeHtml(e.room):'')+'</span><div class="act-meta"><span class="mini-date">'+escapeHtml(monthShort(e.date))+' '+dayNum(e.date)+'</span><span class="mini-date">'+escapeHtml(e.time_label||'Doors')+' '+escapeHtml(e.doors)+'</span><span class="badge">'+escapeHtml(e.type)+'</span></div>'+
         '<a class="official" href="'+escapeHtml(e.official_url)+'" target="_blank" rel="noopener">Event / tickets ↗</a></article>';
     }).join('')+'</div>';
   }
