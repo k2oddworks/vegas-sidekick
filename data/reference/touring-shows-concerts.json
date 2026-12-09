@@ -1940,6 +1940,16 @@
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
     },
     {
+      "name": "Jimmy Webb",
+      "date": "2027-02-06",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "Myron’s",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/2627/jimmy-webb-live/"
+    },
+    {
       "name": "Phat Cat Swinger",
       "date": "2027-02-07",
       "doors": "See listing",
@@ -2253,6 +2263,16 @@
       "official_url": "https://virginhotelslv.com/event/the-plot-in-you/"
     },
     {
+      "name": "The Everly Brothers Experience feat. The Zmed Brothers",
+      "date": "2027-03-26",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "Myron’s",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/t/design-your-own-series/"
+    },
+    {
       "name": "Frank Turner & The Sleeping Souls",
       "subtitle": "Last Evenings World Tour · Skinny Lister & Beans On Toast",
       "date": "2027-03-27",
@@ -2262,6 +2282,16 @@
       "room": "Music Hall",
       "venue_id": "house-of-blues-las-vegas",
       "official_url": "https://www.livenation.com/event/1A9Zk4oGkdNT3tq/frank-turner-the-sleeping-souls-last-evenings-world-tour"
+    },
+    {
+      "name": "Storm Large",
+      "date": "2027-03-27",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "Myron’s",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/t/design-your-own-series/"
     },
     {
       "name": "Alexisonfire & Poison the Well",
@@ -2329,6 +2359,14 @@
       "official_url": "https://www.belairebackyardlv.com/concertseries/"
     },
     {
+      "name": "Tove Lo — ESTRUS Tour",
+      "date": "2027-04-13",
+      "doors": "7:00 PM",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://www.ticketmaster.com/tove-lo-estrus-tour-las-vegas-nevada-04-13-2027/event/17006581E58A2316"
+    },
+    {
       "name": "Gang of Youths",
       "date": "2027-04-14",
       "doors": "7:00 PM",
@@ -2374,6 +2412,16 @@
       "type": "Concert",
       "venue_id": "house-of-blues-las-vegas",
       "official_url": "https://www.axs.com/venues/128643/house-of-blues-las-vegas-las-vegas-tickets"
+    },
+    {
+      "name": "Danielle Nicole",
+      "date": "2027-05-07",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "Myron’s",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/t/design-your-own-series/"
     },
     {
       "name": "Bored Teachers — Is It Friday Yet?!",
