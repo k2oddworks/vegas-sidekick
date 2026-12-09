@@ -257,41 +257,4 @@ form.addEventListener('submit',async function(e){
  finally{busy=false}
 });
 })();
-</script><style id="vs-spike-escape-style">
-.vs-spike-runner{position:fixed;z-index:205;pointer-events:none;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 3px 4px #0007)}
-.vs-spike-escape-bubble{position:fixed;z-index:206;pointer-events:none;background:#F8EAD6;color:#0B0F1A;border:1px solid #B5D521;border-radius:12px;padding:8px 13px;font:700 13px Inter,sans-serif;box-shadow:0 4px 16px #0006;white-space:nowrap}
-</style>
-<script>
-(function(){
- const logo=document.querySelector('#vs-nav .nav-logo');
- if(!logo)return;
- let taps=0,last=0,running=false;
- const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- logo.addEventListener('click',function(e){
-  if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
-  e.preventDefault();
-  if(running)return;
-  const now=Date.now();taps=now-last>1800?1:taps+1;last=now;
-  if(taps!==4)return;taps=0;running=true;
-  const mobile=document.getElementById('vsMobileMenuButton');
-  const end=mobile&&mobile.getClientRects().length?mobile:document.getElementById('vsDesktopSearchButton');
-  const a=logo.getBoundingClientRect(),b=(end||logo).getBoundingClientRect();
-  const runner=document.createElement('img');runner.className='vs-spike-runner';runner.src='/images/brand/2027/spike-icon-flat.png';runner.alt='';runner.setAttribute('aria-hidden','true');
-  runner.style.left=(a.left+a.width*.47-19)+'px';runner.style.top=(a.top+a.height/2-19)+'px';
-  const dx=b.left+b.width/2-(a.left+a.width*.47),dy=b.top+b.height/2-(a.top+a.height/2);
-  function finish(){
-   runner.remove();
-   if(end&&!reduced()&&end.animate)end.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(12deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],{duration:420});
-   const bubble=document.createElement('div');bubble.className='vs-spike-escape-bubble';bubble.setAttribute('role','status');bubble.textContent='You saw nothing.';
-   bubble.style.top=(b.bottom+7)+'px';bubble.style.right=Math.max(8,innerWidth-b.right)+'px';document.body.appendChild(bubble);
-   setTimeout(function(){bubble.remove();running=false},1600);
-  }
-  if(reduced()||!runner.animate){finish();return}
-  document.body.appendChild(runner);
-  const frames=[{transform:'translate(0,0) scale(.25)',opacity:0},{transform:'translate(0,-12px) scale(1.15)',opacity:1,offset:.12}];
-  for(let i=1;i<=8;i++){const p=i/9;frames.push({transform:'translate('+dx*p+'px,'+(dy*p+(i%2?-9:2))+'px) rotate('+(i%2?-15:15)+'deg)',opacity:1,offset:.12+.76*p})}
-  frames.push({transform:'translate('+dx+'px,'+dy+'px) scale(.15)',opacity:0});
-  const animation=runner.animate(frames,{duration:1450,easing:'linear',fill:'forwards'});animation.onfinish=finish;animation.oncancel=finish;
- });
-})();
 </script></body></html>
