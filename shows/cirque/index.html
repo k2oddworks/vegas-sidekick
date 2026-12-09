@@ -355,10 +355,10 @@
 
 <script>
 const SHOWS = [
-  { order:1, slug:'mystere', name:'Mystère', subtitle:'by Cirque du Soleil', venue:'Mystère Theatre – TI Hotel', price:55, pd:'$55', sp:false, pills:['Start Here for Cirque','The Original'], img:'/images/product-photos/mystere/mystere-hero.jpg', duration:'90 min', age:'All ages', schedule:'Mon, Tue, Fri, Sat, Sun · 6:30 PM & 9 PM' },
-  { order:2, slug:'o', name:'"O"', subtitle:'by Cirque du Soleil', venue:'O Theatre – Bellagio', price:121, pd:'$121', sp:false, pills:['Most Iconic Show','Aquatic Spectacle'], img:'/images/product-photos/o/o-hero.jpg', duration:'90 min', age:'5+', schedule:'Wed, Thu, Fri, Sat, Sun · 6:30 PM & 9 PM' },
-  { order:3, slug:'ka', name:'KÀ', subtitle:'by Cirque du Soleil', venue:'KÀ Theatre – MGM Grand', price:70, pd:'$70', sp:false, pills:['Most Dramatic','Battle Spectacle'], img:'/images/product-photos/ka/ka-hero.jpg', duration:'90 min', age:'3+', schedule:'Mon, Tue, Wed · 6 PM & 8:30 PM; Sat, Sun · 4:30 PM & 7 PM' },
-  { order:4, slug:'michael-jackson-one', name:'Michael Jackson ONE', subtitle:'by Cirque du Soleil', venue:'Mandalay Bay Theatre – The Mandalay Bay Hotel', price:115, pd:'$115', sp:false, pills:['MJ Tribute','Family Favorite'], img:'/images/product-photos/michael-jackson-one/mj-one-hero.jpg', duration:'90 min', age:'5+', schedule:'Mon, Thu, Fri, Sat, Sun · 6:30 PM & 9 PM' },
+  { order:1, slug:'mystere', name:'Mystère', subtitle:'by Cirque du Soleil', venue:'Mystère Theatre – TI Hotel', price:55, pd:'$55', pills:['Start Here for Cirque','The Original'], img:'/images/product-photos/mystere/mystere-hero.jpg', duration:'90 min', age:'All ages', schedule:'Mon, Tue, Fri, Sat, Sun · 6:30 PM & 9 PM' },
+  { order:2, slug:'o', name:'"O"', subtitle:'by Cirque du Soleil', venue:'O Theatre – Bellagio', price:121, pd:'$121', pills:['Most Iconic Show','Aquatic Spectacle'], img:'/images/product-photos/o/o-hero.jpg', duration:'90 min', age:'5+', schedule:'Wed, Thu, Fri, Sat, Sun · 6:30 PM & 9 PM' },
+  { order:3, slug:'ka', name:'KÀ', subtitle:'by Cirque du Soleil', venue:'KÀ Theatre – MGM Grand', price:70, pd:'$70', pills:['Most Dramatic','Battle Spectacle'], img:'/images/product-photos/ka/ka-hero.jpg', duration:'90 min', age:'3+', schedule:'Mon, Tue, Wed · 6 PM & 8:30 PM; Sat, Sun · 4:30 PM & 7 PM' },
+  { order:4, slug:'michael-jackson-one', name:'Michael Jackson ONE', subtitle:'by Cirque du Soleil', venue:'Mandalay Bay Theatre – The Mandalay Bay Hotel', price:115, pd:'$115', pills:['MJ Tribute','Family Favorite'], img:'/images/product-photos/michael-jackson-one/mj-one-hero.jpg', duration:'90 min', age:'5+', schedule:'Mon, Thu, Fri, Sat, Sun · 6:30 PM & 9 PM' },
 ];
 
 let sort = 'order';
@@ -389,7 +389,7 @@ function renderGrid() {
   </div>
   <div class="card-body">
     <a href="/shows/cirque/${s.slug}/" class="card-name-link"><div class="card-name">${s.name}${s.subtitle?'<br><span class="card-subtitle">'+s.subtitle+'</span>':''}</div></a>
-    <div class="card-venue">${s.venue}</div>${window.VSBadges.html(s.slug)}
+    <div class="card-venue">${s.venue}</div>${(window.VSBadges?.html(s.slug)||'')}
     <div class="card-pills">
       <span class="card-pill cp1">${s.pills[0]}</span>
       <span class="card-pill cp2">${s.pills[1]}</span>
@@ -460,7 +460,7 @@ function openCompare() {
       <div class="cmp-row"><div class="cmp-row-lbl">Duration</div><div class="cmp-row-val">${s.duration}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Age Requirement</div><div class="cmp-row-val">${s.age}</div></div>
       <div class="cmp-row"><div class="cmp-row-lbl">Schedule</div><div class="cmp-row-val">${s.schedule}</div></div>
-      <div class="cmp-row"><div class="cmp-row-lbl">Recommendations</div><div class="cmp-row-val">${window.VSBadges.labels(s.slug)}</div></div>
+      <div class="cmp-row"><div class="cmp-row-lbl">Recommendations</div><div class="cmp-row-val">${(window.VSBadges?.labels(s.slug)||'—')}</div></div>
       <a href="/shows/cirque/${s.slug}/" class="cmp-col-cta">See ${s.name} →</a>
     </div>`).join('');
   document.getElementById('cmp-modal').classList.add('visible');
