@@ -22,3 +22,11 @@ body.vs-seat-2027 .vs-room-image-layout .vs-room-card.is-active{border-color:#26
 body.vs-seat-2027 .vs-room-image-layout.vs-room-precise-highlight .vs-room-image-hit{stroke:#267a0d}
 body.vs-seat-2027 .vs-room-image-layout.vs-room-precise-highlight .vs-room-image-hit.is-active{filter:none;stroke-opacity:1}
 @media(prefers-reduced-motion:reduce){body.vs-seat-2027 .approved-seat-map .approved-seat-hit.is-tapped{animation:none!important}}
+
+/* Canonical gallery moves the original buttons out of .gallery and clones thumbnails. */
+body.vs-seat-2027 #photos .vs-gallery-slide[data-chart],
+body.vs-seat-2027 #photos .vs-gallery-thumb[data-chart]{background:#faf6eb!important}
+body.vs-seat-2027 #photos .vs-gallery-slide[data-chart] img,
+body.vs-seat-2027 #photos .vs-gallery-thumb[data-chart] img,
+body.vs-seat-2027 .vs-gallery-dialog img[src*="/images/seating-charts/"]{filter:url(#vs-seat-light-2027)!important;object-fit:contain!important;background:#faf6eb!important}
+body.vs-seat-2027 #photos .vs-gallery-slide[data-chart] .vs-gallery-label{background:#234b32;color:#fffaf0}
