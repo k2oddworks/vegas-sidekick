@@ -1,0 +1,24 @@
+/* Opt-in 2027 seating guide. No geometry changes. */
+body.vs-seat-2027 .approved-seat-map,body.vs-seat-2027 .vs-room-map,body.vs-seat-2027 .gallery .approved-chart-gallery img,body.vs-seat-2027 .vs-chart-gallery,body.vs-seat-2027 .vs-chart-gallery img{background:#faf6eb!important;border-color:#ded2bd}
+body.vs-seat-2027 .approved-seat-map>img,body.vs-seat-2027 .vs-room-map svg image,body.vs-seat-2027 .gallery .approved-chart-gallery img,body.vs-seat-2027 .vs-chart-gallery img,body.vs-seat-2027 #lightboxImg[src*="/images/seating-charts/"]{filter:url(#vs-seat-light-2027)}
+body.vs-seat-2027 .approved-seat-map .approved-seat-hit:hover{background:#267a0d18}
+body.vs-seat-2027 .approved-seat-map .approved-seat-hit.is-active{background:#267a0d35!important;filter:none!important}
+body.vs-seat-2027 .approved-seat-map .approved-seat-hit:focus-visible{outline:3px solid #234b32!important;outline-offset:-4px;background:#b5d52155}
+body.vs-seat-2027 .approved-seat-map .approved-seat-hit.is-tapped{animation:vsSeatGreenPulse .4s ease-out!important}
+@keyframes vsSeatGreenPulse{0%,100%{background:#267a0d35}50%{background:#b5d52188}}
+body.vs-seat-2027 .approved-seat-detail,body.vs-seat-2027 .vs-room-detail{background:#fffaf0;border-color:#ded2bd;color:#234b32}
+body.vs-seat-2027 .approved-seat-tag{color:#267a0d}
+body.vs-seat-2027 .approved-seat-detail p,body.vs-seat-2027 .approved-seat-note,body.vs-seat-2027 .vs-room-detail p{color:#374439}
+body.vs-seat-2027 .vs-seat-popup,body.vs-seat-2027 [data-mobile-popup="fixed"] .vs-room-mobile.is-open{background:#fffaf0;border-color:#769942;color:#234b32;box-shadow:0 12px 32px #223a2633}
+body.vs-seat-2027 .vs-seat-popup-badge,body.vs-seat-2027 .vs-room-detail .tag{background:#d9f36b;color:#234b32}
+body.vs-seat-2027 .vs-seat-popup h3{color:#234b32}
+body.vs-seat-2027 .vs-seat-popup p,body.vs-seat-2027 [data-mobile-popup="fixed"] .vs-room-mobile p{color:#374439;font-size:.95rem}
+body.vs-seat-2027 .vs-seat-popup-close,body.vs-seat-2027 [data-mobile-popup="fixed"] .vs-room-mobile button{background:#e4edc9;color:#234b32}
+body.vs-seat-2027 .vs-seat-popup-close:focus-visible{outline-color:#267a0d}
+body.vs-seat-2027 .vs-room-image-layout .vs-room-card{background:#fffaf0;color:#234b32;border-color:#ded2bd}
+body.vs-seat-2027 .vs-room-image-layout .vs-room-card strong{color:#234b32}
+body.vs-seat-2027 .vs-room-image-layout .vs-room-card span{color:#374439}
+body.vs-seat-2027 .vs-room-image-layout .vs-room-card.is-active{border-color:#267a0d;box-shadow:0 0 0 2px #b5d52180}
+body.vs-seat-2027 .vs-room-image-layout.vs-room-precise-highlight .vs-room-image-hit{stroke:#267a0d}
+body.vs-seat-2027 .vs-room-image-layout.vs-room-precise-highlight .vs-room-image-hit.is-active{filter:none;stroke-opacity:1}
+@media(prefers-reduced-motion:reduce){body.vs-seat-2027 .approved-seat-map .approved-seat-hit.is-tapped{animation:none!important}}
