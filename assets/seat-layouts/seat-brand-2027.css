@@ -30,3 +30,27 @@ body.vs-seat-2027 #photos .vs-gallery-slide[data-chart] img,
 body.vs-seat-2027 #photos .vs-gallery-thumb[data-chart] img,
 body.vs-seat-2027 .vs-gallery-dialog img[src*="/images/seating-charts/"]{filter:url(#vs-seat-light-2027)!important;object-fit:contain!important;background:#faf6eb!important}
 body.vs-seat-2027 #photos .vs-gallery-slide[data-chart] .vs-gallery-label{background:#234b32;color:#fffaf0}
+
+/* Nathan Burton's native HTML map: keep row geometry and match the gallery palette. */
+body.vs-seat-2027 .nbt-map-shell{background:#faf6eb;border-color:#ded2bd;box-shadow:none}
+body.vs-seat-2027 .nbt-map-shell:before,body.vs-seat-2027 .nbt-map-shell:after{display:none}
+body.vs-seat-2027 .nbt-stage{background:#234b32;color:#fffaf0;border-color:#769942;box-shadow:none}
+body.vs-seat-2027 .nbt-slab,body.vs-seat-2027 .nbt-dot{background:var(--nbt-tone,var(--zone-color));border-color:#234b3240;box-shadow:none}
+body.vs-seat-2027 .nbt-map-zone[data-zone="front-sides"],body.vs-seat-2027 .nbt-map-zone[data-zone="front-center"],body.vs-seat-2027 .nbt-zone-card[data-zone="front-sides"],body.vs-seat-2027 .nbt-zone-card[data-zone="front-center"]{--nbt-tone:#d98a9e}
+body.vs-seat-2027 .nbt-map-zone[data-zone="sweet-spot"],body.vs-seat-2027 .nbt-zone-card[data-zone="sweet-spot"]{--nbt-tone:#a9c92b}
+body.vs-seat-2027 .nbt-map-zone[data-zone="good-value"],body.vs-seat-2027 .nbt-zone-card[data-zone="good-value"]{--nbt-tone:#e1ad61}
+body.vs-seat-2027 .nbt-map-zone[data-zone="rear-section"],body.vs-seat-2027 .nbt-zone-card[data-zone="rear-section"]{--nbt-tone:#679b75}
+body.vs-seat-2027 .nbt-map-zone.is-active .nbt-slab{outline-color:#267a0d;box-shadow:none}
+body.vs-seat-2027 .nbt-map-caption strong,body.vs-seat-2027 .nbt-zone-card h3,body.vs-seat-2027 .nbt-seat-detail h3{color:#234b32}
+body.vs-seat-2027 .nbt-map-caption span,body.vs-seat-2027 .nbt-zone-card p,body.vs-seat-2027 .nbt-seat-detail p,body.vs-seat-2027 .nbt-disclaimer{color:#374439}
+body.vs-seat-2027 .nbt-zone-card,body.vs-seat-2027 .nbt-seat-detail{background:#fffaf0;border-color:#ded2bd;color:#234b32}
+body.vs-seat-2027 .nbt-zone-card.is-active{border-color:#267a0d;box-shadow:0 0 0 2px #b5d52180}
+body.vs-seat-2027 .nbt-pick,body.vs-seat-2027 .nbt-mobile-badge{background:#d9f36b;color:#234b32;border-color:#769942}
+body.vs-seat-2027 .nbt-seat-detail .tag{color:#267a0d}
+body.vs-seat-2027 .nbt-mobile-popover{background:#fffaf0;color:#234b32;border-color:#769942;box-shadow:0 12px 32px #223a2633}
+body.vs-seat-2027 .nbt-mobile-popover p{color:#374439;font-size:.95rem}
+body.vs-seat-2027 .nbt-mobile-popover>button{background:#e4edc9;color:#234b32}
+body.vs-seat-2027 .nbt-chart-gallery img{background:#faf6eb}
+body.vs-seat-2027 img[src*="nathan-burton-theater-seating-chart-2027.svg"]{filter:none!important;background:#faf6eb!important}
+body.vs-seat-2027 .nbt-chart-gallery:after{display:none}
+body.vs-seat-2027 .nbt-map-zone:focus-visible,body.vs-seat-2027 .nbt-zone-card:focus-visible{outline:2px solid #234b32;outline-offset:3px}
