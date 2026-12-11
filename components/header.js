@@ -192,7 +192,7 @@
     if (use2027InfoTheme) document.body.classList.add('vs-2027-info');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=2' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=4';
+    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=2' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=5';
     document.head.appendChild(theme);
     const chrome = document.createElement('link');
     chrome.rel = 'stylesheet';
