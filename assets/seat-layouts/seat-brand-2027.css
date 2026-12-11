@@ -54,3 +54,47 @@ body.vs-seat-2027 .nbt-chart-gallery img{background:#faf6eb}
 body.vs-seat-2027 img[src*="nathan-burton-theater-seating-chart-2027.svg"]{filter:none!important;background:#faf6eb!important}
 body.vs-seat-2027 .nbt-chart-gallery:after{display:none}
 body.vs-seat-2027 .nbt-map-zone:focus-visible,body.vs-seat-2027 .nbt-zone-card:focus-visible{outline:2px solid #234b32;outline-offset:3px}
+
+/* Custom map adapters; scope to opted-in show pages. */
+body.vs-seat-2027 :is(.mystere-map-shell,.o-map-shell,.atrium-map-shell,.vs-room-map-card,.vs-room-approved-map){background:#faf6eb;border-color:#ded2bd;box-shadow:none}
+body.vs-seat-2027 :is(.mystere-seat-map img,.vs-room-approved-map>img,.vs-seat-chart-gallery img,.gallery img[src*="/images/seating-charts/"]){filter:url(#vs-seat-light-2027);background:#faf6eb!important}
+body.vs-seat-2027 :is(.mystere-map-caption,.o-map-caption,.atrium-map-caption){background:#faf6eb}
+body.vs-seat-2027 :is(.mystere-map-caption,.o-map-caption,.atrium-map-caption) strong{color:#234b32}
+body.vs-seat-2027 :is(.mystere-map-caption,.o-map-caption,.atrium-map-caption) span,body.vs-seat-2027 .vs-room-legend{color:#374439}
+body.vs-seat-2027 :is(.mystere-seat-detail,.mystere-seat-legend,.o-seat-detail,.atrium-detail,.vs-room-zone-card){background:#fffaf0;border-color:#ded2bd;color:#234b32}
+body.vs-seat-2027 :is(.mystere-seat-detail,.o-seat-detail,.atrium-detail) p{color:#374439}
+body.vs-seat-2027 :is(.mystere-seat-detail,.o-seat-detail,.atrium-detail) .tag,body.vs-seat-2027 :is(.o-mobile-badge,.atrium-mobile-popover .tag,.vs-room-pick){background:#d9f36b;color:#234b32}
+body.vs-seat-2027 :is(.mystere-seat-popup,.o-mobile-popover,.atrium-mobile-popover){background:#fffaf0;border-color:#769942;color:#234b32;box-shadow:0 12px 32px #223a2633}
+body.vs-seat-2027 :is(.mystere-seat-popup,.o-mobile-popover,.atrium-mobile-popover) p{color:#374439;font-size:.95rem}
+body.vs-seat-2027 :is(.mystere-seat-popup-close,.o-mobile-popover>button,.atrium-mobile-popover>button){background:#e4edc9;color:#234b32}
+body.vs-seat-2027 :is(.mystere-seat-hit,.vs-room-approved-hit):is(:hover,:focus-visible,.is-active){border-color:#267a0d;background:#267a0d26;box-shadow:none;animation:none}
+body.vs-seat-2027 :is(.o-map-zone,.atrium-zone):is(:hover,:focus,.is-active) path{stroke:#267a0d;filter:none}
+body.vs-seat-2027 :is(.o-map-zone,.atrium-zone) path{stroke:#234b3255}
+body.vs-seat-2027 :is(.o-map-zone,.atrium-zone) text{fill:#234b32;text-shadow:none}
+body.vs-seat-2027 :is(.o-stage,.atrium-stage,.vs-room-stage){fill:#234b32;stroke:#769942;filter:none}
+body.vs-seat-2027 :is(.o-stage-label,.atrium-stage-label,.vs-room-stage-label){fill:#fffaf0}
+body.vs-seat-2027 .o-map-zone[style*="#ff2e7e"]{--zone-color:#d98a9e!important}
+body.vs-seat-2027 .o-map-zone[style*="#8d3cff"]{--zone-color:#a9c92b!important}
+body.vs-seat-2027 .o-map-zone[style*="#12c7b1"]{--zone-color:#679b75!important}
+body.vs-seat-2027 .o-map-zone[style*="#c6f22e"]{--zone-color:#e1ad61!important}
+body.vs-seat-2027 .o-map-zone[style*="#a98569"]{--zone-color:#c4aa90!important}
+body.vs-seat-2027 .o-map-zone[style*="#0fb5c9"]{--zone-color:#83bdc0!important}
+body.vs-seat-2027 .o-legend i[style*="#ff2e7e"]{--legend-color:#d98a9e!important}
+body.vs-seat-2027 .o-legend i[style*="#8d3cff"]{--legend-color:#a9c92b!important}
+body.vs-seat-2027 .o-legend i[style*="#12c7b1"]{--legend-color:#679b75!important}
+body.vs-seat-2027 .o-legend i[style*="#c6f22e"]{--legend-color:#e1ad61!important}
+body.vs-seat-2027 .o-legend i[style*="#a98569"]{--legend-color:#c4aa90!important}
+body.vs-seat-2027 .atrium-zone[data-zone="reserved-1"]{--zone:#d98a9e!important}
+body.vs-seat-2027 .atrium-zone[data-zone="reserved-2"]{--zone:#a9c92b!important}
+body.vs-seat-2027 .atrium-zone[data-zone="reserved-3"]{--zone:#83bdc0!important}
+body.vs-seat-2027 .atrium-zone[data-zone="reserved-4"]{--zone:#679b75!important}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape{stroke:#234b3255;opacity:1}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-label{fill:#234b32;text-shadow:none}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#ff3b8d"]{fill:#d98a9e}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#ffb000"]{fill:#e1ad61}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#8d3cff"]{fill:#a9c92b}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#19c7dd"]{fill:#83bdc0}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#c53cff"]{fill:#c0a3d4}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone:is(:hover,:focus,.is-active) .vs-room-zone-shape{stroke:#267a0d;filter:none}
+body.vs-seat-2027 .vs-room-zone-card.is-active{border-color:#267a0d;box-shadow:0 0 0 2px #b5d52180}
+body.vs-seat-2027 :is(.mystere-chart-gallery,.o-chart-gallery,.atrium-chart-gallery):after{display:none}
