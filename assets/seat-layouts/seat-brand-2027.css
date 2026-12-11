@@ -101,3 +101,29 @@ body.vs-seat-2027 :is(.mystere-chart-gallery,.o-chart-gallery,.atrium-chart-gall
 
 /* Fantasy gallery has native light artwork, so do not invert it. */
 body.vs-seat-2027 img[src*="fantasy-atrium-showroom-seating-chart-2027.svg"]{filter:none!important;background:#faf6eb!important}
+
+/* Penn & Teller and Sphere custom map adapters. */
+body.vs-seat-2027 :is(.ptr-map-shell,.sphere-map-shell,.ptr-map-caption){background:#faf6eb;border-color:#ded2bd;box-shadow:none}
+body.vs-seat-2027 .ptr-seat-map img,body.vs-seat-2027 .vs-gallery-dialog img[alt*="seating chart"][src^="data:image/jpeg"]{filter:url(#vs-seat-light-2027)}
+body.vs-seat-2027 :is(.ptr-map-caption,.sphere-map-caption) strong{color:#234b32}
+body.vs-seat-2027 :is(.ptr-map-caption,.sphere-map-caption) span{color:#374439}
+body.vs-seat-2027 :is(.ptr-seat-detail,.ptr-seat-legend,.sphere-seat-detail){background:#fffaf0;border-color:#ded2bd;color:#234b32}
+body.vs-seat-2027 :is(.ptr-seat-detail,.sphere-seat-detail) p{color:#374439}
+body.vs-seat-2027 :is(.ptr-seat-popup,.sphere-mobile-popover){background:#fffaf0;border-color:#769942;color:#234b32;box-shadow:0 12px 32px #223a2633}
+body.vs-seat-2027 :is(.ptr-seat-popup,.sphere-mobile-popover) p{color:#374439;font-size:.95rem}
+body.vs-seat-2027 :is(.ptr-seat-popup-close,.sphere-mobile-popover>button){background:#e4edc9;color:#234b32}
+body.vs-seat-2027 :is(.ptr-seat-detail,.ptr-seat-popup,.sphere-seat-detail) .tag,body.vs-seat-2027 .sphere-mobile-badge{background:#d9f36b;color:#234b32}
+body.vs-seat-2027 .ptr-seat-hit:is(:hover,:focus-visible,.is-active){border-color:#267a0d;background:#267a0d26;box-shadow:none}
+body.vs-seat-2027 .sphere-map-zone[style*="#ff2e7e"]{--zone-color:#d98a9e!important}
+body.vs-seat-2027 .sphere-map-zone[style*="#8d3cff"]{--zone-color:#a9c92b!important}
+body.vs-seat-2027 .sphere-map-zone[style*="#12c7b1"]{--zone-color:#679b75!important}
+body.vs-seat-2027 .sphere-map-zone path{stroke:#234b3255}
+body.vs-seat-2027 .sphere-map-zone:is(:hover,:focus,.is-active) path{stroke:#267a0d;filter:none}
+body.vs-seat-2027 .sphere-map-zone text,body.vs-seat-2027 .sphere-overhang{fill:#234b32;text-shadow:none}
+body.vs-seat-2027 .sphere-screen{fill:#234b32;stroke:#769942}
+body.vs-seat-2027 .sphere-screen-label{fill:#fffaf0}
+body.vs-seat-2027 .sphere-legend i[style*="#ff2e7e"]{--legend-color:#d98a9e!important}
+body.vs-seat-2027 .sphere-legend i[style*="#8d3cff"]{--legend-color:#a9c92b!important}
+body.vs-seat-2027 .sphere-legend i[style*="#12c7b1"]{--legend-color:#679b75!important}
+body.vs-seat-2027 :is(.ptr-chart-gallery,.sphere-chart-gallery):after{display:none}
+body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#4dd9c7"]{fill:#679b75}
