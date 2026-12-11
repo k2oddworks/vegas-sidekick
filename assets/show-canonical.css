@@ -213,3 +213,18 @@
   .hero-media[data-desktop-fit="hybrid"]>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important;object-position:right center;transform:scale(var(--desktop-hero-zoom,1.4));transform-origin:var(--desktop-hero-origin,100% 50%);z-index:1}
   .hero-media[data-desktop-fit="hybrid"]::after{z-index:2;background:linear-gradient(90deg,#0b1118 0%,rgba(11,17,24,.75) 5%,transparent 23%);pointer-events:none}
 }
+
+/* Approved finalist H: split + cinematic hybrid, desktop only. */
+@media(min-width:801px){
+  body.vs-2027 .hero[data-desktop-layout="cinematic-split"]{background:radial-gradient(ellipse at 0% 0%,#26331c,transparent 55%),#0b0f1a}
+  .hero[data-desktop-layout="cinematic-split"] .hero-grid{position:relative;isolation:isolate;width:min(1440px,100%);min-height:660px;grid-template-columns:46% 54%;align-items:center}
+  body.vs-2027 .hero[data-desktop-layout="cinematic-split"] .hero-copy{position:relative;z-index:2;min-width:0;padding:96px clamp(26px,4vw,60px) 42px;max-width:740px}
+  body.vs-2027 .hero[data-desktop-layout="cinematic-split"] h1{font-size:clamp(54px,5.5vw,92px);line-height:.94;letter-spacing:-.02em}
+  .hero[data-desktop-layout="cinematic-split"] .hero-media{position:absolute;inset:0 0 0 var(--desktop-hero-overlap,37%);z-index:0;min-height:0;overflow:hidden;background:#0b0f1a}
+  .hero[data-desktop-layout="cinematic-split"] .hero-media>img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;object-position:var(--desktop-hero-position,100% 50%);transform:none;mask-image:none}
+  body.vs-2027 .hero[data-desktop-layout="cinematic-split"] .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0f1a 0%,#0b0f1ae8 8%,#0b0f1a70 20%,transparent 38%);pointer-events:none}
+  .hero[data-desktop-layout="cinematic-split"] .hero-media::before{content:none}
+}
+@media(min-width:801px) and (max-width:980px){
+  body.vs-2027 .hero[data-desktop-layout="cinematic-split"] .hero-copy{padding-top:88px}
+}
