@@ -127,3 +127,40 @@ body.vs-seat-2027 .sphere-legend i[style*="#8d3cff"]{--legend-color:#a9c92b!impo
 body.vs-seat-2027 .sphere-legend i[style*="#12c7b1"]{--legend-color:#679b75!important}
 body.vs-seat-2027 :is(.ptr-chart-gallery,.sphere-chart-gallery):after{display:none}
 body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#4dd9c7"]{fill:#679b75}
+
+/* Remaining custom theater guides, scoped to opted-in pages. */
+body.vs-seat-2027 :is(.saxe-map-shell,.saxe-map-caption,.mbt-seat-map,.mft-map-shell,.vuv-map,.rio-seat-map,.saxe-griffin-map){background:#faf6eb;border-color:#ded2bd;box-shadow:none}
+body.vs-seat-2027 :is(.saxe-seat-map img,.mbt-seat-map img,.rio-seat-map img,.saxe-griffin-map img){filter:url(#vs-seat-light-2027)}
+body.vs-seat-2027 :is(.vs-gallery-dialog img[alt*="seating chart"][src^="blob:"],.vs-gallery-dialog img[src*="/seating-chart.webp"],#lightboxImg[src*="/seating-chart.webp"]){filter:url(#vs-seat-light-2027)}
+body.vs-seat-2027 :is(.saxe-map-caption strong,.mbt-map-caption strong,.mft-map-caption,.saxe-map-caption span){color:#234b32}
+body.vs-seat-2027 :is(.saxe-seat-detail,.saxe-seat-legend,.mbt-seat-detail,.mbt-seat-legend,.mft-detail,.vuv-card,.vuv-detail,.rio-seat-tier,.saxe-griffin-tier){background:#fffaf0;border-color:#ded2bd;color:#234b32}
+body.vs-seat-2027 :is(.saxe-seat-detail,.mbt-seat-detail,.mft-detail,.vuv-detail,.vuv-card) p{color:#374439}
+body.vs-seat-2027 :is(.saxe-seat-popup,.mbt-seat-popup,.mft-mobile-popover,.vuv-mobile){background:#fffaf0;border-color:#769942;color:#234b32;box-shadow:0 12px 32px #223a2633}
+body.vs-seat-2027 :is(.saxe-seat-popup,.mbt-seat-popup,.mft-mobile-popover,.vuv-mobile) p{color:#374439;font-size:.95rem}
+body.vs-seat-2027 :is(.saxe-seat-popup-close,.mbt-seat-popup-close,.mft-mobile-popover>button,.vuv-mobile button){background:#e4edc9;color:#234b32}
+body.vs-seat-2027 :is(.saxe-seat-detail,.saxe-seat-popup,.mbt-seat-detail,.mbt-seat-popup,.mft-detail,.mft-mobile-popover) .tag,body.vs-seat-2027 .vuv-badge{background:#d9f36b;color:#234b32}
+body.vs-seat-2027 :is(.saxe-seat-hit,.mbt-seat-hit,.rio-seat-hit,.saxe-griffin-hit):is(:hover,:focus-visible,.is-active){background:#267a0d26!important;box-shadow:none;filter:none;border-color:#267a0d;outline-color:#267a0d;animation:none}
+body.vs-seat-2027 :is(.mft-stage,.vuv-stage){fill:#234b32;stroke:#769942}
+body.vs-seat-2027 :is(.mft-stage-label,.vuv-stage-label){fill:#fffaf0}
+body.vs-seat-2027 :is(.mft-zone text,.vuv-map-label){fill:#234b32}
+body.vs-seat-2027 .mft-zone[style*="#ff2e7e"]{--zone:#d98a9e!important}
+body.vs-seat-2027 .mft-zone[style*="#7c3aed"]{--zone:#a9c92b!important}
+body.vs-seat-2027 .mft-zone[style*="#0fb5c9"]{--zone:#83bdc0!important}
+body.vs-seat-2027 .mft-zone path{stroke:#234b3255}
+body.vs-seat-2027 .mft-zone:is(:hover,:focus,.is-active) path,body.vs-seat-2027 .vuv-shape.is-active{stroke:#267a0d;filter:none}
+body.vs-seat-2027 .vuv-map svg>rect[fill="#0d0815"],body.vs-seat-2027 .vs-room-map svg>rect[fill="#0d0815"]{fill:#faf6eb}
+body.vs-seat-2027 .vuv-shape[data-zone="vip"]{fill:#e1ad61}
+body.vs-seat-2027 .vuv-shape[data-zone="ga"]{fill:#83bdc0}
+body.vs-seat-2027 .vuv-card.is-active{border-color:#267a0d;box-shadow:0 0 0 2px #b5d52180}
+body.vs-seat-2027 .vs-room-zone[fill="#ff3b8d"],body.vs-seat-2027 .vs-room-zone-shape[fill="#ff3b8d"]{fill:#d98a9e}
+body.vs-seat-2027 .vs-room-zone[fill="#ffb000"]{fill:#e1ad61}
+body.vs-seat-2027 .vs-room-zone[fill="#7b35ea"],body.vs-seat-2027 .vs-room-zone-shape[fill="#7b35ea"]{fill:#a9c92b}
+body.vs-seat-2027 .vs-room-zone[fill="#16b9c8"],body.vs-seat-2027 .vs-room-zone-shape[fill="#16b9c8"]{fill:#83bdc0}
+body.vs-seat-2027 .vs-room-zone[fill="#19c7dd"]{fill:#83bdc0}
+body.vs-seat-2027 .vs-room-zone:not(.vs-room-image-hit){stroke:#234b3255;fill-opacity:.85;filter:none}
+body.vs-seat-2027 .vs-room-zone:not(.vs-room-image-hit):is(:hover,.is-active){stroke:#267a0d;filter:none}
+body.vs-seat-2027 .vs-room-label{fill:#234b32;stroke:#faf6eb}
+body.vs-seat-2027 .vs-room-row{stroke:#234b3255}
+body.vs-seat-2027 .vs-room-mobile.is-open{background:#fffaf0;color:#234b32;border-color:#769942}
+body.vs-seat-2027 .vs-room-mobile.is-open p{color:#374439}
+body.vs-seat-2027 .saxe-chart-gallery:after{display:none}
