@@ -99,7 +99,7 @@
     }
     if(!document.querySelector('script[data-vs-gallery-loader]')){
       const script=document.createElement('script');
-      script.src='/assets/show-gallery.js?v=4';
+      script.src='/assets/show-gallery.js?v=5';
       script.dataset.vsGalleryLoader='true';
       document.body.append(script);
     }
