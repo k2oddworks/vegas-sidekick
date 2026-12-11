@@ -98,3 +98,6 @@ body.vs-seat-2027 .vs-room-map-card .vs-room-zone-shape[fill="#c53cff"]{fill:#c0
 body.vs-seat-2027 .vs-room-map-card .vs-room-zone:is(:hover,:focus,.is-active) .vs-room-zone-shape{stroke:#267a0d;filter:none}
 body.vs-seat-2027 .vs-room-zone-card.is-active{border-color:#267a0d;box-shadow:0 0 0 2px #b5d52180}
 body.vs-seat-2027 :is(.mystere-chart-gallery,.o-chart-gallery,.atrium-chart-gallery):after{display:none}
+
+/* Fantasy gallery has native light artwork, so do not invert it. */
+body.vs-seat-2027 img[src*="fantasy-atrium-showroom-seating-chart-2027.svg"]{filter:none!important;background:#faf6eb!important}
