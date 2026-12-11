@@ -171,6 +171,18 @@ Absinthe is the design and feature standard for all show pages. When building or
 
 **Canonical template: `shows/music/vegas-the-show/index.html`**
 
+### 2027 desktop hero standard (approved December 10, 2026)
+
+The current live canonical template already uses the approved Safe Fit mode because its artwork contains a performer and branding. Copy its current markup, not the historical slider description below. For every new show, inspect the actual hero image before choosing a desktop treatment. Use shared `/assets/show-canonical.css?v=14` (or its current successor), never duplicate the layout CSS per page.
+
+- Preferred for suitable photographs: `<header class="hero" data-desktop-layout="cinematic-split" style="--desktop-hero-overlap:37%">`. Set `--desktop-hero-position:50% 0%;` on the existing hero-media inline style as a starting point only, then tune per image. The approved grid is 46/54; overlap is independently adjustable. Preserve face/head clearance below fixed navigation, key props and readable copy.
+- For logos, posters or wide ensembles where cropping removes essential content: keep the normal hero header and add `data-desktop-fit="safe" data-desktop-refine="true"` to hero-media. Preserve the full artwork. Do not copy both desktop treatments onto one page.
+- Preserve existing `data-mobile-fit="safe"`, mobile focal position, image URL, picture sources, alt text and booking markup. Desktop rules begin at 801px. Never use a desktop focal point to override mobile.
+- Check 390px mobile, 800/801px breakpoint, 980/981px header breakpoint, 1280px and 1440px desktop. Verify head clearance, complete badges, title contrast, no horizontal overflow, CTA and booking handoff. Source validation does not establish rendered approval; record deployment and visual checks separately.
+- Reference: All Shook Up for Hybrid; VEGAS! The Show for Safe Fit. Closed archives stay outside this active-show rollout. December 10 source audit: 69 active sitemap show pages, 33 Hybrid and 36 Safe Fit; six archives excluded. All 69 use v14 and retain mobile Safe Fit.
+
+
+
 This is the standard template for all new show pages — locked in as the reference build. Copy it when building a new show — do not use older pages (including `v-the-ultimate-variety-show`) as a starting point. Key features of the Sidekick Build template:
 
 - Dual scroll progress bars (top + sidebar)
