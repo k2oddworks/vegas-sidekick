@@ -27,7 +27,7 @@
    position.textContent=(current+1)+' / '+slides.length;
    slides.forEach((s,i)=>s.tabIndex=i===current?0:-1);
    thumbButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
-   if(dialog.open){full.src=images[current].currentSrc||images[current].src;full.alt=images[current].alt;caption.textContent=label+' · '+(current+1)+' / '+slides.length;}
+   if(dialog.open){dialog.dataset.chart=slides[current].dataset.chart?'true':'false';full.src=images[current].currentSrc||images[current].src;full.alt=images[current].alt;caption.textContent=label+' · '+(current+1)+' / '+slides.length;}
   }
   function left(i){return slides[i].getBoundingClientRect().left-track.getBoundingClientRect().left+track.scrollLeft;}
   function go(i,instant){current=(i+slides.length)%slides.length;track.scrollTo({left:left(current),behavior:instant||reduced.matches?'instant':'smooth'});update();}
