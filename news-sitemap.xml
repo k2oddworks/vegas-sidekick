@@ -1,2 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" />
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://vegassidekick.com/news/rush-sphere-las-vegas-2027-additional-dates/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Vegas Sidekick</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T11:45:00-08:00</news:publication_date>
+      <news:title>Rush Adds Three More Sphere Dates, Expanding Las Vegas Residency to 13 Shows</news:title>
+    </news:news>
+  </url>
+</urlset>
