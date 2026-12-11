@@ -236,3 +236,9 @@
 @media(min-width:801px) and (max-width:980px){
  .hero[data-desktop-layout="cinematic-split"] .hero-media{top:64px}
 }
+
+/* Cinematic split supports responsive picture sources as well as direct images. */
+@media(min-width:801px){
+ .hero[data-desktop-layout="cinematic-split"] .hero-media>picture{display:block;position:absolute;inset:0;width:100%;height:100%}
+ .hero[data-desktop-layout="cinematic-split"] .hero-media>picture>img{display:block;width:100%;height:100%;object-fit:cover!important;object-position:var(--desktop-hero-position,50% 0%);transform:none;mask-image:none}
+}
