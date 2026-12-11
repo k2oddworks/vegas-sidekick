@@ -85,3 +85,7 @@ body.vs-2027 .vs-time-grid a.is-selected{background:#267A0D!important;color:#fff
 body.vs-2027 .subnav a.is-active{background:#B5D521;color:#0B0F1A;box-shadow:inset 0 -2px 0 #FFC247}
 body.vs-2027 .hero-media.vs-placeholder{background:radial-gradient(ellipse at 65% 35%,#26331c,#0B0F1A);color:#F8EAD6}
 body.vs-2027 .hero-media.vs-placeholder::before,body.vs-2027 .hero-media.vs-placeholder::after{display:none}
+
+/* Desktop hero starts below fixed announcement + navigation; keep badges in flow. */
+@media(min-width:801px){body.vs-2027 .hero-copy{padding-top:calc(40px + 56px)} }
+@media(min-width:801px) and (max-width:980px){body.vs-2027 .hero-copy{padding-top:calc(24px + 64px)} }
