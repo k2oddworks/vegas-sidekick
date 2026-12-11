@@ -20,7 +20,7 @@
         "M1015 404 L1013 552 L1082 554 L1085 406 Z",
         "M1187 404 L1115 406 L1116 553 L1190 549 Z"
       ],
-      "description": "VIP is the orange seating closest to the stage. It is one of our picks when you want the shortest distance to the performers.",
+      "description": "VIP is the seating closest to the stage. It is one of our picks when you want the shortest distance to the performers.",
       "highlightStyle": "outline"
     },
     {
@@ -50,7 +50,7 @@
         "M1032 863 L1124 959 L1064 1016 L972 921 Z",
         "M545 870 L604 927 L511 1023 L452 966 Z"
       ],
-      "description": "Preferred is the cyan seating through the middle and angled sides of the room. It is one of our picks for staying close while keeping a broader view of the stage.",
+      "description": "Preferred is the seating through the middle and angled sides of the room. It is one of our picks for staying close while keeping a broader view of the stage.",
       "highlightStyle": "outline"
     },
     {
@@ -82,7 +82,7 @@
         "M1176 1292 L1053 1169 L1099 1123 L1222 1246 Z",
         "M590 1236 H962 V1271 H590 Z"
       ],
-      "description": "Reserved is the purple seating around the outer edges of the room. It gives you more distance from the stage while keeping the full production in view.",
+      "description": "Reserved is the seating around the outer edges of the room. It gives you more distance from the stage while keeping the full production in view.",
       "highlightStyle": "outline"
     }
   ]
