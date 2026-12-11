@@ -228,3 +228,11 @@
 @media(min-width:801px) and (max-width:980px){
   body.vs-2027 .hero[data-desktop-layout="cinematic-split"] .hero-copy{padding-top:88px}
 }
+
+/* Keep the cinematic photograph below the fixed navigation, not behind it. */
+@media(min-width:801px){
+ .hero[data-desktop-layout="cinematic-split"] .hero-media{top:88px}
+}
+@media(min-width:801px) and (max-width:980px){
+ .hero[data-desktop-layout="cinematic-split"] .hero-media{top:64px}
+}
