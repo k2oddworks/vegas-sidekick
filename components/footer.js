@@ -22,7 +22,7 @@
   }
   addStyle('/assets/site-polish.css?v=4','data-vs-site-polish');
   add('/assets/site-polish.js?v=5','data-vs-site-polish-script');
-  add('/components/footer-core.js?v=23','data-vs-footer-core');
+  add('/components/footer-core.js?v=24','data-vs-footer-core');
   if(/^\/shows\/(adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/?$/.test(location.pathname)){
     if(!document.querySelector('link[href*="/assets/show-badges.css"]'))addStyle('/assets/show-badges.css?v=1','data-vs-show-badges-style');
     if(!document.querySelector('script[src*="/assets/show-badges.js"]'))add('/assets/show-badges.js?v=1','data-vs-show-badges-script');
