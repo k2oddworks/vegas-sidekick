@@ -23,6 +23,31 @@
   addStyle('/assets/site-polish.css?v=4','data-vs-site-polish');
   add('/assets/site-polish.js?v=5','data-vs-site-polish-script');
   add('/components/footer-core.js?v=24','data-vs-footer-core');
+  // Automatically mount the approved strip only on discovery and editorial routes.
+  function mountTonightStrip(){
+    var route=location.pathname.replace(/\/index\.html$/,'/').replace(/\/?$/,'/');
+    var shopping=/^\/shows\/(?:deals\/|adult\/|cirque\/|comedy\/|family\/|magic\/|music\/|spectaculars\/)?$/.test(route);
+    var venue=/^\/venues\/(?:[^/]+\/)?$/.test(route);
+    var index=/^\/sidekick-index\/(?:[^/]+\/)?$/.test(route);
+    var guide=/^\/guides\/(?:[^/]+\/)?$/.test(route);
+    var dispatch=/^\/news\/(?:[^/]+\/)?$/.test(route);
+    if(!(shopping||venue||index||guide||dispatch)||document.querySelector('[data-vs-tonight-strip]'))return;
+    var footer=document.getElementById('vs-footer');if(!footer)return;
+    var shell=document.createElement('section');shell.className='vst-shell';shell.setAttribute('aria-label','Shows tonight');
+    var rail=document.createElement('div');rail.className='vst'+(index||guide||dispatch?' vst-small':'');rail.setAttribute('data-vs-tonight-strip','');rail.setAttribute('data-vst-autoscroll','');
+    shell.appendChild(rail);
+    var hero=(shopping||route==='/venues/'||route==='/sidekick-index/')&&document.querySelector('section.cat-hero,section.hero,header.hero');
+    if(hero)hero.insertAdjacentElement('afterend',shell);
+    else if(route==='/guides/'||route==='/news/'){var main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',shell);else footer.before(shell);}
+    else footer.before(shell);
+    // Keep an actual link available even if the data request fails.
+    var fallback=document.createElement('a');fallback.href='/shows/tonight/';fallback.textContent='See More Shows Tonight →';rail.appendChild(fallback);
+    addStyle('/assets/tonight-strip.css?v=3','data-vs-tonight-style');
+    function start(){if(!Array.isArray(window.VS_SHOWS))return;fallback.remove();add('/assets/tonight-strip.js?v=4','data-vs-tonight-script');}
+    if(Array.isArray(window.VS_SHOWS))start();else{var catalog=document.createElement('script');catalog.src='/components/search-data.js';catalog.onload=start;document.body.appendChild(catalog);}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountTonightStrip,{once:true});else mountTonightStrip();
+
   if(/^\/shows\/(adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/?$/.test(location.pathname)){
     if(!document.querySelector('link[href*="/assets/show-badges.css"]'))addStyle('/assets/show-badges.css?v=1','data-vs-show-badges-style');
     if(!document.querySelector('script[src*="/assets/show-badges.js"]'))add('/assets/show-badges.js?v=1','data-vs-show-badges-script');
