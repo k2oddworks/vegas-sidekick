@@ -10,15 +10,35 @@ on:
     branches: [main]
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-production-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Audit show purchase CTAs and closed-show links
-        run: python3 scripts/audit-ticket-links.py
+      - name: Setup Node for mandatory checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Mandatory website quality gate
+        env:
+          VS_QA_REPORT_DIR: ${{ runner.temp }}/deployment-quality
+        run: python3 scripts/run-website-quality.py --critical
+      - name: Upload mandatory quality report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-quality-${{ github.run_id }}
+          path: ${{ runner.temp }}/deployment-quality/
+          retention-days: 30
 
       - name: Generate Media Library inventory
         run: python3 scripts/generate-media-library.py

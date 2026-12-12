@@ -1,22 +1,16 @@
-name: Force Deploy Latest Main
+name: Legacy Force Deploy (retired)
 
+# Manual deployment now uses Deploy to Cloudflare Workers, which runs the same
+# mandatory checks as push deployments. This file must never invoke Wrangler.
 on:
-  push:
-    paths:
-      - '.github/workflows/manual-deploy-latest-main.yml'
-
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
-  deploy:
+  redirect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - name: Deploy latest main to Cloudflare
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4"
-          command: deploy
+      - name: Use the gated deployment workflow
+        run: |
+          echo 'Use Actions > Deploy to Cloudflare Workers > Run workflow on main.'
+          echo 'Direct force deployments are disabled.'

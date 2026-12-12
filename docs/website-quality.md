@@ -14,14 +14,34 @@ The report defaults to qa-results/; set VS_QA_REPORT_DIR to use another director
 Legacy media/internal-link audits may generate local Markdown reports. The CI job
 has read-only repository permissions and never commits, deploys or modifies production.
 
-## Baseline and deployment policy
-This workflow is separate from the existing deploy and operations workflows.
-Do not require its status for merging or deployment until its initial baseline
-has been reviewed. Failures are visible, not suppressed. Existing deploy gates
-remain unchanged. Historical hardcoded prices, Spotlight-only ticket validation,
-old CTA branding, template exceptions and date-sensitive savings checks must be
-reviewed rather than automatically changing current facts to make tests pass.
-The runner labels these known review areas in its report.
+## Mandatory deployment policy
+The main Cloudflare workflow now runs the same ten critical audits plus shared
+JavaScript syntax checks before asset generation and Wrangler deployment.
+Any nonzero exit blocks deployment; no continue-on-error or bypass is configured.
+The legacy Force Deploy workflow has been retired. Use the main deployment
+workflow's manual trigger on main. Existing production remains unchanged when
+checks fail. The full 28-audit workflow remains independent for diagnostics.
+
+Mandatory checks:
+- scripts/audit-ticket-links.py
+- scripts/audit-closed-show-catalog-leaks.py
+- scripts/audit-search-prices.py
+- scripts/audit-category-catalog-prices.py
+- scripts/audit-event-schema.py
+- scripts/audit-site-health.py
+- scripts/audit-catalog-js-syntax.py
+- scripts/audit-catalog-discounts.cjs
+- scripts/audit-guides.cjs
+- scripts/audit-sidekick-index-datasets.py
+- Node syntax checks for shared assets and components.
+
+Run the mandatory subset locally: `python3 scripts/run-website-quality.py --critical`.
+The initial full run found existing failures, including the Spotlight-only ticket
+validator, pricing, schema and site health. These critical checks intentionally
+block releases until defects and partner-specific validation rules are resolved.
+Do not change verified show facts merely to satisfy historical checks. Other
+legacy styling, freshness, and template checks remain report-only for deployment.
+The runner's review-only notes are explanatory, never a bypass of a mandatory check.
 
 ## Scope
 Static checks cover catalog and search prices, discount calculations, structured data,
