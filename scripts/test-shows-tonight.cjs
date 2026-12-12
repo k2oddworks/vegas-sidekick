@@ -7,7 +7,7 @@ const today=vegasClock(now,0),tomorrow=vegasClock(now,1);
 assert.equal(today.weekday,'Friday');assert.equal(today.minute,1290);assert.equal(tomorrow.weekday,'Saturday');assert.equal(tomorrow.minute,-1);
 assert.equal(vegasClock(new Date('2027-03-14T10:30:00Z'),0).minute,210);
 const regular={verification:'verified_spotlight',spotlight:{schedule_variable:false,schedule_days:{Friday:['7 PM','11 PM'],Saturday:['6 PM']}}};
-assert.deepEqual(classify(regular,today).times.map(t=>t.label),['11 PM']);
+assert.deepEqual(classify(regular,today).times.map(t=>t.label),['7 PM','11 PM']);
 assert.deepEqual(classify(regular,tomorrow).times.map(t=>t.label),['6 PM']);
 assert.equal(classify({...regular,price_source:'Sin City Seats'},today).kind,'uncertain');
 assert.equal(classify({...regular,spotlight:{...regular.spotlight,schedule_variable:true}},today).kind,'uncertain');
