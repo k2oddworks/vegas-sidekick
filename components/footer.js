@@ -31,10 +31,11 @@
     var index=/^\/sidekick-index\/(?:[^/]+\/)?$/.test(route);
     var guide=/^\/guides\/(?:[^/]+\/)?$/.test(route);
     var dispatch=/^\/news\/(?:[^/]+\/)?$/.test(route);
-    if(!(shopping||venue||index||guide||dispatch)||document.querySelector('[data-vs-tonight-strip]'))return;
+    var product=/^\/shows\/(?:adult|cirque|comedy|family|magic|music|spectaculars)\/[^/]+\/$/.test(route);
+    if(!(shopping||venue||index||guide||dispatch||product)||document.querySelector('[data-vs-tonight-strip]'))return;
     var footer=document.getElementById('vs-footer');if(!footer)return;
     var shell=document.createElement('section');shell.className='vst-shell';shell.setAttribute('aria-label','Shows tonight');
-    var rail=document.createElement('div');rail.className='vst'+(index||guide||dispatch?' vst-small':'');rail.setAttribute('data-vs-tonight-strip','');rail.setAttribute('data-vst-autoscroll','');
+    var rail=document.createElement('div');rail.className='vst'+(index||guide||dispatch||product?' vst-small':'');rail.setAttribute('data-vs-tonight-strip','');rail.setAttribute('data-vst-autoscroll','');
     shell.appendChild(rail);
     var hero=(shopping||route==='/venues/')&&document.querySelector('section.cat-hero,section.hero,header.hero');
     if(hero)hero.insertAdjacentElement('afterend',shell);
@@ -42,7 +43,7 @@
     // Keep an actual link available even if the data request fails.
     var fallback=document.createElement('a');fallback.href='/shows/tonight/';fallback.textContent='See More Shows Tonight →';rail.appendChild(fallback);
     addStyle('/assets/tonight-strip.css?v=3','data-vs-tonight-style');
-    function start(){if(!Array.isArray(window.VS_SHOWS))return;fallback.remove();add('/assets/tonight-strip.js?v=4','data-vs-tonight-script');}
+    function start(){if(!Array.isArray(window.VS_SHOWS))return;if(product&&!window.VS_SHOWS.some(function(show){return show.url===route;})){shell.remove();return;}fallback.remove();add('/assets/tonight-strip.js?v=5','data-vs-tonight-script');}
     if(Array.isArray(window.VS_SHOWS))start();else{var catalog=document.createElement('script');catalog.src='/components/search-data.js';catalog.onload=start;document.body.appendChild(catalog);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountTonightStrip,{once:true});else mountTonightStrip();
