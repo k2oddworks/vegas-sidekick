@@ -58,6 +58,8 @@
     addStyle('/assets/show-video.css?v=4','data-vs-show-video-style');
     add('/assets/show-video.js?v=4','data-vs-show-video-script');
     add('/components/show-canonical-runtime.js?v=3','data-vs-show-runtime');
+    addStyle('/assets/booking-reassurance.css?v=1','data-vs-booking-reassurance-style');
+    add('/assets/booking-reassurance.js?v=1','data-vs-booking-reassurance-script');
   }
   if(/^\/play\/walk-the-strip\/?$/.test(location.pathname)){
     // The legacy game is still preserved in the page as a fallback/core reference.
