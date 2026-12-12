@@ -31,15 +31,15 @@
       <section class="vs-footer-brand" aria-labelledby="vsFooterBrandName">
         <div class="vs-footer-brand-stack" id="vsFooterBrandStack">
           <button class="vs-footer-badge-button" id="vsFooterBadge" type="button" aria-label="Bring the Vegas Sidekick badge to the front">
-            <img class="vs-footer-badge" src="/images/brand/vegas-sidekick-circle-logo-transparent.svg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <img class="vs-footer-badge" src="/images/brand/2027/vegas-sidekick-logo-circle.png" alt="" width="640" height="640" loading="lazy" decoding="async">
           </button>
           <button class="vs-footer-spike-button" id="vsFooterSpike" type="button" aria-label="Bring Spike to the front">
-            <img class="vs-footer-spike" src="/images/brand/spike-profile-avatar.webp" alt="" width="140" height="140" loading="lazy">
+            <img class="vs-footer-spike" src="/images/brand/2027/spike-avatar-cream.png" alt="" width="140" height="140" loading="lazy">
             <span class="vs-spike-ring" aria-hidden="true"></span>
           </button>
         </div>
         <a class="vs-footer-logo" id="vsFooterBrandName" href="/" aria-label="Vegas Sidekick home">vegas <span>sidekick</span></a>
-        <p class="vs-footer-tagline"><strong>Biggest Shows. Real Discounts. No BS.</strong><br>We live here. We know the shows. We tell you the truth.</p>
+        <p class="vs-footer-tagline"><strong>Vegas has a show for that.</strong><br>We live here. We know the shows. We tell you the truth.</p>
         <p class="vs-footer-seo">Vegas Sidekick is a Las Vegas show guide built by locals who work around tickets and entertainment. We compare shows, prices, venues and the tradeoffs worth knowing before you book.</p>
       </section>
 
@@ -110,6 +110,13 @@
     const target = document.getElementById('vs-footer');
     if (!target) return false;
     if (!document.getElementById('vs-footer-styles')) document.head.insertAdjacentHTML('beforeend', styles);
+    document.body.classList.add('vs-2027-chrome');
+    if (!document.querySelector('link[href*="/assets/brand-chrome-2027.css"]')) {
+      const chrome = document.createElement('link');
+      chrome.rel = 'stylesheet';
+      chrome.href = '/assets/brand-chrome-2027.css?v=2';
+      document.head.appendChild(chrome);
+    }
     target.innerHTML = html;
     bindBrandStack();
     bindSpike();
@@ -243,7 +250,7 @@
         <div class="vs-deal-card">
           <button class="vs-deal-close" type="button" onclick="vsDealClose()" aria-label="Close">✕</button>
           <div class="vs-deal-opening">The Vegas Insider List</div>
-          <div class="vs-deal-intro"><h2 class="vs-deal-headline" id="vsDealTitle">Vegas changes fast.<span>Spike keeps up.</span></h2><img class="vs-deal-spike" src="/images/brand/spike-profile-avatar.webp" width="82" height="82" alt="Spike" loading="lazy"></div>
+          <div class="vs-deal-intro"><h2 class="vs-deal-headline" id="vsDealTitle">Vegas changes fast.<span>Spike keeps up.</span></h2><img class="vs-deal-spike" src="/images/brand/2027/spike-avatar-cream.png" width="82" height="82" alt="Spike" loading="lazy"></div>
           <p class="vs-deal-tagline">New shows, closing dates, ticket deals and the Vegas entertainment news worth knowing.</p>
           <p class="vs-deal-promise"><b>✓</b> Free. Occasional emails. Unsubscribe anytime.</p>
           <form class="vs-deal-form" id="vsDealForm">
