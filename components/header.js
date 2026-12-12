@@ -26,6 +26,7 @@
         <button class="nav-link-btn" id="vsShowsButton" type="button" aria-expanded="false" aria-controls="vsShowsMenu" onclick="vsToggleShowsDropdown(event)">Shows <span class="nav-chevron" aria-hidden="true">&#8964;</span></button>
         <div class="nav-dropdown" id="vsShowsMenu" role="menu" aria-label="Show categories">
           <div class="nav-dropdown-grid">
+            <a href="/shows/tonight/" role="menuitem"><span class="nav-dot dot-lime"></span><span><b>Shows Tonight</b><small>Check today's showtimes</small></span></a>
             <a href="/shows/comedy/" role="menuitem"><span class="nav-dot dot-pink"></span><span><b>Comedy</b><small>Stand-up and headliners</small></span></a>
             <a href="/shows/magic/" role="menuitem"><span class="nav-dot dot-purple"></span><span><b>Magic</b><small>Illusions and mentalism</small></span></a>
             <a href="/shows/cirque/" role="menuitem"><span class="nav-dot dot-blue"></span><span><b>Cirque &amp; Acrobatic</b><small>Big visual productions</small></span></a>
@@ -69,6 +70,7 @@
   <button class="drawer-x" type="button" onclick="vsToggleMenu()" aria-label="Close menu">&times;</button>
 
   <div class="drawer-priority" aria-label="Popular destinations">
+    <a href="/shows/tonight/" class="drawer-primary primary-deals"><span>&#127769;</span> Shows Tonight</a>
     <a href="/shows/" class="drawer-primary primary-all"><span>&#127915;</span> All Shows <b>&#8594;</b></a>
     <a href="/shows/deals/" class="drawer-primary primary-deals"><span>&#128176;</span> Current Show Deals</a>
     <a href="/guides/" class="drawer-primary primary-guides"><span>&#128214;</span> Guides</a>
