@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "show-database.json"
 
 REQUIRED_SNIPPETS = {
-    "canonical CSS / share styling": "/assets/show-canonical.css?v=7",
-    "canonical JS / share behavior": "/assets/show-canonical.js?v=5",
+    "canonical CSS / share styling": "/assets/show-canonical.css",
+    "canonical JS / share behavior": "/assets/show-canonical.js",
     "canonical layout flag": 'data-canonical-layout="2"',
     "quick facts": '<section class="facts"',
     "ticker": 'class="ticker"',
@@ -57,6 +57,10 @@ def position(text, ident):
 def main():
     issues = []
     active = load_active_records()
+    runtime = (ROOT / 'assets' / 'show-canonical.js').read_text(encoding='utf-8')
+    for marker in ('ensureShowShareControl()', 'data-show-share', 'navigator.share', 'show_share', 'Share this show'):
+        if marker not in runtime:
+            issues.append(f'shared runtime: missing share feature {marker}')
 
     for record in active:
         path = page_file(record)
@@ -70,6 +74,13 @@ def main():
         for label, snippet in REQUIRED_SNIPPETS.items():
             if snippet not in text:
                 issues.append(f"{rel}: missing {label}")
+
+        # The shared runtime mounts the share control below the hero ticket CTA.
+        hero = re.search(r'<header\b[^>]*class=["\'][^"\']*\bhero\b[^"\']*["\'][^>]*>(.*?)</header>', text, re.I | re.S)
+        if not hero or not re.search(r'class=["\'][^"\']*\b(?:vs-ticket-primary|cta)\b[^"\']*["\']', hero.group(1)):
+            issues.append(f"{rel}: share control has no hero ticket action")
+        if not re.search(r'<script\b[^>]*src=["\']/assets/show-canonical\.js(?:\?[^"\']*)?["\']', text, re.I):
+            issues.append(f"{rel}: missing executable share runtime script")
 
         for label, pattern in RETIRED_PATTERNS.items():
             if re.search(pattern, text, re.I):

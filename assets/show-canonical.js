@@ -11,7 +11,7 @@
   addEventListener('scroll',prog,{passive:true});
   prog();
 
-  if(!reduce){
+  if(!reduce&&typeof IntersectionObserver!=='undefined'){
     document.querySelectorAll('.fact strong[data-count]').forEach(el=>{
       const target=parseFloat(el.dataset.count);
       if(!isFinite(target))return;
@@ -125,12 +125,12 @@
   /* Show sharing: add the shared pilot control to current show product pages. */
   function ensureShowShareControl(){
     if(document.querySelector('[data-show-share]'))return;
-    if(!location.pathname.startsWith('/shows/'))return;
+    if(!/^\/shows\/[^/]+\/[^/]+\/?$/.test(location.pathname))return;
     const hero=document.querySelector('.hero');
     if(!hero)return;
     const ticketAction=hero.querySelector('.vs-ticket-primary,.cta[href]');
-    const anchor=hero.querySelector('.updated')||hero.querySelector('.buybox');
-    if(!ticketAction||!anchor)return;
+    if(!ticketAction)return;
+    const anchor=hero.querySelector('.updated')||hero.querySelector('.buybox')||ticketAction;
 
     const canonical=document.querySelector('link[rel="canonical"]');
     const heading=hero.querySelector('h1');
@@ -153,6 +153,7 @@
     icon.textContent='↗';
     const label=document.createElement('span');
     label.setAttribute('data-share-label','');
+    label.setAttribute('aria-live','polite');
     label.textContent='Share this show';
 
     btn.append(icon,label);
@@ -196,8 +197,9 @@
           area.style.opacity='0';
           document.body.append(area);
           area.select();
-          document.execCommand('copy');
-          area.remove();
+          try{
+            if(!document.execCommand('copy'))throw new Error('Copy unavailable');
+          }finally{area.remove();}
         }
         setStatus('Link copied');
         track('copy_link');
