@@ -58,3 +58,7 @@ body.vs-2027-guide :focus-visible,body.vs-2027-dispatch :focus-visible{outline:2
 
 /* Navigation and footer are supplied by brand-chrome-2027.css. */
 
+
+/* Cream note surfaces need matching foreground, including inside dark panels. */
+body.vs-2027-guide .note,body.vs-2027-dispatch .note,body.vs-2027-dispatch .schedule-note{color:#0B0F1A}
+body.vs-2027-guide .note a,body.vs-2027-dispatch .note a{color:#267A0D}

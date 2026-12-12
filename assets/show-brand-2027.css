@@ -89,3 +89,20 @@ body.vs-2027 .hero-media.vs-placeholder::before,body.vs-2027 .hero-media.vs-plac
 /* Desktop hero starts below fixed announcement + navigation; keep badges in flow. */
 @media(min-width:801px){body.vs-2027 .hero-copy{padding-top:calc(40px + 56px)} }
 @media(min-width:801px) and (max-width:980px){body.vs-2027 .hero-copy{padding-top:calc(24px + 64px)} }
+
+/* Mobile usability: measured chrome, readable labels and minimum touch targets. */
+@media(max-width:800px){
+ body.vs-2027 #main>.section{scroll-margin-top:48px}
+ body.vs-2027 .hero h1{overflow-wrap:anywhere;font-size:clamp(2.8rem,10vw,4.7rem)}
+ body.vs-2027 .hero-copy,body.vs-2027 .mobile-inner,body.vs-2027 .mobile-action{min-width:0}
+ body.vs-2027 .mobile-bar{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ body.vs-2027 .mobile-bar .cta{min-height:48px;min-width:0;white-space:normal;text-align:center;line-height:1.2}
+ body.vs-2027 .mobile-price{flex:0 1 auto;min-width:0;max-width:42%;overflow-wrap:anywhere;font-size:clamp(1.25rem,5.5vw,1.8rem)}
+ body.vs-2027 .mobile-inner>span{min-width:0;max-width:42%;overflow-wrap:anywhere;font-size:.85rem}
+ body.vs-2027 .show-share{min-height:44px;padding-inline:14px}
+ body.vs-2027 .subnav a{min-height:44px;display:inline-flex;align-items:center}
+ body.vs-2027 .vs-day,body.vs-2027 .vs-time-grid a{min-height:44px}
+ body.vs-2027 .vs-booking-shell{min-width:0;max-width:100%}
+ body.vs-2027 .mobile-bar .vs-badge-group--sticky{flex-wrap:wrap}
+ body.vs-2027.vs-measured-mobile-bar{padding-bottom:calc(var(--vs-mobile-bar-height,100px) + 12px)!important}
+}

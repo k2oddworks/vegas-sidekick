@@ -222,6 +222,20 @@
     });
   });
 
+  /* Reserve the actual rendered ticket bar, including badge rows and safe area. */
+  const measuredBar=document.querySelector('.mobile-bar');
+  function syncMobileBarSpace(){
+    if(!measuredBar)return;
+    const height=innerWidth<=800?Math.ceil(measuredBar.getBoundingClientRect().height):0;
+    document.documentElement.style.setProperty('--vs-mobile-bar-height',height+'px');
+    document.body.classList.toggle('vs-measured-mobile-bar',height>0);
+  }
+  if(measuredBar){
+    syncMobileBarSpace();
+    if(typeof ResizeObserver!=='undefined')new ResizeObserver(syncMobileBarSpace).observe(measuredBar);
+    addEventListener('resize',syncMobileBarSpace,{passive:true});
+  }
+
   /* Sidekick Pick: hand off the recommendation from the hero to the mobile sticky bar. */
   const heroSidekickPick=document.querySelector('.hero-sidekick-pick');
   const mobileSidekickBar=document.querySelector('.mobile-bar.has-sidekick-pick');
@@ -229,7 +243,7 @@
   function syncSidekickPickHandoff(){
     if(!heroSidekickPick||!mobileSidekickBar)return;
     const mobile=innerWidth<=800;
-    const passed=mobile&&heroSidekickPick.getBoundingClientRect().bottom<=72;
+    const passed=mobile&&heroSidekickPick.getBoundingClientRect().bottom<=(document.getElementById('vs-nav')?.getBoundingClientRect().bottom||72);
     mobileSidekickBar.classList.toggle('show-sidekick-pick',passed);
     if(!passed&&mobileSidekickPick)mobileSidekickPick.open=false;
   }

@@ -166,7 +166,14 @@
 @media(max-width:980px){
   .vs-announce{display:block;font-size:.73rem;line-height:1.35;white-space:normal;padding:8px 10px}
   #vs-header{padding-top:var(--vs-mobile-announcement-height,34px)}
-  .subnav{top:calc(64px + var(--vs-mobile-announcement-height,34px))!important}
+  .subnav{top:var(--vs-fixed-header-height,98px)!important}
+  #vs-nav{z-index:2100}
+  .nav-overlay{z-index:2200}
+  .nav-mobile-drawer{z-index:2300;overscroll-behavior:contain;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  .nav-mobile-search,.nav-mobile-menu,.drawer-x{min-width:44px;min-height:44px;flex-shrink:0}
+  .nav-logo{min-width:0;flex-shrink:1}
+  .nav-mobile-search-panel input{font-size:16px}
+  html{scroll-padding-top:var(--vs-fixed-header-height,98px)}
   .nav-desktop,.nav-search-wrap{display:none}
   .vs-nav-row{padding:0 20px;height:64px;gap:8px}
   .nav-mobile-search{display:grid}
@@ -192,7 +199,7 @@
     if (use2027InfoTheme) document.body.classList.add('vs-2027-info');
     const theme = document.createElement('link');
     theme.rel = 'stylesheet';
-    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=2' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=5';
+    theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=3' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=6';
     document.head.appendChild(theme);
     const chrome = document.createElement('link');
     chrome.rel = 'stylesheet';
@@ -250,8 +257,17 @@
       ? Math.ceil(banner.getBoundingClientRect().height)
       : 0;
     document.documentElement.style.setProperty('--vs-mobile-announcement-height', pixels + 'px');
+    const row = target.querySelector('.vs-nav-row');
+    document.documentElement.style.setProperty('--vs-fixed-header-height', (pixels + (row ? Math.ceil(row.getBoundingClientRect().height) : 64)) + 'px');
   };
   syncMobileAnnouncementHeight();
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(syncMobileAnnouncementHeight);
+    const banner = target.querySelector('.vs-announce'), row = target.querySelector('.vs-nav-row');
+    if (banner) observer.observe(banner);
+    if (row) observer.observe(row);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncMobileAnnouncementHeight);
   window.addEventListener('resize', syncMobileAnnouncementHeight, { passive: true });
 
 
