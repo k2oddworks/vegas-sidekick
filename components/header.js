@@ -19,7 +19,7 @@
 <nav id="vs-nav" aria-label="Primary navigation">
   <a class="vs-announce" href="/shows/deals/">&#127903;&#65039; Going to a Vegas show? <span>Check the deals first. &rarr;</span></a>
   <div class="vs-nav-row">
-    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="${use2027Brand ? '/images/brand/2027/vegas-sidekick-logo-pill.png' : '/images/brand/vegas-sidekick-pill-logo-transparent.svg'}" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
+    <a class="nav-logo" href="/" aria-label="Vegas Sidekick home"><img src="/images/brand/2027/vegas-sidekick-logo-pill.png" alt="Vegas Sidekick"  loading="eager" fetchpriority="high" decoding="async"></a>
 
     <div class="nav-desktop">
       <div class="nav-dropdown-wrap">
@@ -189,7 +189,14 @@
 
   const target = document.getElementById('vs-header');
   if (!target) return;
+  document.body.classList.add('vs-2027-chrome');
   target.innerHTML = styles + html;
+  if (!document.querySelector('link[href*="/assets/brand-chrome-2027.css"]')) {
+    const chrome = document.createElement('link');
+    chrome.rel = 'stylesheet';
+    chrome.href = '/assets/brand-chrome-2027.css?v=2';
+    document.head.appendChild(chrome);
+  }
 
   if (use2027Brand) {
     document.body.classList.add('vs-2027');
@@ -203,10 +210,6 @@
     theme.rel = 'stylesheet';
     theme.href = use2027InfoTheme || use2027GameChrome ? '/assets/info-brand-2027.css?v=2' : use2027IndexTheme ? '/assets/index-brand-2027.css?v=2' : use2027GuideTheme || use2027DispatchTheme ? '/assets/editorial-brand-2027.css?v=3' : use2027SearchTheme || use2027VenueTheme ? '/assets/search-venue-brand-2027.css?v=3' : use2027CatalogTheme ? '/assets/catalog-brand-2027.css?v=2' : '/assets/show-brand-2027.css?v=6';
     document.head.appendChild(theme);
-    const chrome = document.createElement('link');
-    chrome.rel = 'stylesheet';
-    chrome.href = '/assets/brand-chrome-2027.css?v=1';
-    document.head.appendChild(chrome);
     const headingFont = document.createElement('link');
     headingFont.rel = 'stylesheet';
     headingFont.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap';
