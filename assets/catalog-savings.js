@@ -14,7 +14,7 @@ const deal=(r,now=Date.now())=>{
  if(saving<minSaving)return null;
  // Fail closed on expired large-price evidence rather than repeating stale discounts.
  if(saving>=LARGE_MIN&&!fresh(r.price_source_last_checked_on,now))return null;
- return {amount:Math.round(saving),large:saving>=LARGE_MIN,regular:r.regular_price};
+ return {amount:Math.round(saving*100)/100,large:saving>=LARGE_MIN,regular:r.regular_price};
 };
 const setText=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value;};
 function decorate(){
@@ -29,7 +29,7 @@ function decorate(){
   if(!price)return;
   if(!regular){regular=document.createElement('span');regular.className='card-regular';price.insertAdjacentElement('afterend',regular);}
   if(!badge){badge=document.createElement('span');badge.className='card-save-badge';regular.insertAdjacentElement('afterend',badge);}
-  setText(regular,money(d.regular));setText(badge,'Save $'+d.amount);
+  setText(regular,money(d.regular));setText(badge,'Save '+money(d.amount));
  });
 }
 window.vsSavingsSort=function(btn){
