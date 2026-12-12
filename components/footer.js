@@ -36,9 +36,8 @@
     var shell=document.createElement('section');shell.className='vst-shell';shell.setAttribute('aria-label','Shows tonight');
     var rail=document.createElement('div');rail.className='vst'+(index||guide||dispatch?' vst-small':'');rail.setAttribute('data-vs-tonight-strip','');rail.setAttribute('data-vst-autoscroll','');
     shell.appendChild(rail);
-    var hero=(shopping||route==='/venues/'||route==='/sidekick-index/')&&document.querySelector('section.cat-hero,section.hero,header.hero');
+    var hero=(shopping||route==='/venues/')&&document.querySelector('section.cat-hero,section.hero,header.hero');
     if(hero)hero.insertAdjacentElement('afterend',shell);
-    else if(route==='/guides/'||route==='/news/'){var main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',shell);else footer.before(shell);}
     else footer.before(shell);
     // Keep an actual link available even if the data request fails.
     var fallback=document.createElement('a');fallback.href='/shows/tonight/';fallback.textContent='See More Shows Tonight →';rail.appendChild(fallback);
