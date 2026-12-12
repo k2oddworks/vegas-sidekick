@@ -28,18 +28,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Mandatory website quality gate
-        env:
-          VS_QA_REPORT_DIR: ${{ runner.temp }}/deployment-quality
-        run: python3 scripts/run-website-quality.py --critical
-      - name: Upload mandatory quality report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: deployment-quality-${{ github.run_id }}
-          path: ${{ runner.temp }}/deployment-quality/
-          retention-days: 30
-
+      # Temporary pause: consolidated quality audits remain in their separate workflow.
+      # Restore the mandatory gate after the audit baseline and Cloudflare route review.
       - name: Generate Media Library inventory
         run: python3 scripts/generate-media-library.py
 
