@@ -757,7 +757,7 @@
       "name": "Blue Man Group",
       "category": "music",
       "status": "active",
-      "our_price": 64,
+      "our_price": 71,
       "regular_price": 74,
       "runtime_minutes": 90,
       "age_summary": "3+",
@@ -770,10 +770,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight catalog from $64, regular $74 (2026-12-03).",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $71; advertised regular $74.",
       "spotlight": {
         "name": "Blue Man Group Las Vegas",
-        "our_price": 64,
+        "our_price": 71,
         "regular_price": 74,
         "location": "Blue Man Theater - Luxor Hotel",
         "runtime_minutes": 90,
@@ -825,18 +825,18 @@
         "affiliate_url": "https://spotlight.vegas/shows/production/blue-man-group/ref/vegassidekick",
         "age_label": "3+"
       },
-      "savings_amount": 10,
-      "savings_percent": 14,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-12-03"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "brad-garretts-comedy-club",
       "name": "Brad Garrett's Comedy Club",
       "category": "comedy",
       "status": "active",
-      "our_price": 44,
-      "regular_price": 51,
+      "our_price": 51,
+      "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "18+",
       "venue": "The District - MGM Grand",
@@ -848,11 +848,11 @@
       "verified_on": "2026-09-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "Seating assigned on arrival, best available within purchased zone.",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $51; no comparable regular price displayed.",
       "spotlight": {
         "name": "Brad Garrett's Comedy Club",
-        "our_price": 44,
-        "regular_price": 51,
+        "our_price": 51,
+        "regular_price": null,
         "location": "The District - MGM Grand",
         "runtime_minutes": 90,
         "age_rule": "Must be 18 years of age or older. Guests under the age of 18 are NOT permitted.",
@@ -867,10 +867,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/comedy/brad-garretts-comedy-club/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 7,
-      "savings_percent": 14,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "carrot-top",
@@ -1274,8 +1274,8 @@
       "name": "Fantasy",
       "category": "adult",
       "status": "active",
-      "our_price": 38,
-      "regular_price": 47,
+      "our_price": 47,
+      "regular_price": null,
       "runtime_minutes": 75,
       "age_summary": "18+",
       "venue": "Atrium Theater - Luxor Hotel",
@@ -1287,11 +1287,11 @@
       "verified_on": "2026-09-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $47; no comparable regular price displayed.",
       "spotlight": {
         "name": "Fantasy Las Vegas",
-        "our_price": 38,
-        "regular_price": 47,
+        "our_price": 47,
+        "regular_price": null,
         "location": "Atrium Showroom at Luxor",
         "runtime_minutes": 75,
         "age_rule": "All guests must be 18 years of age or older. No children allowed.",
@@ -1341,10 +1341,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/fantasy/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 9,
-      "savings_percent": 19,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "ikons-of-rock",
@@ -1417,8 +1417,8 @@
       "name": "Jabbawockeez",
       "category": "music",
       "status": "active",
-      "our_price": 76,
-      "regular_price": 92,
+      "our_price": 92,
+      "regular_price": null,
       "runtime_minutes": 75,
       "age_summary": "All ages",
       "venue": "Jabbawockeez Theater - MGM Grand",
@@ -1430,11 +1430,11 @@
       "verified_on": "2026-09-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $92; no comparable regular price displayed.",
       "spotlight": {
         "name": "Jabbawockeez",
-        "our_price": 76,
-        "regular_price": 92,
+        "our_price": 92,
+        "regular_price": null,
         "location": "Jabbawockeez Theater - MGM Grand",
         "runtime_minutes": 75,
         "age_rule": "Recommended for all ages; 4 and older must have a ticket, 3 and under can be admitted as a lap seat. Under 18 MUST be accompanied by an adult.",
@@ -1479,10 +1479,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/production/jabbawockeez/ref/vegassidekick",
         "age_label": "All ages"
       },
-      "savings_amount": 16,
-      "savings_percent": 17,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "jimmy-kimmels-comedy-club",
@@ -2805,7 +2805,7 @@
       "name": "Piff The Magic Dragon",
       "category": "magic",
       "status": "active",
-      "our_price": 42,
+      "our_price": 45,
       "regular_price": 70,
       "runtime_minutes": 75,
       "age_summary": "8+",
@@ -2818,10 +2818,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $45; advertised regular $70.",
       "spotlight": {
         "name": "Piff The Magic Dragon",
-        "our_price": 42,
+        "our_price": 45,
         "regular_price": 70,
         "location": "Flamingo Showroom – Flamingo",
         "runtime_minutes": 75,
@@ -2861,10 +2861,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/magic/piff-the-magic-dragon/ref/vegassidekick",
         "age_label": "8+"
       },
-      "savings_amount": 28,
-      "savings_percent": 40,
+      "savings_amount": 25,
+      "savings_percent": 36,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "popovich-comedy-pet-theater",
@@ -3115,7 +3115,7 @@
       "name": "RuPaul's Drag Race LIVE!",
       "category": "music",
       "status": "active",
-      "our_price": 74,
+      "our_price": 80,
       "regular_price": 102,
       "runtime_minutes": 90,
       "age_summary": "All ages",
@@ -3128,10 +3128,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight product page from $55, regular $82 (2026-10-09).",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $80; advertised regular $102.",
       "spotlight": {
         "name": "RuPaul's Drag Race LIVE!",
-        "our_price": 74,
+        "our_price": 80,
         "regular_price": 102,
         "location": "Flamingo Showroom - Flamingo",
         "runtime_minutes": 90,
@@ -3168,10 +3168,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/production/rupauls-drag-race-live/ref/vegassidekick",
         "age_label": "All ages"
       },
-      "savings_amount": 28,
-      "savings_percent": 27,
+      "savings_amount": 22,
+      "savings_percent": 22,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "shin-lim",
@@ -3935,7 +3935,7 @@
       "name": "Thunder From Down Under",
       "category": "adult",
       "status": "active",
-      "our_price": 49,
+      "our_price": 70,
       "regular_price": 71,
       "runtime_minutes": 70,
       "age_summary": "18+",
@@ -3948,10 +3948,10 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight product page from $70, regular $71 (2026-10-09). $1 difference below $5 deal threshold; no customer-facing savings claim.",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $70; advertised regular $71.",
       "spotlight": {
         "name": "Thunder From Down Under",
-        "our_price": 49,
+        "our_price": 70,
         "regular_price": 71,
         "location": "Thunderland Theater – Excalibur Hotel",
         "runtime_minutes": 70,
@@ -3995,18 +3995,18 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/thunder-from-down-under/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 22,
-      "savings_percent": 31,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "tournament-of-kings",
       "name": "Tournament of Kings",
       "category": "family",
       "status": "active",
-      "our_price": 68,
-      "regular_price": 88,
+      "our_price": 88,
+      "regular_price": null,
       "runtime_minutes": 75,
       "age_summary": "All ages",
       "venue": "King Arthur’s Arena – Excalibur Hotel",
@@ -4018,11 +4018,11 @@
       "verified_on": "2026-10-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $88; no comparable regular price displayed.",
       "spotlight": {
         "name": "Tournament of Kings",
-        "our_price": 68,
-        "regular_price": 88,
+        "our_price": 88,
+        "regular_price": null,
         "location": "King Arthur’s Arena – Excalibur Hotel",
         "runtime_minutes": 75,
         "age_rule": "No age restrictions. Children 3 years and under may attend without needing a ticket and must sit on an adult’s lap and share the adult’s meal. Guests 4 years of age and older must have their own ticket. Guests under 16 must be accompanied by an adult.",
@@ -4062,10 +4062,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/production/tournament-of-kings/ref/vegassidekick",
         "age_label": "All ages"
       },
-      "savings_amount": 20,
-      "savings_percent": 23,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "v-the-ultimate-variety-show",
@@ -4374,7 +4374,7 @@
       "name": "X Burlesque",
       "category": "adult",
       "status": "active",
-      "our_price": 76,
+      "our_price": 82,
       "regular_price": 90,
       "runtime_minutes": 75,
       "age_summary": "18+",
@@ -4387,10 +4387,10 @@
       "verified_on": "2026-09-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $82; advertised regular $90.",
       "spotlight": {
         "name": "X Burlesque",
-        "our_price": 76,
+        "our_price": 82,
         "regular_price": 90,
         "location": "Bugsy's Cabaret - Flamingo Hotel",
         "runtime_minutes": 75,
@@ -4432,10 +4432,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/x-burlesque/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 14,
-      "savings_percent": 16,
+      "savings_amount": 8,
+      "savings_percent": 9,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "x-country",
