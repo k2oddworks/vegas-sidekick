@@ -54,7 +54,7 @@ cases = {
     "tournament-of-kings": (88, None, None),
     "purple-reign": (51, 95, 44),
     "wayne-newton": (66, 121, 55),
-    "magic-mike-live": (58, 87, 29),
+    "magic-mike-live": (52, None, None),
     "thunder-from-down-under": (70, 71, None),
     "o": (121, None, None),
     "rupauls-drag-race-live": (80, 102, 22),

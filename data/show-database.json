@@ -1957,8 +1957,8 @@
       "name": "Magic Mike Live",
       "category": "adult",
       "status": "active",
-      "our_price": 58,
-      "regular_price": 87,
+      "our_price": 52,
+      "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "All guests must be at least 18 years old to attend the show ",
       "venue": "MAGIC MIKE LIVE Theater - SAHARA Las Vegas",
@@ -1970,11 +1970,11 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight catalog from $58, regular $87 (2026-12-03).",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $52; no comparable regular price displayed.",
       "spotlight": {
         "name": "Magic Mike Las Vegas",
-        "our_price": 58,
-        "regular_price": 87,
+        "our_price": 52,
+        "regular_price": null,
         "location": "MAGIC MIKE LIVE Theater - SAHARA Las Vegas",
         "runtime_minutes": 90,
         "age_rule": "All guests must be at least 18 years old to attend the show and at least 21 years old to consume alcohol.  A valid photo ID is required upon entry.  No children or minors permitted.",
@@ -1989,10 +1989,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/magic-mike-live/ref/vegassidekick",
         "age_label": "All guests must be at least 18 years old to attend the show "
       },
-      "savings_amount": 29,
-      "savings_percent": 33,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-12-03"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-13"
     },
     {
       "slug": "marc-savard-comedy-hypnosis",
