@@ -27,6 +27,10 @@ on:
       - 'scripts/audit-catalog-discounts.cjs'
       - '_redirects'
       - 'scripts/audit-*.py'
+      - 'scripts/partner_booking.py'
+      - 'scripts/*spotlight-reconciliation.py'
+      - 'scripts/reconcile-spotlight.py'
+      - 'scripts/test-partner-booking.py'
       - '.github/workflows/operations-audits.yml'
 
 permissions:
@@ -265,5 +269,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test provider guard against invalid routes and metadata
+        run: python3 scripts/test-partner-booking.py
       - name: Reject stale Spotlight routes for direct-booking partners
         run: python3 scripts/audit-partner-booking.py

@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import sys
+from partner_booking import is_direct_partner, partner_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data" / "show-database.json"
@@ -71,7 +72,12 @@ def main():
 
         text = path.read_text(encoding="utf-8", errors="ignore")
 
+        direct = is_direct_partner(record)
+        if direct:
+            issues.extend(f"{rel}: {e}" for e in partner_errors(record, text))
         for label, snippet in REQUIRED_SNIPPETS.items():
+            if direct and label in {"shared showtimes CSS", "shared showtimes JS"}:
+                continue  # alternate widget is explicitly validated above
             if snippet not in text:
                 issues.append(f"{rel}: missing {label}")
 

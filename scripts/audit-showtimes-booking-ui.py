@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import json, re, sys
+from partner_booking import is_direct_partner, partner_errors
 
 ROOT = Path(__file__).resolve().parents[1]
 CATS = ['adult', 'cirque', 'comedy', 'family', 'magic', 'music', 'spectaculars']
@@ -24,6 +25,7 @@ def main():
     unavailable = 0
     regular = 0
     variable = 0
+    direct = 0
     errors = []
 
     for cat in CATS:
@@ -46,6 +48,10 @@ def main():
                         errors.append(f'{rel}: paused ticketing page still exposes booking picker')
                 continue
             active += 1
+            if row and is_direct_partner(row):
+                direct += 1
+                errors.extend(f'{rel}: {e}' for e in partner_errors(row, text))
+                continue
 
             if 'vs-booking-section' not in text:
                 errors.append(f'{rel}: active show is missing the shared booking module')
@@ -85,6 +91,7 @@ def main():
     print(f'Ticketing-paused information pages audited: {unavailable}')
     print(f'Regular booking modules: {regular}')
     print(f'Variable booking modules: {variable}')
+    print(f'Sin City Seats booking calendars: {direct}')
     if errors:
         print('\nFAIL')
         for e in errors:

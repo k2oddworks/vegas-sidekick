@@ -119,7 +119,7 @@ def main():
     session.headers.update({"User-Agent": "VegasSidekickDataAudit/1.1 (+https://vegassidekick.com/)"})
     refined = 0
     for rec in data.get("records", []):
-        if rec.get("status") != "active" or rec.get("verification") != "verified_spotlight":
+        if rec.get("status") != "active" or base.is_direct_partner(rec) or rec.get("verification") != "verified_spotlight":
             continue
         spot = rec.get("spotlight") or {}
         old = dict(rec)

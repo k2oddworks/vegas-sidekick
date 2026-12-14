@@ -127,7 +127,7 @@ def main():
     session.headers.update({"User-Agent": "VegasSidekickDataAudit/1.2 (+https://vegassidekick.com/)"})
     runtime_changes = 0
     for rec in data.get("records", []):
-        if rec.get("status") != "active" or rec.get("verification") != "verified_spotlight":
+        if rec.get("status") != "active" or base.is_direct_partner(rec) or rec.get("verification") != "verified_spotlight":
             continue
         spot = rec.get("spotlight") or {}
         url = spot.get("spotlight_url") or base.base_spotlight_url(rec.get("ticket_url", ""))

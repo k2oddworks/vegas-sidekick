@@ -38,10 +38,12 @@ AUDITS = [
     "scripts/audit-sidekick-index-datasets.py",
     "scripts/audit-site-health.py",
     "scripts/audit-ticket-cta-color.py",
-    "scripts/audit-ticket-links.py"
+    "scripts/audit-ticket-links.py",
+    "scripts/audit-partner-booking.py"
 ]
 EXTRA = ["scripts/validate-dispatch.py"]
 CRITICAL = [
+    "scripts/audit-partner-booking.py",
     "scripts/audit-ticket-links.py",
     "scripts/audit-closed-show-catalog-leaks.py",
     "scripts/audit-search-prices.py",

@@ -8,6 +8,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+from partner_booking import is_direct_partner
 
 import requests
 from bs4 import BeautifulSoup, NavigableString
@@ -398,7 +399,7 @@ def sync_page(rec: dict, old: dict, spot: dict) -> list[str]:
 
 
 def update_catalog_arrays(records: list[dict]):
-    by_slug = {r["slug"]: r for r in records if r.get("status") == "active"}
+    by_slug = {r["slug"]: r for r in records if r.get("status") == "active" and not is_direct_partner(r)}
     for p in [ROOT / "shows" / "index.html", *sorted((ROOT / "shows").glob("*/index.html"))]:
         if not p.exists():
             continue
@@ -443,6 +444,9 @@ def main() -> int:
 
     for rec in data.get("records", []):
         if rec.get("status") != "active":
+            continue
+        if is_direct_partner(rec):
+            report.append(f"- Skipped **{rec['name']}** — Sin City Seats partner; use its own authority.")
             continue
         old = dict(rec)
         url = rec.get("ticket_url") or ""
