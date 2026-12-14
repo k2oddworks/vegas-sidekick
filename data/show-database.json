@@ -249,8 +249,6 @@
           "Saturday - 7:30",
           "Sunday - 7:30"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/all-motown/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/all-motown/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 55,
@@ -327,8 +325,6 @@
           "Saturday - 6:00pm",
           "Sunday - 6:00pm"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/all-shook-up/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/all-shook-up/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 75,
@@ -439,8 +435,6 @@
           "Saturday - 4:00pm",
           "Sunday - 4:00pm"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/america-the-show/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/america-the-show/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 75,
@@ -1575,8 +1569,6 @@
           "Wednesday - 9 PM",
           "Saturday - 9 PM"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/neil-diamond/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/neil-diamond/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 62,
@@ -2359,8 +2351,6 @@
         "schedule_raw": [
           "Sunday - 11:00am"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/music/motown-brunch/",
-        "affiliate_url": "https://spotlight.vegas/shows/music/motown-brunch/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 41,
@@ -3027,8 +3017,6 @@
           "Saturday - 7 PM",
           "Sunday - 7 PM"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/queen-selena/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/queen-selena/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 55,
@@ -3293,8 +3281,6 @@
           "Saturday - 8:00pm",
           "Sunday - 8:00pm"
         ],
-        "spotlight_url": "https://spotlight.vegas/shows/tribute/sinatra-live/",
-        "affiliate_url": "https://spotlight.vegas/shows/tribute/sinatra-live/ref/vegassidekick",
         "age_label": "All ages"
       },
       "savings_amount": 55,

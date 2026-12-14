@@ -2,7 +2,7 @@
 """Fail on closed-show promotions and incorrect static ticket CTAs.
 
 Offline audit. The show database is authoritative for active/closed status
-and existing verified Spotlight affiliate URLs. No network calls or URL guessing.
+and existing verified affiliate URLs (including Sin City Seats). No network calls or URL guessing.
 """
 from __future__ import annotations
 
@@ -110,10 +110,11 @@ def main() -> int:
 
         record = active.get(sitepath)
         is_archived_page = sitepath in closed
+        direct_partner = bool(record and record.get("verification") == "verified_sin_city_seats")
         if record:
             active_checked += 1
             expected = record.get("ticket_url") or ""
-            if not expected or not matches_affiliate(expected, expected):
+            if not direct_partner and (not expected or not matches_affiliate(expected, expected)):
                 errors.append(f"{source}: active record lacks canonical Spotlight affiliate URL")
 
         has_primary = False
@@ -149,11 +150,16 @@ def main() -> int:
                     primary_checked += 1
 
             if record and link["classes"] & {"vs-ticket-primary", "vs-primary-book"}:
-                if not matches_affiliate(href, record["ticket_url"]):
+                if direct_partner:
+                    if href != "#showtimes":
+                        errors.append(f"{source}:{link['line']}: direct partner primary CTA must open #showtimes")
+                    else:
+                        has_primary = True
+                elif not matches_affiliate(href, record["ticket_url"]):
                     errors.append(f"{source}:{link['line']}: primary CTA is not the show's verified affiliate URL")
 
         if record and not has_primary:
-            errors.append(f"{source}: no Spotlight purchase CTA matching its verified affiliate URL")
+            errors.append(f"{source}: no purchase CTA matching its verified booking route")
 
     for path, record in active.items():
         if not (ROOT / path.strip("/") / "index.html").is_file():
