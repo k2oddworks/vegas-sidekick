@@ -102,10 +102,11 @@ def main():
         photos = position(text, "photos")
 
         if min(about, quick, showtimes, photos) >= 0:
-            if not (about < photos < quick < showtimes):
-                issues.append(
-                    f"{rel}: buyer journey order must be about → photos → quick → showtimes"
-                )
+            cinematic = bool(hero and re.search(r'\bct-cinematic\b', hero.group(0).split(">", 1)[0]))
+            ordered = (showtimes < about < photos < quick) if cinematic else (about < photos < quick < showtimes)
+            if not ordered:
+                expected = "showtimes → about → photos → quick" if cinematic else "about → photos → quick → showtimes"
+                issues.append(f"{rel}: buyer journey order must be {expected}")
 
         if not EVENT_TYPE.search(text):
             issues.append(f"{rel}: missing Event/EventSeries JSON-LD")

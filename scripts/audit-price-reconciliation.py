@@ -71,7 +71,7 @@ for slug, (price, regular, save) in cases.items():
         issues.append(f"{slug}: nested Spotlight source snapshot mismatch")
     if record.get("is_deal") != (save is not None) or record.get("savings_amount") != save:
         issues.append(f"{slug}: recorded deal threshold/savings mismatch")
-    if f'<small>Tickets from</small>${price}' not in html:
+    if f'<small>Tickets from</small>${price}' not in html and f'Get Tickets · From ${price}</a>' not in html:
         issues.append(f"{slug}: hero starting price mismatch")
     sticky_old = f'<small>FROM</small>${price}'
     sticky_green = f'<small>FROM</small><span class="vs-mobile-price-amount">${price}</span>'

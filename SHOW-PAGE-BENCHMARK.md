@@ -45,6 +45,8 @@ Preferred active-show flow:
 
 The buyer journey is intentional: **What is this? → What does it look like? → Is it for me? → Can I go? → Where should I sit? → Buy.** The descriptive overview explains the entertainment product before Quick Take makes a decision-oriented recommendation. The full **Find your showtime** module belongs immediately after Quick Take so a customer with strong purchase intent can answer the practical availability question without reading half the page first.
 
+**Cinematic rollout exception (December 2026):** Show pages explicitly using `hero ct-cinematic` follow the booking-first design introduced on Carrot Top. The same existing showtimes module appears immediately after the sticky navigation, followed by the overview, photos and Quick Take. Keep section-navigation links in document order. The legacy flow above remains the standard for pages not yet migrated. New cinematic pages reuse `assets/show-cinematic.css` and `assets/show-cinematic.js`; preserve pricing, booking data, galleries, seating, and structured data when migrating.
+
 Optional sections simply collapse out. A page without a verified trailer should move directly from Showtimes to Seat Guide, for example. Do not add sections just because a template has room for them. Empty-calorie UI is worse than a shorter page.
 
 ---
