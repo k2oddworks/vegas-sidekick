@@ -3109,14 +3109,14 @@
       "age_summary": "All ages",
       "venue": "Flamingo Showroom - Flamingo",
       "showroom": "",
-      "schedule_summary": "Mon, Thu, Sat, Sun · 9:30 PM; Fri · 7 PM & 9:30 PM",
+      "schedule_summary": "Dec 14 & Dec 26–31 · 9:30 PM; final show Dec 31",
       "ticket_url": "https://spotlight.vegas/shows/production/rupauls-drag-race-live/ref/vegassidekick",
       "official_trailer": "",
       "page_path": "/shows/music/rupauls-drag-race-live/",
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight individual show listing checked 2026-12-13: starting $80; advertised regular $102.",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $80; advertised regular $102. Remaining performance dates checked against Ticketmaster and published finale schedule on 2026-12-14. performance_dates is exhaustive; unlisted dates are dark.",
       "spotlight": {
         "name": "RuPaul's Drag Race LIVE!",
         "our_price": 80,
@@ -3125,26 +3125,9 @@
         "runtime_minutes": 90,
         "age_rule": "No age restrictions",
         "other_restrictions": "",
-        "schedule_days": {
-          "Monday": [
-            "9:30 PM"
-          ],
-          "Thursday": [
-            "9:30 PM"
-          ],
-          "Friday": [
-            "7 PM",
-            "9:30 PM"
-          ],
-          "Saturday": [
-            "9:30 PM"
-          ],
-          "Sunday": [
-            "9:30 PM"
-          ]
-        },
-        "schedule_summary": "Mon, Thu, Sat, Sun · 9:30 PM; Fri · 7 PM & 9:30 PM",
-        "schedule_variable": false,
+        "schedule_days": {},
+        "schedule_summary": "Dec 14 & Dec 26–31 · 9:30 PM; final show Dec 31",
+        "schedule_variable": true,
         "schedule_raw": [
           "Monday - 9:30pm",
           "Thursday - 9:30pm",
@@ -3159,7 +3142,32 @@
       "savings_amount": 22,
       "savings_percent": 22,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-12-13"
+      "price_source_last_checked_on": "2026-12-13",
+      "performance_dates": {
+        "2026-12-14": [
+          "9:30 PM"
+        ],
+        "2026-12-26": [
+          "9:30 PM"
+        ],
+        "2026-12-27": [
+          "9:30 PM"
+        ],
+        "2026-12-28": [
+          "9:30 PM"
+        ],
+        "2026-12-29": [
+          "9:30 PM"
+        ],
+        "2026-12-30": [
+          "9:30 PM"
+        ],
+        "2026-12-31": [
+          "9:30 PM"
+        ]
+      },
+      "schedule_verified_on": "2026-12-14",
+      "schedule_source_url": "https://www.ticketmaster.com/rupaul-s-drag-race-live-las-vegas-las-vegas-12-28-2026/event/39006333A9916358"
     },
     {
       "slug": "shin-lim",

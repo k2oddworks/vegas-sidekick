@@ -14,3 +14,24 @@ assert.equal(classify({...regular,spotlight:{...regular.spotlight,schedule_varia
 assert.equal(classify({...regular,spotlight:{schedule_variable:false,schedule_days:{Friday:['TBD']}}},today).kind,'uncertain');
 assert.equal(matchesTime({minute:1260},'evening'),false);assert.equal(matchesTime({minute:1260},'late'),true);
 console.log('Tonight schedule tests passed.');
+
+// Exhaustive date-specific schedules override weekly recurrence in both Tonight components.
+const {explicitTimes,vegasDate}=require('../assets/tonight-strip.js');
+const finale=require('../data/show-database.json').records.find(r=>r.slug==='rupauls-drag-race-live');
+for(let n=14;n<=31;n++){
+ const key='2026-12-'+n;
+ const clock=vegasClock(new Date(key+'T20:00:00Z'),0);
+ const stripClock=vegasDate(new Date(key+'T20:00:00Z'));
+ const expected=n===14||n>=26?['9:30 PM']:[];
+ assert.equal(clock.dateKey,key);assert.equal(stripClock.dateKey,key);
+ assert.deepEqual(classify(finale,clock).times.map(t=>t.label),expected);
+ assert.deepEqual(explicitTimes(finale,stripClock.dateKey),expected);
+}
+const midnight=new Date('2027-01-01T08:01:00Z');
+assert.deepEqual(classify(finale,vegasClock(midnight,0)).times,[]);
+assert.deepEqual(explicitTimes(finale,vegasDate(midnight).dateKey),[]);
+assert.deepEqual(classify(finale,vegasClock(new Date('2026-12-31T23:00:00Z'),1)).times,[]);
+assert.deepEqual(classify(finale,vegasClock(new Date('2026-12-26T07:59:00Z'),0)).times,[]);
+assert.equal(vegasDate(new Date('2026-12-26T07:59:00Z')).dateKey,'2026-12-25');
+assert.equal(explicitTimes(regular,today.dateKey),null);
+console.log('Finale date overrides and Vegas midnight tests passed.');
