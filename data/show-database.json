@@ -1589,8 +1589,8 @@
       "name": "KÀ by Cirque du Soleil",
       "category": "cirque",
       "status": "active",
-      "our_price": 70,
-      "regular_price": 91,
+      "our_price": 80,
+      "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "3+",
       "venue": "KÀ Theatre – MGM Grand",
@@ -1605,8 +1605,8 @@
       "notes": "Spotlight product page and current Cirque category list $80 without verified regular comparison; remove savings claim.",
       "spotlight": {
         "name": "KÀ by Cirque du Soleil",
-        "our_price": 70,
-        "regular_price": 91,
+        "our_price": 80,
+        "regular_price": null,
         "location": "KÀ Theatre – MGM Grand",
         "runtime_minutes": 90,
         "age_rule": "Everyone must be 3 years of age or older to attend the event. Guests under the age of 18 must be accompanied by an adult.",
@@ -1646,9 +1646,9 @@
         "affiliate_url": "https://spotlight.vegas/shows/cirque-du-soleil/ka/ref/vegassidekick",
         "age_label": "3+"
       },
-      "savings_amount": 21,
-      "savings_percent": 23,
-      "is_deal": true,
+      "savings_amount": 0,
+      "savings_percent": 0,
+      "is_deal": false,
       "price_source_last_checked_on": "2026-11-24"
     },
     {
