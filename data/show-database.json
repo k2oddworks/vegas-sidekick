@@ -2997,7 +2997,7 @@
       "runtime_minutes": 65,
       "age_summary": "All ages",
       "venue": "Pegasus Showroom - Alexis Park Resort, 375 E Harmon Ave",
-      "showroom": "",
+      "showroom": "Pegasus Showroom",
       "schedule_summary": "Fri–Sun · 7 PM",
       "ticket_url": "https://sincityseats.com/shows/queen-selena?ref=vegassidekick",
       "official_trailer": "",
@@ -3045,7 +3045,9 @@
         "regular_price": 99.95,
         "verified_on": "2026-12-11",
         "source_url": "https://sincityseats.com/deals"
-      }
+      },
+      "venue_verified_on": "2026-12-14",
+      "venue_source_url": "https://sincityseats.com/shows/queen-selena"
     },
     {
       "slug": "rouge",
@@ -3256,8 +3258,8 @@
       "regular_price": 99.95,
       "runtime_minutes": 65,
       "age_summary": "No age restriction",
-      "venue": "Alexis Steakhouse - Alexis Park Resort Hotel",
-      "showroom": "",
+      "venue": "Alexis Garden - Alexis Park Resort Hotel",
+      "showroom": "Alexis Garden",
       "schedule_summary": "Mon, Tue, Wed, Fri, Sat, Sun · 8 PM",
       "ticket_url": "https://vegassidekick.com/shows/music/sinatra-live/#showtimes",
       "official_trailer": "",
@@ -3270,7 +3272,7 @@
         "name": "Sinatra Live! Starring Michael Sinatra",
         "our_price": 40,
         "regular_price": 49,
-        "location": "Alexis Steakhouse - Alexis Park Resort Hotel",
+        "location": "Alexis Garden - Alexis Park Resort Hotel",
         "runtime_minutes": 65,
         "age_rule": "No age restriction",
         "other_restrictions": "Photo and video is acceptable but no flash photography and no livestreaming. Smoking is not allowed in the theater.",
@@ -3317,7 +3319,9 @@
         "regular_price": 99.95,
         "verified_on": "2026-12-11",
         "source_url": "https://sincityseats.com/deals"
-      }
+      },
+      "venue_verified_on": "2026-12-14",
+      "venue_source_url": "https://sincityseats.com/venues/alexis-garden"
     },
     {
       "slug": "sir-elton",
@@ -4218,48 +4222,36 @@
       "name": "Wastin' Away",
       "category": "music",
       "status": "closed",
-      "our_price": 40,
-      "regular_price": 100,
+      "our_price": null,
+      "regular_price": null,
       "runtime_minutes": 80,
       "age_summary": "All ages",
       "venue": "The Siren Poolside - Alexis Park Resort, 375 E Harmon Ave",
       "showroom": "",
-      "schedule_summary": "Sun, Mon · 6 PM",
-      "ticket_url": "https://spotlight.vegas/shows/music/wastin-away/ref/vegassidekick",
+      "schedule_summary": "Closed",
+      "ticket_url": "",
       "official_trailer": "",
       "page_path": "/shows/music/wastin-away/",
       "verified_on": "2026-10-31",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout. Run ended, confirmed by site owner on 2026-12-10; exact final performance date not supplied.",
+      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout. Run ended, confirmed by site owner on 2026-12-10; exact final performance date not supplied. Former booking data retired 2026-12-14; historical information remains in Git history.",
       "spotlight": {
         "name": "Wastin' Away Las Vegas",
-        "our_price": 40,
-        "regular_price": 100,
+        "our_price": null,
+        "regular_price": null,
         "location": "The Siren Poolside - Alexis Park Resort, 375 E Harmon Ave",
         "runtime_minutes": 80,
         "age_rule": "Recommended for ages 5+. But All Ages are Welcome.",
         "other_restrictions": "",
-        "schedule_days": {
-          "Sunday": [
-            "6 PM"
-          ],
-          "Monday": [
-            "6 PM"
-          ]
-        },
-        "schedule_summary": "Sun, Mon · 6 PM",
-        "schedule_variable": false,
-        "schedule_raw": [
-          "Sunday - 6 PM",
-          "Monday - 6 PM"
-        ],
-        "spotlight_url": "https://spotlight.vegas/shows/music/wastin-away/",
-        "affiliate_url": "https://spotlight.vegas/shows/music/wastin-away/ref/vegassidekick",
+        "schedule_days": {},
+        "schedule_summary": "Closed",
+        "schedule_variable": true,
+        "schedule_raw": [],
         "age_label": "All ages"
       },
-      "savings_amount": 60,
-      "savings_percent": 60,
+      "savings_amount": null,
+      "savings_percent": null,
       "is_deal": false,
       "price_source_last_checked_on": "2026-11-24"
     },

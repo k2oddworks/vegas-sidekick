@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """
 Audits active show pages' Event/EventSeries JSON-LD for the fields Google
-Search Console validates. Closed archive pages listed in CLOSED_ARCHIVE_EXCEPTIONS
-are reported as intentional skips, not schema failures.
+Search Console validates. Closed archives are determined by the canonical show database.
 
 Usage: python3 scripts/audit-event-schema.py
 Run from the repo root. Exits non-zero if any active page has issues.
 """
-import re, json, glob, sys
+import re, json, glob, sys, math
+from pathlib import Path
 
-CLOSED_ARCHIVE_EXCEPTIONS = {
-    'shows/cirque/mad-apple/index.html',
-    'shows/magic/david-goldrake/index.html',
-}
+def closed_archive_paths():
+    records = json.loads(Path('data/show-database.json').read_text(encoding='utf-8'))['records']
+    return {r['page_path'].strip('/') + '/index.html' for r in records
+            if r.get('status') == 'closed' and r.get('page_path')}
 
 def extract_json_ld_blocks(content):
+    content = re.sub(r'<!--.*?-->', '', content, flags=re.DOTALL)
     blocks = []
     for m in re.finditer(r'<script type="application/ld\+json">', content):
         start = m.end()
@@ -33,9 +34,10 @@ def audit():
     files = sorted(glob.glob('shows/*/*/index.html'))
     total_issues = 0
     skipped = 0
+    closed = closed_archive_paths()
 
     for f in files:
-        if f in CLOSED_ARCHIVE_EXCEPTIONS:
+        if f in closed:
             print(f"{f}: SKIP intentional closed archive")
             skipped += 1
             continue
@@ -85,9 +87,12 @@ def audit():
                     print(f'{f}: missing offers.{field}')
                     total_issues += 1
             price = offers.get('price')
-            if isinstance(price, str) and not re.fullmatch(r'\d+(\.\d+)?', price):
+            if type(price) not in (int, float) or not math.isfinite(price) or price < 0:
                 print(f'{f}: INVALID price format: {price!r} (should be a bare number, no "$")')
                 total_issues += 1
+        else:
+            print(f'{f}: offers must be an Offer object')
+            total_issues += 1
 
     active_checked = len(files) - skipped
     print(f"\nChecked {active_checked} active show pages; skipped {skipped} closed archive(s).")
