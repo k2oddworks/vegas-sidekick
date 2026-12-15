@@ -35,3 +35,14 @@ assert.deepEqual(classify(finale,vegasClock(new Date('2026-12-26T07:59:00Z'),0))
 assert.equal(vegasDate(new Date('2026-12-26T07:59:00Z')).dateKey,'2026-12-25');
 assert.equal(explicitTimes(regular,today.dateKey),null);
 console.log('Finale date overrides and Vegas midnight tests passed.');
+
+// Holiday overrides fall back to the weekly schedule on unlisted dates.
+const records=require('../data/show-database.json').records;
+const rouge=records.find(r=>r.slug==='rouge'),vegas=records.find(r=>r.slug==='vegas-the-show'),mind=records.find(r=>r.slug==='mind2mind');
+for(const day of [23,25,26,27]){const date=new Date('2026-12-'+day+'T20:00:00Z');assert.deepEqual(classify(rouge,vegasClock(date,0)).times.map(t=>t.label),['8:30 PM','10:30 PM']);assert.deepEqual(explicitTimes(rouge,vegasDate(date).dateKey),['8:30 PM','10:30 PM']);}
+assert.deepEqual(classify(rouge,vegasClock(new Date('2026-12-22T20:00:00Z'),0)).times.map(t=>t.label),['9 PM']);
+assert.deepEqual(classify(rouge,vegasClock(new Date('2026-12-31T20:00:00Z'),0)).times,[]);
+assert.deepEqual(classify(vegas,vegasClock(new Date('2026-12-25T20:00:00Z'),0)).times.map(t=>t.label),['7 PM']);
+assert.deepEqual(classify(mind,vegasClock(new Date('2027-02-02T20:00:00Z'),0)).times.map(t=>t.label),['8 PM']);
+assert.deepEqual(classify(mind,vegasClock(new Date('2027-02-05T20:00:00Z'),0)).times,[]);
+console.log('Holiday exceptions and residency end-date tests passed.');

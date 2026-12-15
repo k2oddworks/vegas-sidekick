@@ -2244,7 +2244,8 @@
       "savings_amount": null,
       "savings_percent": null,
       "is_deal": false,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-11-24",
+      "schedule_end_date": "2027-02-02"
     },
     {
       "slug": "mj-live",
@@ -3067,7 +3068,7 @@
       "verified_on": "2026-10-31",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout.",
+      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout. Spotlight holiday double performances Dec 23, 25–27, 2026; official production says dark Dec 31. See calendar for actual inventory.",
       "spotlight": {
         "name": "Rouge Las Vegas",
         "our_price": 48,
@@ -3113,7 +3114,27 @@
       "savings_amount": null,
       "savings_percent": null,
       "is_deal": false,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-11-24",
+      "schedule_overrides": {
+        "2026-12-23": [
+          "8:30 PM",
+          "10:30 PM"
+        ],
+        "2026-12-25": [
+          "8:30 PM",
+          "10:30 PM"
+        ],
+        "2026-12-26": [
+          "8:30 PM",
+          "10:30 PM"
+        ],
+        "2026-12-27": [
+          "8:30 PM",
+          "10:30 PM"
+        ],
+        "2026-12-31": []
+      },
+      "schedule_source_url": "https://spotlight.vegas/shows/adult/rouge/"
     },
     {
       "slug": "rupauls-drag-race-live",
@@ -4169,7 +4190,7 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": " Spotlight lists Dec 25 at 7 PM; the January date range in its listing is labeled 2026 and is not assumed to be 2027.",
       "spotlight": {
         "name": "Vegas! The Show",
         "our_price": 63,
@@ -4215,7 +4236,13 @@
       "savings_amount": 38,
       "savings_percent": 38,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-11-24",
+      "schedule_overrides": {
+        "2026-12-25": [
+          "7 PM"
+        ]
+      },
+      "schedule_source_url": "https://spotlight.vegas/shows/production/vegas-the-show/"
     },
     {
       "slug": "wastin-away",

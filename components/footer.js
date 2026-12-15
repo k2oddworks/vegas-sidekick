@@ -47,7 +47,7 @@
     // Keep an actual link available even if the data request fails.
     var fallback=document.createElement('a');fallback.href='/shows/tonight/';fallback.textContent='See More Shows Tonight →';rail.appendChild(fallback);
     addStyle('/assets/tonight-strip.css?v=3','data-vs-tonight-style');
-    function start(){if(!Array.isArray(window.VS_SHOWS))return;if(product&&!notFound&&!window.VS_SHOWS.some(function(show){return show.url===route;})){shell.remove();return;}fallback.remove();add('/assets/tonight-strip.js?v=6','data-vs-tonight-script');}
+    function start(){if(!Array.isArray(window.VS_SHOWS))return;if(product&&!notFound&&!window.VS_SHOWS.some(function(show){return show.url===route;})){shell.remove();return;}fallback.remove();add('/assets/tonight-strip.js?v=7','data-vs-tonight-script');}
     if(Array.isArray(window.VS_SHOWS))start();else{var catalog=document.createElement('script');catalog.src='/components/search-data.js';catalog.onload=start;document.body.appendChild(catalog);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mountTonightStrip,{once:true});else mountTonightStrip();
