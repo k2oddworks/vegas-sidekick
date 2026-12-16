@@ -57,7 +57,7 @@
     if(!document.querySelector('script[src*="/assets/show-badges.js"]'))add('/assets/show-badges.js?v=1','data-vs-show-badges-script');
     addStyle('/assets/show-video.css?v=4','data-vs-show-video-style');
     add('/assets/show-video.js?v=4','data-vs-show-video-script');
-    add('/components/show-canonical-runtime.js?v=3','data-vs-show-runtime');
+    add('/components/show-canonical-runtime.js?v=4','data-vs-show-runtime');
     addStyle('/assets/booking-reassurance.css?v=1','data-vs-booking-reassurance-style');
     add('/assets/booking-reassurance.js?v=1','data-vs-booking-reassurance-script');
   }
