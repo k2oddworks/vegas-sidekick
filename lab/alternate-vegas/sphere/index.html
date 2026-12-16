@@ -1,25 +1,42 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>Sphere · Alternate Vegas | Vegas Sidekick</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090c20;color:ivory;font:15px Arial;overflow:hidden}canvas{position:absolute;touch-action:none}#city{width:100%;height:100%;cursor:grab}#orb{pointer-events:none}header,footer{position:absolute;left:0;width:100%;pointer-events:none}header{padding:4vh 5vw;font-weight:900;font-size:19px;letter-spacing:-1px}b{color:#c3e833}small{font:11px monospace;letter-spacing:2px;float:right;margin-top:6px}footer{bottom:0;text-align:center;padding:40px 0 max(4vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#060914db)}h1{font-size:clamp(32px,6vh,60px);letter-spacing:-2px;margin:0}p{font-size:13px;color:#dadbea;margin:6px 0 18px}nav{display:inline-flex;border:1px solid #ffffff40;background:#101328cf;border-radius:40px;padding:4px;pointer-events:auto}button{font:bold 13px Arial;color:inherit;background:none;border:0;padding:14px clamp(10px,4vw,24px);border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#c4e735;color:#111622}@media(max-height:520px){h1,p{display:none}footer{padding:5px}header{font-size:15px}}
+
+footer{padding:24px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#05091df5 44%)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);width:min(96%,410px);margin:auto;border-radius:24px}
+button{padding:0 9px;min-height:42px;min-width:42px}
+#tools{display:flex;justify-content:center;gap:4px;margin:6px auto;pointer-events:auto}
+#tools button{background:#141930de;border:1px solid #ffffff30}
+#sheet{pointer-events:auto;width:min(96%,410px);margin:auto;background:#10172afa;padding:14px;border-radius:24px;text-align:left}
+label{display:flex;align-items:center;gap:12px;margin:6px}
+input{min-width:0;flex:1;font-size:16px;accent-color:#c4e735;background:#060b20;color:white;border:1px solid #ffffff40;padding:10px;border-radius:10px}
+#words{pointer-events:none}p{margin:0 0 8px}header{padding:16px 4vw;font-size:16px}small{font-size:9px}
+@media(max-height:550px) and (orientation:landscape){footer{width:215px;right:6px;left:auto}nav{grid-template-columns:1fr 1fr}#tools{flex-wrap:wrap}small{display:none}label{flex-direction:column;align-items:stretch}}
 </style>
-<canvas id=city></canvas><canvas id=orb></canvas><header>VEGAS <b>SIDEKICK</b><small>ALTERNATE VEGAS</small></header><footer><h1>Sphere</h1><p id=hint>Drag to orbit · Choose a display</p><nav><button>Solar tide</button><button>Ice moon</button><button>Aurora</button><button id=pause aria-label="Pause animation">Ⅱ</button></nav></footer>
+<canvas id=city></canvas><canvas id=orb></canvas><canvas id=words></canvas><header>VEGAS <b>SIDEKICK</b><small>ALTERNATE VEGAS</small></header><footer><p id=hint>Drag to orbit · Pinch to zoom · Tap Sphere to edit</p>
+<section id=sheet hidden><label>Brightness <input id=power type=range min=5 max=135 value=100><output id=level>100%</output></label><label>Name <input id=message maxlength=20 placeholder="Your name" autocomplete=off></label></section>
+<div id=tools><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button><button id=homeView>Reset view</button><button id=edit>Edit Sphere</button><button id=pause aria-label="Pause animation">Ⅱ</button></div>
+<nav><button>Solar tide</button><button>Ice moon</button><button>Aurora</button><button>Basketball</button><button>Blinking eye</button><button>Smiley</button></nav></footer>
 <script>
 const c=city.getContext('2d'),g=orb.getContext('webgl',{alpha:true}),tau=2*Math.PI;
 let W,H,R,Y,A=0,T=0,M=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,prev=0;
-let program;
+let program,zoom=1,pitch=0,X,B=1,D;
+const pen=words.getContext('2d'),clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
 if(g){
 program=g.createProgram();
 function shader(type,s){let q=g.createShader(type);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));g.attachShader(program,q)}
 shader(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}');
 shader(g.FRAGMENT_SHADER,`precision highp float;
-varying vec2 v;uniform float a,t,m;
+varying vec2 v;uniform float a,t,m,e,bright;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec3 u=vec3(1,0,0),w=u.yxy,z=u.yyx;return mix(mix(mix(hash(i),hash(i+u),f.x),mix(hash(i+w),hash(i+w+u),f.x),f.y),mix(mix(hash(i+z),hash(i+z+u),f.x),mix(hash(i+w+z),hash(i+w+u+z),f.x),f.y),f.z);}
 float clouds(vec3 p){return .52*n(p)+.26*n(p*2.1)+.13*n(p*4.3)+.07*n(p*9.)+.04*n(p*23.);}
 void main(){
-float d=dot(v,v);if(d>1.||v.y<-.82)discard;
-float z=sqrt(1.-d),b=a+t*.055;
-vec3 p=vec3(v.x*cos(b)+z*sin(b),v.y,z*cos(b)-v.x*sin(b));
+float d=dot(v,v);if(d>1.)discard;
+float z=sqrt(1.-d),b=a+(m<3.?t*.055:0.);
+float y=v.y*cos(e)+z*sin(e),q=z*cos(e)-v.y*sin(e);
+if(y<-.82)discard;
+vec3 p=vec3(v.x*cos(b)+q*sin(b),y,q*cos(b)-v.x*sin(b));
 float f=clouds(p*3.+vec3(t*.09,0,0));vec3 col;
 if(m<.5){
 float h=clouds(p*5.+4.*f+vec3(0,t*.14,0));
@@ -29,44 +46,119 @@ col=mix(col,vec3(1.,.92,.51),pow(k,3.)*.92);
 }else if(m<1.5){
 float l=clouds(p*11.)*.6+f*.55;
 col=mix(vec3(.08,.17,.34),vec3(.92,.99,1.),smoothstep(.33,.71,l))*max(.18,.65+dot(vec3(v,z),vec3(-.6,.36,.25)));
-}else{
+}else if(m<2.5){
 float h=sin(6.*p.y+9.*f+t*.6);
 col=mix(vec3(.025,.03,.22),vec3(.45,.08,.96),f);
 col=mix(col,vec3(.1,1.,.84),pow(.5+.5*h,3.));}
+else if(m<3.5){
+vec2 r=mat2(.94,.342,-.342,.94)*p.xy;
+float seam=min(min(abs(r.x),abs(r.y)),abs(abs(r.x)-.52-.63*r.y*r.y)*.8);
+float grain=length(fract(vec2(atan(p.x,p.z),asin(clamp(p.y,-1.,1.)))*44.)-.5);
+col=mix(vec3(.065,.032,.018),vec3(1.,.374,.048)*(.83+.17*smoothstep(.21,.48,grain)),smoothstep(.013,.022,seam));
+col*=.84+.22*v.y+.15*z;
+}else if(m<4.5){
+vec2 r=p.xy-.09*vec2(sin(t*1.4),cos(t*.92));
+float l=length(r),theta=atan(r.y,r.x);
+col=vec3(.98,.96,.94);
+if(p.z>0.&&l<.56){
+float fiber=.55+.24*sin(theta*113.+f*12.)+.17*sin(theta*231.+l*31.);
+col=mix(vec3(.014,.075,.15),vec3(.08,.89,1.),fiber*(1.-smoothstep(.32,.56,l)));
+col=mix(vec3(.008,.013,.03),col,smoothstep(.224,.24,l));
+col+=.95*(1.-smoothstep(.055,.07,length(r-vec2(-.12,.16))));
+}
+float aperture=smoothstep(.015,.22,abs(mod(t,4.6)-3.8));
+col=mix(vec3(.045,.017,.082),col,smoothstep(abs(p.y),abs(p.y)+.035,aperture*1.1));
+}else{
+col=mix(vec3(1.,.51,.005),vec3(1.,.94,.14),.54+.45*v.y);
+vec2 r=vec2(abs(p.x),p.y);
+float eye=length((r-vec2(.32,.22))*vec2(1.85,1.))-.16;
+float smile=length(r-vec2(min(.49,r.x),-.42+1.05*pow(min(.49,r.x),2.)))-.055;
+if(p.z>0.)col=mix(vec3(.13,.056,.008),col,smoothstep(-.007,.007,min(eye,smile)));
+}
 col*=.72+.28*z;col+=.19*pow(1.-z,3.);
 col*=.94+.06*sin(gl_FragCoord.y*2.09);
-gl_FragColor=vec4(col,1.);}`);
+gl_FragColor=vec4(col*bright,1.);}`);
 g.linkProgram(program);g.useProgram(program);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);let i=g.getAttribLocation(program,'p');g.enableVertexAttribArray(i);g.vertexAttribPointer(i,2,g.FLOAT,false,0,0)
 }
 
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function draw(){
 let seed=721,rand=()=> (seed=seed*16807%2147483647)/2147483647;
-let base=Y+.82*R,light=['#ff6938','#96cfff','#36ffd8'][M];
-let sky=c.createLinearGradient(0,0,0,base);['#050921','#202154','#78497d','#fc9572'].forEach((s,i)=>sky.addColorStop(i/3,s));rect(0,0,W,H,sky);
-for(let j=0;j<350;j++)rect(rand()*W,rand()*base,1,1,'#ffffff88');
+let base=Y+R*(.82*Math.cos(pitch)+.572*Math.sin(pitch)),light=['#ff6938','#96cfff','#36ffd8','#ff8127','#86cfff','#ffcb19'][M];
+let horizon=base-R*pitch*1.7;
+let sky=c.createLinearGradient(0,0,0,horizon);['#050921','#202154','#78497d','#fc9572'].forEach((s,i)=>sky.addColorStop(i/3,s));rect(0,0,W,H,sky);
+for(let j=0;j<350;j++)rect(rand()*W,rand()*horizon,1,1,'#ffffff88');
 for(let j=0;j<85;j++){
-let angle=j*tau/85-A,x=W/2+Math.sin(angle)*W*1.4,w=25+rand()*95,h=R*(.35+rand()*1.13);
-if(Math.cos(angle)<0)continue;
-rect(x,base-h,w,h,'#151732');rect(x,base-h,w,2,j%2?'#ffac71':'#ff59b6');
-rect(x+w*.8,base-h,w*.2,h,'#090f29');
-for(let y=base-h+7;y<base;y+=7)for(let u=x+3;u<x+w*.78;u+=6)rect(u,y,4,3,rand()<.24?'#ffcf91aa':'#45477266')
+seed=721+j*1237;
+let angle=j*tau/85-A,x=X+Math.sin(angle)*W*1.4,w=25+rand()*95,h=R*(.35+rand()*1.13);
+if(Math.cos(angle)<0||x>W||x+w<0)continue;
+rect(x,horizon-h,w,h,'#151732');rect(x,horizon-h,w,2,j%2?'#ffac71':'#ff59b6');
+rect(x+w*.8,horizon-h,w*.2,h,'#090f29');
+for(let y=horizon-h+7;y<horizon;y+=7)for(let u=x+3;u<x+w*.78;u+=6)rect(u,y,4,3,rand()<.24?'#ffcf91aa':'#45477266')
 }
-rect(0,base,W,H-base,'#111126');
-let halo=c.createRadialGradient(W/2,Y,0,W/2,Y,R*1.6);halo.addColorStop(.55,light+'99');halo.addColorStop(1,light+'00');rect(0,0,W,H,halo);
-if(g){for(let [k,val] of Object.entries({a:A,t:T,m:M}))g.uniform1f(g.getUniformLocation(program,k),val);g.drawArrays(g.TRIANGLES,0,3)}
-else{c.beginPath();c.arc(W/2,Y,R,0,tau);c.fillStyle=light;c.fill();hint.textContent='Simplified view · WebGL unavailable'}
-let x=W/2-R*.68;rect(x,base,R*1.36,R*.13,'#100e20');
+rect(0,horizon,W,H-horizon,'#111126');
+for(let i=0;i<9;i++){let y=horizon+(base-horizon)*i/9;rect(0,y,W,1,'#b8acff22');for(let k=0;k<28;k++)rect(rand()*W,y,rand()*14,1,'#fdbf7d88')}
+c.globalAlpha=Math.min(B,1);
+let halo=c.createRadialGradient(X,Y,0,X,Y,R*1.6);halo.addColorStop(.55,light+'99');halo.addColorStop(1,light+'00');rect(0,0,W,H,halo);
+c.globalAlpha=1;if(g){for(let [k,val] of Object.entries({a:A,t:T,m:M,e:pitch,bright:B}))g.uniform1f(g.getUniformLocation(program,k),val);g.drawArrays(g.TRIANGLES,0,3)}
+else{c.beginPath();c.arc(X,Y,R,0,tau);c.fillStyle=light;c.fill();hint.textContent='Simplified view · WebGL unavailable'}
+let x=X-R*.68;rect(x,base,R*1.36,R*.13,'#100e20');
 for(let j=0;j<38;j++)rect(x+j*R*.036,base+3,R*.028,R*.09,j%5?'#ffbe7966':light);
 rect(x,base,R*1.36,2,light);
-for(let j=0;j<1200;j++){let y=rand(),u=W/2+(rand()-.5)*R*(1.25+y);rect(u,base+.13*R+y*H*.33,rand()*35,1.5,light+(y<.24?'44':'18'))}
-for(let j=0;j<2;j++){let y=base+R*(.18+j*.09);rect(0,y,W,2,'#9282a455');for(let k=0;k<6;k++){let u=((k*243+T*90+W*8)%(W+160))-80;if(j)u=W-u;rect(u,y-9,55,10,'#090b19');rect(u+12,y-15,30,7,'#17172a');rect(u,y-7,6,3,'#ff374e');rect(u+49,y-7,7,3,'#fff4bb')}}
+c.globalAlpha=Math.min(B,1);for(let j=0;j<700;j++){let y=rand(),u=X+(rand()-.5)*R*(1.25+y);rect(u,base+.13*R+y*H*.33,rand()*35,1.5,light+(y<.24?'44':'18'))}
+c.globalAlpha=1;
+for(let j=0;j<2;j++){
+let y=base+R*(.22+j*(.105+.12*pitch)),span=W+140;
+rect(0,y,W,1,'#9282a455');
+let count=Math.max(1,Math.floor(span/235));
+for(let k=0;k<count;k++){
+let u=(span*(k+.34*j)/count+T*(j?47:61))%span-70;
+if(j)u=W-u;
+c.save();c.translate(u,y);let sc=R/215;c.scale(j?-sc:sc,sc);
+let paint=c.createLinearGradient(0,-15,0,0);paint.addColorStop(0,light);paint.addColorStop(.33,'#1c2336');paint.addColorStop(.48,'#758197');paint.addColorStop(1,'#060b17');
+c.fillStyle=paint;c.fill(new Path2D('M-29 -3 L-28 -10 L-17 -12 Q-5 -21 12 -13 L18 -10 Q31 -9 30 -3 L28 -2 L-27 -2Z'));
+c.fillStyle='#080e20';c.fill(new Path2D('M-14 -11 Q-12 -15 -4 -15 L-4 -11Z M-2 -15 Q7 -15 14 -11 L-2 -11Z'));
+for(let i of [-18,18]){c.fillStyle='#03060e';c.beginPath();c.arc(i,-3,4,0,tau);c.fill();rect(i-1,-4,2,2,'#9197ac')}
+for(let i of [-1,1]){let color=i<0?'#ff3146':'#fff5ce';c.shadowBlur=9;c.shadowColor=color;rect(i*26-2,-8,4,2,color);rect(i*26-2,3,5,3,color+'44')}
+c.restore()}}
 }
-function resize(){W=innerWidth;H=innerHeight;let s=Math.min(devicePixelRatio,2);city.width=W*s;city.height=H*s;c.scale(s,s);R=Math.min(W*.42,H*.29);Y=H*.405;orb.width=orb.height=Math.round(R*2*s);Object.assign(orb.style,{width:R*2+'px',height:R*2+'px',left:W/2-R+'px',top:Y-R+'px'});if(g)g.viewport(0,0,orb.width,orb.height);draw()}
-onresize=resize;let last;
-city.onpointerdown=e=>{last=e.clientX;city.setPointerCapture(e.pointerId)};
-city.onpointermove=e=>{if(city.hasPointerCapture(e.pointerId)){A+=(e.clientX-last)/R;last=e.clientX;draw()}};
-function choose(i){M=i;document.querySelectorAll('button').forEach((b,j)=>{if(j<3){b.setAttribute('aria-pressed',i===j);b.onclick=()=>choose(j)}});draw()}
+function lettering(){
+pen.clearRect(0,0,1024,1024);
+let str=message.value.trim();if(!str)return;
+pen.font='900 180px Arial';pen.textAlign='center';pen.textBaseline='middle';pen.shadowBlur=24;pen.shadowColor='#090717';pen.lineWidth=13;pen.strokeStyle='#090717';pen.fillStyle='white';
+let y=M>=4?808:512;pen.strokeText(str,512,y,720);pen.fillText(str,512,y,720);words.style.opacity=Math.min(B,1)
+}
+words.width=words.height=1024;
+function frame(){
+R=D*zoom;
+for(let el of [orb,words])Object.assign(el.style,{width:R*2+'px',height:R*2+'px',left:X-R+'px',top:Y-R+'px'});
+draw()
+}
+function resize(){W=innerWidth;H=innerHeight;let s=Math.min(devicePixelRatio,2);city.width=W*s;city.height=H*s;c.scale(s,s);
+let side=H<=550&&W>H;
+X=side?(W-215)/2:W/2;
+let room=side?H-40:Math.max(160,H-202);
+D=Math.min(X*.84,room*.405);Y=room*.46+26;
+orb.width=orb.height=Math.min(1200,Math.round(D*2*s));if(g)g.viewport(0,0,orb.width,orb.height);frame()}
+onresize=resize;
+let fingers=new Map(),tap;
+function distance(){let [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
+function magnify(k){zoom=clamp(zoom*k,.42,1.65);frame()}
+city.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))};
+city.onpointerdown=e=>{city.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);tap=fingers.size===1?e:null};
+city.onpointermove=e=>{
+let old=fingers.get(e.pointerId);if(!old)return;
+if(tap&&Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>6)tap=null;
+if(fingers.size===2){let d=distance();fingers.set(e.pointerId,e);magnify(distance()/Math.max(1,d))}
+else{A+=(e.clientX-old.clientX)/R;pitch=clamp(pitch+(e.clientY-old.clientY)/R,-.23,.87);fingers.set(e.pointerId,e);draw()}};
+city.onpointerup=e=>{fingers.delete(e.pointerId);if(tap&&Math.hypot(e.clientX-X,e.clientY-Y)<R)edit.click();tap=null};
+city.onpointercancel=e=>{fingers.delete(e.pointerId);tap=null};
+minus.onclick=()=>magnify(.82);plus.onclick=()=>magnify(1.22);
+homeView.onclick=()=>{zoom=1;A=pitch=0;frame()};
+edit.onclick=()=>{sheet.hidden=!sheet.hidden;document.querySelector('nav').hidden=!sheet.hidden;document.querySelector('nav').style.display=sheet.hidden?'grid':'none';edit.textContent=sheet.hidden?'Edit Sphere':'Done';hint.hidden=!sheet.hidden};
+power.oninput=()=>{B=power.value/100;level.textContent=power.value+'%';lettering();draw()};
+message.oninput=lettering;message.onkeydown=e=>{if(e.key==='Enter')message.blur()};
+function choose(i){M=i;if(i>=3)A=pitch=0;document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>choose(j)});lettering();draw()}
 function label(){pause.textContent=stop?'▶':'Ⅱ';pause.setAttribute('aria-label',stop?'Play animation':'Pause animation')}
 pause.onclick=()=>{stop=!stop;label()};resize();choose(0);label();
 function loop(now){if(now-prev>32){if(!stop){T+=Math.min(.08,(now-prev)/1000);draw()}prev=now}requestAnimationFrame(loop)}requestAnimationFrame(loop)
