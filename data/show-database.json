@@ -751,8 +751,8 @@
       "name": "Blue Man Group",
       "category": "music",
       "status": "active",
-      "our_price": 71,
-      "regular_price": 74,
+      "our_price": 75.21,
+      "regular_price": null,
       "runtime_minutes": 90,
       "age_summary": "3+",
       "venue": "Blue Man Theater - Luxor Hotel",
@@ -764,11 +764,11 @@
       "verified_on": "2026-10-09",
       "freshness_label": "October 2026",
       "verification": "verified_spotlight",
-      "notes": "Spotlight individual show listing checked 2026-12-13: starting $71; advertised regular $74.",
+      "notes": "Spotlight individual show listing checked 2026-12-13: starting $71; advertised regular $74. Spotlight December 2026 calendar lists starting price $75.21; previous regular-price and savings claims need independent re-verification.",
       "spotlight": {
         "name": "Blue Man Group Las Vegas",
-        "our_price": 71,
-        "regular_price": 74,
+        "our_price": 75.21,
+        "regular_price": null,
         "location": "Blue Man Theater - Luxor Hotel",
         "runtime_minutes": 90,
         "age_rule": "Recommended Age: 3 years and older Children under the age of 3 are permitted and do not require a paid ticket if they are sitting on a parent’s lap. Children aged 4 and above will continue to require a paid ticket for admission.",
@@ -822,7 +822,7 @@
       "savings_amount": null,
       "savings_percent": null,
       "is_deal": false,
-      "price_source_last_checked_on": "2026-12-13"
+      "price_source_last_checked_on": "2026-12-16"
     },
     {
       "slug": "brad-garretts-comedy-club",
@@ -1656,7 +1656,7 @@
       "name": "LA Comedy Club Las Vegas",
       "category": "comedy",
       "status": "active",
-      "our_price": 45,
+      "our_price": 38.94,
       "regular_price": null,
       "runtime_minutes": 75,
       "age_summary": "15+",
@@ -1669,10 +1669,10 @@
       "verified_on": "2026-11-24",
       "freshness_label": "November 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight December 2026 calendar lists starting price $38.94; previous regular-price and savings claims need independent re-verification.",
       "spotlight": {
         "name": "LA Comedy Club",
-        "our_price": 45,
+        "our_price": 38.94,
         "regular_price": null,
         "location": "Dragon Room - The STRAT",
         "runtime_minutes": 75,
@@ -1733,7 +1733,7 @@
       "savings_amount": null,
       "savings_percent": null,
       "is_deal": false,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-16"
     },
     {
       "slug": "las-vegas-live-comedy-club",
@@ -1887,8 +1887,8 @@
       "name": "Mac King Comedy Magic",
       "category": "magic",
       "status": "active",
-      "our_price": 43,
-      "regular_price": 61,
+      "our_price": 50.31,
+      "regular_price": null,
       "runtime_minutes": 70,
       "age_summary": "5+",
       "venue": "Thunderland Theater- Excalibur",
@@ -1900,11 +1900,11 @@
       "verified_on": "2026-09-08",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight December 2026 calendar lists starting price $50.31; previous regular-price and savings claims need independent re-verification.",
       "spotlight": {
         "name": "Mac King",
-        "our_price": 43,
-        "regular_price": 61,
+        "our_price": 50.31,
+        "regular_price": null,
         "location": "Thunderland Theater- Excalibur",
         "runtime_minutes": 70,
         "age_rule": "Guests must be 5 years of age and older. Under 18 must be accompanied by an adult.",
@@ -1939,10 +1939,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/magic/mac-king/ref/vegassidekick",
         "age_label": "5+"
       },
-      "savings_amount": 18,
-      "savings_percent": 30,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-16"
     },
     {
       "slug": "magic-mike-live",
@@ -3535,8 +3535,8 @@
       "name": "The Australian Bee Gees Show",
       "category": "music",
       "status": "active",
-      "our_price": 33,
-      "regular_price": 40,
+      "our_price": 40.4,
+      "regular_price": null,
       "runtime_minutes": 70,
       "age_summary": "5+",
       "venue": "Thunderland Theater- Excalibur",
@@ -3548,11 +3548,11 @@
       "verified_on": "2026-10-31",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout.",
+      "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout. Spotlight December 2026 calendar lists starting price $40.40; previous regular-price and savings claims need independent re-verification.",
       "spotlight": {
         "name": "The Australian Bee Gees Las Vegas",
-        "our_price": 33,
-        "regular_price": 40,
+        "our_price": 40.4,
+        "regular_price": null,
         "location": "Thunderland Theater- Excalibur",
         "runtime_minutes": 70,
         "age_rule": "Must be 5 years of age or older. Everyone must have a ticket to enter the event. Guests 18 years of age and under must be accompanied by an adult.",
@@ -3591,10 +3591,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/tribute/the-australian-bee-gees/ref/vegassidekick",
         "age_label": "5+"
       },
-      "savings_amount": 7,
-      "savings_percent": 18,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-16"
     },
     {
       "slug": "the-conjurors",
@@ -4287,8 +4287,8 @@
       "name": "Wayne Newton: Up Close and Personal",
       "category": "music",
       "status": "active",
-      "our_price": 66,
-      "regular_price": 121,
+      "our_price": 76.28,
+      "regular_price": null,
       "runtime_minutes": 80,
       "age_summary": "5+",
       "venue": "Bugsys Cabaret - Flamingo Hotel",
@@ -4300,11 +4300,11 @@
       "verified_on": "2026-10-09",
       "freshness_label": "September 2026",
       "verification": "verified_spotlight",
-      "notes": "",
+      "notes": "Spotlight December 2026 calendar lists starting price $76.28; previous regular-price and savings claims need independent re-verification.",
       "spotlight": {
         "name": "Wayne Newton Las Vegas",
-        "our_price": 66,
-        "regular_price": 121,
+        "our_price": 76.28,
+        "regular_price": null,
         "location": "Bugsys Cabaret - Flamingo Hotel",
         "runtime_minutes": 80,
         "age_rule": "Everyone must be 5 years of age or older to attend the event.",
@@ -4331,10 +4331,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/music/wayne-newton/ref/vegassidekick",
         "age_label": "5+"
       },
-      "savings_amount": 55,
-      "savings_percent": 45,
-      "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "savings_amount": null,
+      "savings_percent": null,
+      "is_deal": false,
+      "price_source_last_checked_on": "2026-12-16"
     },
     {
       "slug": "wow-the-vegas-spectacular",
