@@ -72,3 +72,6 @@ body:has(.hero.ct-cinematic) main>section[id]{scroll-margin-top:var(--ct-section
 body .hero.ct-cinematic+.facts .fact-location strong{font-size:clamp(1.05rem,2vw,1.65rem);line-height:1.15;overflow-wrap:normal;word-break:normal;display:flex;align-items:center;justify-content:center;gap:6px;text-wrap:balance}
 body .hero.ct-cinematic+.facts .fact-location strong svg{width:1em;height:1em;flex:none}
 @media(max-width:800px){body .hero.ct-cinematic+.facts .fact-location strong{font-size:clamp(1.3rem,5vw,1.75rem)}}
+
+/* The legacy safe-fit rules set a fixed 404px height with !important. Keep the cinematic image and text fade in sync on phones. */
+@media(max-width:800px){body .hero.ct-cinematic[data-desktop-layout="cinematic-split"] .pilot-hero-media[data-mobile-fit="safe"]{height:var(--ct-photo-height)!important;min-height:0!important}}
