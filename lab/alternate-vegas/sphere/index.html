@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex,nofollow"><title>Sphere · Alternate Vegas | Vegas Sidekick</title>
+<!doctype html><html lang=en data-version="3"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name=robots content="noindex,nofollow"><title>Sphere · Alternate Vegas | Vegas Sidekick</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#090c20;color:ivory;font:15px Arial;overflow:hidden}canvas{position:absolute;touch-action:none}#city{width:100%;height:100%;cursor:grab}#orb{pointer-events:none}header,footer{position:absolute;left:0;width:100%;pointer-events:none}header{padding:4vh 5vw;font-weight:900;font-size:19px;letter-spacing:-1px}b{color:#c3e833}small{font:11px monospace;letter-spacing:2px;float:right;margin-top:6px}footer{bottom:0;text-align:center;padding:40px 0 max(4vh,env(safe-area-inset-bottom));background:linear-gradient(transparent,#060914db)}h1{font-size:clamp(32px,6vh,60px);letter-spacing:-2px;margin:0}p{font-size:13px;color:#dadbea;margin:6px 0 18px}nav{display:inline-flex;border:1px solid #ffffff40;background:#101328cf;border-radius:40px;padding:4px;pointer-events:auto}button{font:bold 13px Arial;color:inherit;background:none;border:0;padding:14px clamp(10px,4vw,24px);border-radius:30px;cursor:pointer}button[aria-pressed=true]{background:#c4e735;color:#111622}@media(max-height:520px){h1,p{display:none}footer{padding:5px}header{font-size:15px}}
 
@@ -12,28 +12,79 @@ label{display:flex;align-items:center;gap:12px;margin:6px}
 input{min-width:0;flex:1;font-size:16px;accent-color:#c4e735;background:#060b20;color:white;border:1px solid #ffffff40;padding:10px;border-radius:10px}
 #words{pointer-events:none}p{margin:0 0 8px}header{padding:16px 4vw;font-size:16px}small{font-size:9px}
 @media(max-height:550px) and (orientation:landscape){footer{width:215px;right:6px;left:auto}nav{grid-template-columns:1fr 1fr}#tools{flex-wrap:wrap}small{display:none}label{flex-direction:column;align-items:stretch}}
+
+/* Sphere editor */
+header{z-index:2;pointer-events:none;white-space:nowrap}
+footer{z-index:3;padding:12px 0 max(8px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#05091dec 22%)}
+nav{gap:3px;padding:5px}nav button:last-child{grid-column:1/-1;border:1px solid #c4e73545}nav button:last-child:not([aria-pressed=true]){color:#d5ed76}
+#hint{font-size:12px;color:#bfc8d9}
+#tools{gap:4px;flex-wrap:wrap;margin:6px auto 8px;width:min(97%,410px)}
+#tools button{min-height:44px}
+#sheet{padding:12px 14px;border:1px solid #ffffff23;border-radius:22px;box-shadow:0 12px 30px #0005}
+#sheetTitle{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#sheetTitle strong{font-size:16px}
+#message{width:100%;display:block;margin-top:7px;padding:10px 12px;font-weight:600}
+#customControls{margin:9px 0 5px}
+.colorRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.colorRow label{min-width:0;flex-direction:column;align-items:stretch;gap:3px;margin:0;color:#c5ccdb;font-size:10px}
+.colorRow input{flex:none;width:100%;height:40px;padding:2px;cursor:pointer;border-radius:8px}
+.colorRow input::-webkit-color-swatch-wrapper{padding:2px}.colorRow input::-webkit-color-swatch{border:none;border-radius:5px}
+.options{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px}
+.options select{border:1px solid #ffffff35;border-radius:8px;background:#060b20;color:ivory;font:13px Arial;padding:7px;min-width:0;flex:1}
+.options label{font-size:12px;white-space:nowrap;margin:0;gap:6px}
+.options input{flex:none;width:18px;height:18px;padding:0;margin:0}
+.brightness{font-size:12px;gap:7px;margin:8px 0 0}.brightness input{width:100%;padding:0}.brightness output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+#sheet[hidden],#customControls[hidden],nav[hidden],#hint[hidden]{display:none!important}
+#panelTip{font-size:11px;color:#a3adc2;margin:6px 0 0;line-height:1.3}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c4e735;outline-offset:2px}
+@media(max-width:350px){header{font-size:14px}small{font-size:8px;letter-spacing:1px}#tools button{min-width:36px;padding:0 7px;font-size:11px}nav button{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){footer{bottom:0;top:35px;width:min(278px,40vw);right:4px;left:auto;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(90deg,transparent,#05091df5 22%);overflow-y:auto}#sheet{overflow-y:auto;flex-shrink:1;padding:9px 10px}#panelTip{display:none}#tools button{padding:0 7px;min-width:35px;font-size:11px}.colorRow input{height:34px}#hint{display:none}#tools{flex-shrink:0}#tools button{min-height:40px}.brightness,.options label{flex-direction:row;align-items:center}.colorRow label{font-size:9px}.options{flex-wrap:wrap}}
 </style>
-<canvas id=city></canvas><canvas id=orb></canvas><canvas id=words></canvas><header>VEGAS <b>SIDEKICK</b><small>ALTERNATE VEGAS</small></header><footer><p id=hint>Drag to orbit · Pinch to zoom · Tap Sphere to edit</p>
-<section id=sheet hidden><label>Brightness <input id=power type=range min=5 max=135 value=100><output id=level>100%</output></label><label>Name <input id=message maxlength=20 placeholder="Your name" autocomplete=off></label></section>
-<div id=tools><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button><button id=homeView>Reset view</button><button id=edit>Edit Sphere</button><button id=pause aria-label="Pause animation">Ⅱ</button></div>
-<nav><button>Solar tide</button><button>Ice moon</button><button>Aurora</button><button>Basketball</button><button>Blinking eye</button><button>Smiley</button></nav></footer>
+<canvas id=city></canvas><canvas id=orb></canvas><header>VEGAS <b>SIDEKICK</b><small>ALTERNATE VEGAS</small></header><footer><p id=hint>Drag to orbit · Pinch to zoom · Tap Sphere to edit</p>
+<section id=sheet hidden>
+<div id=sheetTitle><strong id=editorTitle>Sphere lighting</strong></div>
+<div id=customControls hidden>
+<label for=message style="margin:0;font-size:12px;color:#c5ccdb">Your name or message</label>
+<input id=message maxlength=24 placeholder="Type your name" value="VEGAS" autocomplete=off spellcheck=false>
+<div class=colorRow>
+<label for=bg1>Background 1<input type=color id=bg1 value="#681cff"></label>
+<label for=bg2>Background 2<input type=color id=bg2 value="#13c8ff"></label>
+<label for=ink>Text color<input type=color id=ink value="#ffffff"></label>
+</div>
+<div class=options>
+<select id=pattern aria-label="Background style"><option value=0>Radiant gradient</option><option value=1>Solid color</option><option value=2>Light waves</option><option value=3>Neon marquee</option></select>
+<label><input type=checkbox id=rotate checked>Auto-spin</label>
+</div>
+<p id=panelTip>Drag Sphere to see your lettering curve around its surface.</p>
+</div>
+<label class=brightness for=power>Brightness <input id=power type=range min=5 max=135 value=100><output id=level>100%</output></label>
+</section>
+<div id=tools><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button><button id=homeView>Reset view</button><button id=edit aria-expanded=false aria-controls=sheet>Edit Sphere</button><button id=pause aria-label="Pause animation">Ⅱ</button></div>
+<nav aria-label="Sphere displays"><button>Solar tide</button><button>Ice moon</button><button>Aurora</button><button>Basketball</button><button>Blinking eye</button><button>Smiley</button><button>✦ Custom message</button></nav></footer>
 <script>
 const c=city.getContext('2d'),g=orb.getContext('webgl',{alpha:true}),tau=2*Math.PI;
 let W,H,R,Y,A=0,T=0,M=0,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,prev=0;
-let program,zoom=1,pitch=0,X,B=1,D;
-const pen=words.getContext('2d'),clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+let program,zoom=1,pitch=0,X,B=1,D,spin=0;
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const textureCanvas=document.createElement('canvas');textureCanvas.width=1024;textureCanvas.height=1024;
+const pen=textureCanvas.getContext('2d');
+const sceneCache=document.createElement('canvas'),bg=sceneCache.getContext('2d');let cacheKey='',dpr=1;
+const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255);
+let messageTexture,uniforms={};
 if(g){
 program=g.createProgram();
 function shader(type,s){let q=g.createShader(type);g.shaderSource(q,s);g.compileShader(q);if(!g.getShaderParameter(q,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(q));g.attachShader(program,q)}
 shader(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}');
 shader(g.FRAGMENT_SHADER,`precision highp float;
-varying vec2 v;uniform float a,t,m,e,bright;
+varying vec2 v;uniform float a,t,m,e,bright,spinAngle,patternStyle;
+uniform sampler2D nameMap;
+uniform vec3 bgA,bgB,inkColor;
 float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float n(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec3 u=vec3(1,0,0),w=u.yxy,z=u.yyx;return mix(mix(mix(hash(i),hash(i+u),f.x),mix(hash(i+w),hash(i+w+u),f.x),f.y),mix(mix(hash(i+z),hash(i+z+u),f.x),mix(hash(i+w+z),hash(i+w+u+z),f.x),f.y),f.z);}
 float clouds(vec3 p){return .52*n(p)+.26*n(p*2.1)+.13*n(p*4.3)+.07*n(p*9.)+.04*n(p*23.);}
 void main(){
 float d=dot(v,v);if(d>1.)discard;
-float z=sqrt(1.-d),b=a+(m<3.?t*.055:0.);
+float z=sqrt(1.-d),b=a+(m<3.?t*.055:(m>5.5?spinAngle:0.));
 float y=v.y*cos(e)+z*sin(e),q=z*cos(e)-v.y*sin(e);
 if(y<-.82)discard;
 vec3 p=vec3(v.x*cos(b)+q*sin(b),y,q*cos(b)-v.x*sin(b));
@@ -68,48 +119,97 @@ col+=.95*(1.-smoothstep(.055,.07,length(r-vec2(-.12,.16))));
 }
 float aperture=smoothstep(.015,.22,abs(mod(t,4.6)-3.8));
 col=mix(vec3(.045,.017,.082),col,smoothstep(abs(p.y),abs(p.y)+.035,aperture*1.1));
-}else{
+}else if(m<5.5){
 col=mix(vec3(1.,.51,.005),vec3(1.,.94,.14),.54+.45*v.y);
 vec2 r=vec2(abs(p.x),p.y);
 float eye=length((r-vec2(.32,.22))*vec2(1.85,1.))-.16;
 float smile=length(r-vec2(min(.49,r.x),-.42+1.05*pow(min(.49,r.x),2.)))-.055;
 if(p.z>0.)col=mix(vec3(.13,.056,.008),col,smoothstep(-.007,.007,min(eye,smile)));
 }
+else{
+const float PI=3.14159265;
+float longitude=atan(p.x,p.z),latitude=asin(clamp(p.y,-1.,1.));
+vec2 uv=vec2(fract(longitude/PI+.5),latitude/PI+.5);
+float blend=smoothstep(-.72,.79,p.y+.28*sin(longitude*2.));
+col=mix(bgA,bgB,blend);
+if(patternStyle>.5&&patternStyle<1.5)col=bgA;
+else if(patternStyle>1.5&&patternStyle<2.5){
+float wave=.5+.5*sin(7.*p.y+3.*sin(longitude*2.)+1.2*sin(longitude*4.));
+col=mix(bgA,bgB,wave*wave);
+}else if(patternStyle>2.5){
+float bands=1.-smoothstep(.016,.037,abs(abs(p.y)-.58));
+float band2=1.-smoothstep(.005,.015,abs(abs(p.y)-.70));
+col=mix(bgA,bgB,smoothstep(.55,.64,abs(p.y)));
+col+=bgB*(bands*.65+band2*.35);
+}
+vec4 stamp=texture2D(nameMap,uv);
+float lightAtText=dot(col,vec3(.2126,.7152,.0722));
+float inkLuma=dot(inkColor,vec3(.2126,.7152,.0722));
+vec3 stroke=inkLuma>.45?vec3(.012,.012,.02):vec3(.96);
+col=mix(col,stroke,stamp.r*stamp.a*(.55+.3*(1.-abs(lightAtText-inkLuma))));
+col=mix(col,inkColor,stamp.g*stamp.a);
+}
 col*=.72+.28*z;col+=.19*pow(1.-z,3.);
 col*=.94+.06*sin(gl_FragCoord.y*2.09);
 gl_FragColor=vec4(col*bright,1.);}`);
-g.linkProgram(program);g.useProgram(program);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);let i=g.getAttribLocation(program,'p');g.enableVertexAttribArray(i);g.vertexAttribPointer(i,2,g.FLOAT,false,0,0)
+g.linkProgram(program);g.useProgram(program);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);let i=g.getAttribLocation(program,'p');g.enableVertexAttribArray(i);g.vertexAttribPointer(i,2,g.FLOAT,false,0,0);
+if(!g.getProgramParameter(program,g.LINK_STATUS))throw Error(g.getProgramInfoLog(program));
+for(const key of ['a','t','m','e','bright','spinAngle','patternStyle','bgA','bgB','inkColor','nameMap'])uniforms[key]=g.getUniformLocation(program,key);
+messageTexture=g.createTexture();
+g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,messageTexture);
+g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+g.uniform1i(uniforms.nameMap,0);
 }
 
 function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
-function draw(){
+function box(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}
+function paintScene(base,light){
 let seed=721,rand=()=> (seed=seed*16807%2147483647)/2147483647;
-let base=Y+R*(.82*Math.cos(pitch)+.572*Math.sin(pitch)),light=['#ff6938','#96cfff','#36ffd8','#ff8127','#86cfff','#ffcb19'][M];
-let horizon=base-R*pitch*1.7;
-let sky=c.createLinearGradient(0,0,0,horizon);['#050921','#202154','#78497d','#fc9572'].forEach((s,i)=>sky.addColorStop(i/3,s));rect(0,0,W,H,sky);
-for(let j=0;j<350;j++)rect(rand()*W,rand()*horizon,1,1,'#ffffff88');
-for(let j=0;j<85;j++){
-seed=721+j*1237;
-let angle=j*tau/85-A,x=X+Math.sin(angle)*W*1.4,w=25+rand()*95,h=R*(.35+rand()*1.13);
-if(Math.cos(angle)<0||x>W||x+w<0)continue;
-rect(x,horizon-h,w,h,'#151732');rect(x,horizon-h,w,2,j%2?'#ffac71':'#ff59b6');
-rect(x+w*.8,horizon-h,w*.2,h,'#090f29');
-for(let y=horizon-h+7;y<horizon;y+=7)for(let u=x+3;u<x+w*.78;u+=6)rect(u,y,4,3,rand()<.24?'#ffcf91aa':'#45477266')
+const horizon=clamp(base-R*pitch*1.15,40,H-20);
+bg.setTransform(dpr,0,0,dpr,0,0);
+let sky=bg.createLinearGradient(0,0,0,horizon);
+['#050921','#151b45','#513e69','#b97b79'].forEach((color,i)=>sky.addColorStop(i/3,color));
+box(bg,0,0,W,H,sky);
+for(let j=0;j<220;j++){let x=rand()*W,y=rand()*horizon,size=.5+rand()*.9,fade=clamp(1-y/horizon,.08,.85);bg.globalAlpha=fade;box(bg,x,y,size,size,'#eef4ff')}
+bg.globalAlpha=1;
+let ground=bg.createLinearGradient(0,horizon,0,H);
+ground.addColorStop(0,'#19192d');ground.addColorStop(.55,'#101222');ground.addColorStop(1,'#070a19');
+box(bg,0,horizon,W,H-horizon,ground);
+box(bg,0,horizon,W,1,'#da99a033');
+bg.globalAlpha=Math.min(B,1);
+let halo=bg.createRadialGradient(X,Y,0,X,Y,R*1.65);halo.addColorStop(.46,light+'99');halo.addColorStop(1,light+'00');box(bg,0,0,W,H,halo);bg.globalAlpha=1;
+// Venue foundation and warm entrance glazing.
+let x=X-R*.70;box(bg,x,base-1,R*1.4,R*.145,'#0b1021');
+box(bg,x,base-1,R*1.4,Math.max(1,R*.014),light);
+for(let j=0;j<38;j++)box(bg,x+R*.02+j*R*.036,base+R*.022,R*.028,R*.087,j%5?'#bba08c77':light);
+box(bg,x-R*.05,base+R*.13,R*1.5,R*.026,'#181b2b');
+// Pavement and restrained reflections.
+bg.globalAlpha=Math.min(B,1);
+for(let j=0;j<420;j++){let y=rand(),u=X+(rand()-.5)*R*(1.05+y*.75);box(bg,u,base+R*.18+y*H*.34,rand()*R*.11+1,Math.max(.6,1.6*(1-y)),light+(y<.24?'3d':'14'))}
+bg.globalAlpha=1;
+for(let j=0;j<2;j++){
+const lane=base+R*(.22+j*(.105+.12*pitch));
+box(bg,0,lane,W,1,'#a39ab044');
 }
-rect(0,horizon,W,H-horizon,'#111126');
-for(let i=0;i<9;i++){let y=horizon+(base-horizon)*i/9;rect(0,y,W,1,'#b8acff22');for(let k=0;k<28;k++)rect(rand()*W,y,rand()*14,1,'#fdbf7d88')}
-c.globalAlpha=Math.min(B,1);
-let halo=c.createRadialGradient(X,Y,0,X,Y,R*1.6);halo.addColorStop(.55,light+'99');halo.addColorStop(1,light+'00');rect(0,0,W,H,halo);
-c.globalAlpha=1;if(g){for(let [k,val] of Object.entries({a:A,t:T,m:M,e:pitch,bright:B}))g.uniform1f(g.getUniformLocation(program,k),val);g.drawArrays(g.TRIANGLES,0,3)}
-else{c.beginPath();c.arc(X,Y,R,0,tau);c.fillStyle=light;c.fill();hint.textContent='Simplified view · WebGL unavailable'}
-let x=X-R*.68;rect(x,base,R*1.36,R*.13,'#100e20');
-for(let j=0;j<38;j++)rect(x+j*R*.036,base+3,R*.028,R*.09,j%5?'#ffbe7966':light);
-rect(x,base,R*1.36,2,light);
-c.globalAlpha=Math.min(B,1);for(let j=0;j<700;j++){let y=rand(),u=X+(rand()-.5)*R*(1.25+y);rect(u,base+.13*R+y*H*.33,rand()*35,1.5,light+(y<.24?'44':'18'))}
-c.globalAlpha=1;
+}
+function draw(){
+let customGlow=pattern.value==='1'?bg1.value:'#'+rgb(bg1.value).map((v,i)=>Math.round(255*(.55*v+.45*rgb(bg2.value)[i])).toString(16).padStart(2,'0')).join('');
+let base=Y+R*(.82*Math.cos(pitch)+.572*Math.sin(pitch)),light=M===6?customGlow:['#ff6938','#96cfff','#36ffd8','#ff8127','#86cfff','#ffcb19'][M];
+let key=[W,H,R,Y,X,pitch,B,light].join('|');
+if(key!==cacheKey){cacheKey=key;paintScene(base,light)}
+c.drawImage(sceneCache,0,0,sceneCache.width,sceneCache.height,0,0,W,H);
+if(g){
+for(let [k,val] of Object.entries({a:A,t:T,m:M,e:pitch,bright:B,spinAngle:spin,patternStyle:Number(pattern.value)}))g.uniform1f(uniforms[k],val);
+g.uniform3fv(uniforms.bgA,rgb(bg1.value));g.uniform3fv(uniforms.bgB,rgb(bg2.value));g.uniform3fv(uniforms.inkColor,rgb(ink.value));
+g.drawArrays(g.TRIANGLES,0,3);
+}else{
+c.save();c.beginPath();c.arc(X,Y,R,0,tau);c.clip();let gradient=c.createLinearGradient(X,Y-R,X,Y+R);gradient.addColorStop(0,M===6?bg2.value:light);gradient.addColorStop(1,M===6?bg1.value:'#101424');c.fillStyle=gradient;c.fillRect(X-R,Y-R,R*2,R*2);
+if(M===6){c.font='bold '+Math.round(R*.34)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillStyle=ink.value;c.fillText(message.value,X,Y,R*1.45)}c.restore();
+hint.textContent='Simplified view · WebGL unavailable';
+}
 for(let j=0;j<2;j++){
 let y=base+R*(.22+j*(.105+.12*pitch)),span=W+140;
-rect(0,y,W,1,'#9282a455');
 let count=Math.max(1,Math.floor(span/235));
 for(let k=0;k<count;k++){
 let u=(span*(k+.34*j)/count+T*(j?47:61))%span-70;
@@ -123,24 +223,37 @@ for(let i of [-1,1]){let color=i<0?'#ff3146':'#fff5ce';c.shadowBlur=9;c.shadowCo
 c.restore()}}
 }
 function lettering(){
-pen.clearRect(0,0,1024,1024);
-let str=message.value.trim();if(!str)return;
-pen.font='900 180px Arial';pen.textAlign='center';pen.textBaseline='middle';pen.shadowBlur=24;pen.shadowColor='#090717';pen.lineWidth=13;pen.strokeStyle='#090717';pen.fillStyle='white';
-let y=M>=4?808:512;pen.strokeText(str,512,y,720);pen.fillText(str,512,y,720);words.style.opacity=Math.min(B,1)
+pen.fillStyle='#000';pen.fillRect(0,0,textureCanvas.width,textureCanvas.height);
+let str=message.value.trim();
+if(str){
+pen.textAlign='center';pen.textBaseline='middle';pen.lineJoin='round';
+let lines=[str];
+if(str.length>15&&str.includes(' ')){let split=str.lastIndexOf(' ',Math.floor(str.length/2)+3);if(split>3&&split<str.length-3)lines=[str.slice(0,split).trim(),str.slice(split).trim()]}
+let size=lines.length===1?190:148;
+pen.font='900 '+size+'px Arial, sans-serif';
+const width=Math.max(...lines.map(line=>pen.measureText(line).width));
+if(width>740){size=Math.floor(size*740/width);pen.font='900 '+size+'px Arial, sans-serif'}
+pen.strokeStyle='#ff0000';pen.lineWidth=Math.max(4,size*.038);pen.fillStyle='#00ff00';
+for(let i=0;i<lines.length;i++){let y=512+(i-(lines.length-1)/2)*size*1.03;pen.strokeText(lines[i],512,y);pen.fillText(lines[i],512,y)}
 }
-words.width=words.height=1024;
+if(g){g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,messageTexture);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
+g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,textureCanvas);g.generateMipmap(g.TEXTURE_2D)}
+}
 function frame(){
 R=D*zoom;
-for(let el of [orb,words])Object.assign(el.style,{width:R*2+'px',height:R*2+'px',left:X-R+'px',top:Y-R+'px'});
-draw()
+Object.assign(orb.style,{width:R*2+'px',height:R*2+'px',left:X-R+'px',top:Y-R+'px'});
+draw();
 }
-function resize(){W=innerWidth;H=innerHeight;let s=Math.min(devicePixelRatio,2);city.width=W*s;city.height=H*s;c.scale(s,s);
+function resize(){
+W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio,1.75);
+city.width=Math.round(W*dpr);city.height=Math.round(H*dpr);sceneCache.width=city.width;sceneCache.height=city.height;c.setTransform(dpr,0,0,dpr,0,0);cacheKey='';
 let side=H<=550&&W>H;
-X=side?(W-215)/2:W/2;
-let room=side?H-40:Math.max(160,H-202);
-D=Math.min(X*.84,room*.405);Y=room*.46+26;
-orb.width=orb.height=Math.min(1200,Math.round(D*2*s));if(g)g.viewport(0,0,orb.width,orb.height);frame()}
-onresize=resize;
+X=side?(W-document.querySelector('footer').getBoundingClientRect().width)/2:W/2;
+let room=side?H-52:Math.max(120,document.querySelector('footer').getBoundingClientRect().top-36);
+D=Math.min(X*.84,room*.40);Y=36+room*.48;
+orb.width=orb.height=Math.max(2,Math.min(1200,Math.round(D*2*dpr*1.1)));if(g)g.viewport(0,0,orb.width,orb.height);frame();
+}
+window.addEventListener('resize',resize);
 let fingers=new Map(),tap;
 function distance(){let [a,b]=fingers.values();return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 function magnify(k){zoom=clamp(zoom*k,.42,1.65);frame()}
@@ -154,12 +267,24 @@ else{A+=(e.clientX-old.clientX)/R;pitch=clamp(pitch+(e.clientY-old.clientY)/R,-.
 city.onpointerup=e=>{fingers.delete(e.pointerId);if(tap&&Math.hypot(e.clientX-X,e.clientY-Y)<R)edit.click();tap=null};
 city.onpointercancel=e=>{fingers.delete(e.pointerId);tap=null};
 minus.onclick=()=>magnify(.82);plus.onclick=()=>magnify(1.22);
-homeView.onclick=()=>{zoom=1;A=pitch=0;frame()};
-edit.onclick=()=>{sheet.hidden=!sheet.hidden;document.querySelector('nav').hidden=!sheet.hidden;document.querySelector('nav').style.display=sheet.hidden?'grid':'none';edit.textContent=sheet.hidden?'Edit Sphere':'Done';hint.hidden=!sheet.hidden};
-power.oninput=()=>{B=power.value/100;level.textContent=power.value+'%';lettering();draw()};
-message.oninput=lettering;message.onkeydown=e=>{if(e.key==='Enter')message.blur()};
-function choose(i){M=i;if(i>=3)A=pitch=0;document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.onclick=()=>choose(j)});lettering();draw()}
-function label(){pause.textContent=stop?'▶':'Ⅱ';pause.setAttribute('aria-label',stop?'Play animation':'Pause animation')}
-pause.onclick=()=>{stop=!stop;label()};resize();choose(0);label();
-function loop(now){if(now-prev>32){if(!stop){T+=Math.min(.08,(now-prev)/1000);draw()}prev=now}requestAnimationFrame(loop)}requestAnimationFrame(loop)
+homeView.onclick=()=>{zoom=1;A=pitch=spin=0;frame()};
+function showEditor(open){
+sheet.hidden=!open;document.querySelector('nav').hidden=open;edit.textContent=open?'Done':'Edit Sphere';edit.setAttribute('aria-expanded',String(open));hint.hidden=open;
+editorTitle.textContent=M===6?'Custom message':'Sphere lighting';customControls.hidden=M!==6;
+
+if(open&&M===6){A=spin=0;pitch=0;}
+resize();
+}
+edit.onclick=()=>showEditor(sheet.hidden);
+power.oninput=()=>{B=Number(power.value)/100;level.textContent=power.value+'%';draw()};
+message.oninput=()=>{lettering();draw()};message.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();message.blur()}};
+[bg1,bg2,ink,pattern].forEach(el=>el.addEventListener('input',draw));
+function choose(i){
+M=i;if(i>=3)A=pitch=spin=0;
+document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>choose(j)});
+showEditor(i===6);
+}
+function label(){pause.textContent=stop?'▶︎':'Ⅱ';pause.setAttribute('aria-label',stop?'Play animation':'Pause animation')}
+pause.onclick=()=>{stop=!stop;label()};lettering();choose(0);label();
+function loop(now){if(now-prev>32){if(!stop){let dt=Math.min(.08,(now-prev)/1000);T+=dt;if(M===6&&rotate.checked&&sheet.hidden&&!fingers.size)spin=(spin+dt*.24)%(tau);draw()}prev=now}requestAnimationFrame(loop)}requestAnimationFrame(loop)
 </script></html>
