@@ -24,7 +24,7 @@ for card in cards:
         issues.append(f"unqualified deals-page card: {path}")
         continue
     discount = round(r["regular_price"] - r["our_price"])
-    pct = round(discount / r["regular_price"] * 100) if r["regular_price"] else 0
+    pct = round((r["regular_price"] - r["our_price"]) / r["regular_price"] * 100) if r["regular_price"] else 0
     if discount < db.get("deal_threshold_dollars", 5):
         issues.append(f"non-deal shown in catalog: {path}")
     # All substantial savings get the same green strip; smaller ones stay compact amber.

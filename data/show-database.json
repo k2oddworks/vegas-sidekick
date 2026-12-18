@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-11",
+  "updated_on": "2026-12-18",
   "source": "Vegas Sidekick Show Database",
   "records": [
     {
@@ -1005,7 +1005,7 @@
       "name": "Colin Cloud: Mastermind",
       "category": "magic",
       "status": "active",
-      "our_price": 51,
+      "our_price": 57.36,
       "regular_price": 75,
       "runtime_minutes": 90,
       "age_summary": "10+",
@@ -1021,7 +1021,7 @@
       "notes": "Regular weekly schedule confirmed by site owner 2026-10-31; temporary date exceptions are handled by ticket checkout.",
       "spotlight": {
         "name": "Colin Cloud Mastermind",
-        "our_price": 51,
+        "our_price": 57.36,
         "regular_price": 75,
         "location": "Harrah's Cabaret - Harrah’s Las Vegas",
         "runtime_minutes": 90,
@@ -1057,10 +1057,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/magic/colin-cloud/ref/vegassidekick",
         "age_label": "10+"
       },
-      "savings_amount": 24,
-      "savings_percent": 32,
+      "savings_amount": 18,
+      "savings_percent": 24,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-18"
     },
     {
       "slug": "comedy-cellar",
@@ -3975,7 +3975,7 @@
       "age_summary": "18+",
       "venue": "Thunderland Theater – Excalibur Hotel",
       "showroom": "",
-      "schedule_summary": "Mon, Tue, Wed, Thu, Fri, Sat, Sun · 8 PM",
+      "schedule_summary": "Nightly · 8 PM; Fri, Sat also 10 PM",
       "ticket_url": "https://spotlight.vegas/shows/adult/thunder-from-down-under/ref/vegassidekick",
       "official_trailer": "",
       "page_path": "/shows/adult/thunder-from-down-under/",
@@ -4005,24 +4005,26 @@
             "8 PM"
           ],
           "Friday": [
-            "8 PM"
+            "8 PM",
+            "10 PM"
           ],
           "Saturday": [
-            "8 PM"
+            "8 PM",
+            "10 PM"
           ],
           "Sunday": [
             "8 PM"
           ]
         },
-        "schedule_summary": "Mon, Tue, Wed, Thu, Fri, Sat, Sun · 8 PM",
+        "schedule_summary": "Nightly · 8 PM; Fri, Sat also 10 PM",
         "schedule_variable": false,
         "schedule_raw": [
           "Monday - 8:00pm",
           "Tuesday - 8:00pm",
           "Wednesday - 8:00pm",
           "Thursday - 8:00pm",
-          "Friday - 8:00pm",
-          "Saturday - 8:00pm",
+          "Friday - 8:00pm & 10:00pm",
+          "Saturday - 8:00pm & 10:00pm",
           "Sunday - 8:00pm"
         ],
         "spotlight_url": "https://spotlight.vegas/shows/adult/thunder-from-down-under/",
@@ -4470,8 +4472,8 @@
       "name": "X Country",
       "category": "adult",
       "status": "active",
-      "our_price": 57,
-      "regular_price": 68,
+      "our_price": 64.51,
+      "regular_price": 79,
       "runtime_minutes": 90,
       "age_summary": "18+",
       "venue": "Harrah’s Cabaret – Harrah’s",
@@ -4486,8 +4488,8 @@
       "notes": "",
       "spotlight": {
         "name": "X Country Las Vegas",
-        "our_price": 57,
-        "regular_price": 68,
+        "our_price": 64.51,
+        "regular_price": 79,
         "location": "Harrah’s Cabaret – Harrah’s",
         "runtime_minutes": 90,
         "age_rule": "All guests must be 18 years of age or older. Everyone must have a ticket to enter the event. No children allowed.",
@@ -4522,17 +4524,17 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/x-country/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 11,
-      "savings_percent": 16,
+      "savings_amount": 14,
+      "savings_percent": 18,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-18"
     },
     {
       "slug": "x-rocks",
       "name": "X Rocks",
       "category": "adult",
       "status": "active",
-      "our_price": 47,
+      "our_price": 52.47,
       "regular_price": 66,
       "runtime_minutes": 70,
       "age_summary": "18+",
@@ -4548,7 +4550,7 @@
       "notes": "",
       "spotlight": {
         "name": "X Rocks",
-        "our_price": 47,
+        "our_price": 52.47,
         "regular_price": 66,
         "location": "X Rocks Theatre - Horseshoe Las Vegas",
         "runtime_minutes": 70,
@@ -4568,10 +4570,10 @@
         "affiliate_url": "https://spotlight.vegas/shows/adult/x-rocks/ref/vegassidekick",
         "age_label": "18+"
       },
-      "savings_amount": 19,
-      "savings_percent": 29,
+      "savings_amount": 14,
+      "savings_percent": 20,
       "is_deal": true,
-      "price_source_last_checked_on": "2026-11-24"
+      "price_source_last_checked_on": "2026-12-18"
     },
     {
       "slug": "zombie-burlesque",
