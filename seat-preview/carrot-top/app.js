@@ -1,12 +1,13 @@
 const icons={
  Overview:'M12 2 2 7v10l10 5 10-5V7L12 2M2 7l10 5 10-5M12 12v10',
+ Chart:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  Seat:'M4 12V7a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5M6 15v-3a2 2 0 1 0-4 0v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 1 0-4 0v3H6M5 19v2m14-2v2',
  Fullscreen:'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6',
  Reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',In:'M5 12h14m-7-7v14',Out:'M5 12h14',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 const el=id=>$('#'+id),map=el('map'),panel=el('panel'),tip=el('tip'),nav=$('nav'),tools=el('zoomTools'),audienceToggle=el('audienceToggle'),spikeMessage=el('spikeMessage')
 let mode=renderer?'Overview':'Chart',A=seats.find(s=>s.id==='B11'),chosen=false,audience=true,hover=null,Wd,Ht,mobile,short,zoom=1,yaw=.29,pitch=.66,panX=0,panY=0,drag=false,tween,dirty=true,ratio=1.5,spikeBounce=0
-const camera=new T.PerspectiveCamera(40,1,.03,150),ray=new T.Raycaster(),modes=['Overview','Seat'],names=['Explore theater','View from seat'],reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const camera=new T.PerspectiveCamera(40,1,.03,150),ray=new T.Raycaster(),modes=['Overview','Chart','Seat'],names=['Explore theater','Seating chart','View from seat'],reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function button(p,name,k,fn,txt=''){let b=document.createElement('button');b.type='button';p.append(b);b.title=name;b.ariaLabel=name;b.innerHTML=icon(k)+txt;b.onclick=fn;return b}
 el('full').innerHTML=icon('Fullscreen')
 el('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('expand');resize()}}
@@ -48,10 +49,14 @@ function ui(){
  hover=null;dirty=true;tip.hidden=true;hideSpike()
  map.hidden=mode!=='Chart';canvas.hidden=!map.hidden
  el('intro').hidden=mode==='Seat'
+ if(renderer)el('intro').innerHTML=mode==='Chart'
+  ?'<label>2D SEATING CHART</label><h1>Choose a seat.</h1><p>Tap a seat to see its 3D view. Zoom in for a closer look.</p>'
+  :'<label>3D SEAT PREVIEW · BETA</label><h1>Select a seat.<br><span>See the view.</span></h1><p>Tap a seat or use the seating chart.</p>'
+ audienceToggle.hidden=mode==='Chart'
  audienceToggle.setAttribute('aria-pressed',String(audience))
  audienceToggle.querySelector('span:last-child').textContent=audience?'Audience on':'Audience off'
  nav.replaceChildren();modes.forEach((m,i)=>{let b=button(nav,names[i],m,()=>{if(mode!==m)go(m)},names[i]);b.classList.toggle('on',m===mode);b.setAttribute('aria-pressed',String(m===mode))})
- panel.replaceChildren();panel.hidden=mode==='Overview'
+ panel.replaceChildren();panel.hidden=mode==='Overview'||(mode==='Chart'&&!!renderer)
  if(!panel.hidden){
   button(panel,'Previous seat','Back',()=>adjacent(-1));selector(A);button(panel,'Next seat','Next',()=>adjacent(1))
  }
@@ -59,7 +64,7 @@ function ui(){
  recolor(chosen&&mode==='Overview'?A:null,null)
 }
 function chart(){
- map.innerHTML='<path fill="#343641" d="M126 1182L245 975 395 1101 Q594 990 794 1101 L943 975 1063 1182Z"/><g text-anchor="middle" fill="white" font-family="Arial"><text x="594" y="1147" font-size="38" font-weight="bold">STAGE</text>'+seats.map(s=>'<g transform="translate('+s.cx+' '+s.cy+') rotate('+s.tilt+')">'+(s.n===1||s.n===spec.rows[s.r][1]?'<text x="'+(s.n===1?-30:30)+'" y="7" font-size="21">'+s.row+'</text>':'')+'<g data-id="'+s.id+'"><rect x="-11" y="-13" width="22" height="26" rx="6" fill="'+(s===A&&chosen?'#cfff21':'#756587')+'" stroke="'+(s===A&&chosen?'white':'none')+'" stroke-width="3"/><text y="5" font-size="13" font-weight="bold" fill="#080913">'+(s.wheel?'♿':s.n)+'</text></g></g>').join('')+'</g>';chartZoom()
+ map.innerHTML='<path fill="#343641" d="M126 1182L245 975 395 1101 Q594 990 794 1101 L943 975 1063 1182Z"/><g text-anchor="middle" fill="white" font-family="Arial"><text x="594" y="1147" font-size="38" font-weight="bold">STAGE</text>'+seats.map(s=>'<g transform="translate('+s.cx+' '+s.cy+') rotate('+s.tilt+')">'+(s.n===1||s.n===spec.rows[s.r][1]?'<text x="'+(s.n===1?-30:30)+'" y="7" font-size="21">'+s.row+'</text>':'')+'<g data-id="'+s.id+'"><rect x="-11" y="-13" width="22" height="26" rx="6" fill="'+(s===A&&chosen?'#cfff21':'#62566f')+'" stroke="'+(s===A&&chosen?'white':'none')+'" stroke-width="3"/><text y="5" font-size="13" font-weight="bold" fill="'+(s===A&&chosen?'#080913':'#fff')+'">'+(s.wheel?'♿':s.n)+'</text></g></g>').join('')+'</g>';chartZoom()
 }
 function chartZoom(){if(mode!=='Chart')return;let size=Math.max(1020,900*Wd/Math.max(100,Ht-(short?80:mobile?210:160)))/zoom
  map.setAttribute('viewBox',[594-size/2-panX*size/Wd,777-size*Ht/Wd*.5-panY*size/Wd+(short?25:mobile?15:56)*size/Wd,size,size*Ht/Wd].join(' '))}
