@@ -47,7 +47,7 @@ for(let k of [1,-1])button(tools,k>0?'Zoom in':'Zoom out',k>0?'In':'Out',()=>mag
 button(tools,'Reset camera','Reset',reset)
 function ui(){
  hover=null;dirty=true;tip.hidden=true;hideSpike()
- map.hidden=mode!=='Chart';canvas.hidden=!map.hidden
+ const chartMode=mode==='Chart';map.toggleAttribute('hidden',!chartMode);canvas.hidden=chartMode
  el('intro').hidden=mode==='Seat'
  if(renderer)el('intro').innerHTML=mode==='Chart'
   ?'<label>2D SEATING CHART</label><h1>Choose a seat.</h1><p>Tap a seat to see its 3D view. Zoom in for a closer look.</p>'
@@ -60,7 +60,7 @@ function ui(){
  if(!panel.hidden){
   button(panel,'Previous seat','Back',()=>adjacent(-1));selector(A);button(panel,'Next seat','Next',()=>adjacent(1))
  }
- if(!map.hidden)chart()
+ if(chartMode)chart()
  recolor(chosen&&mode==='Overview'?A:null,null)
 }
 function chart(){
