@@ -3,7 +3,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Vegas Sidekick — https://vegassidekick.com/sidekick-index/touring-shows-concerts/",
-  "verified_on": "2026-11-07",
+  "verified_on": "2026-12-18",
   "city": "Las Vegas",
   "state": "Nevada",
   "source_note": "Official venue calendars, official ticketing pages and established concert listings. This index tracks visiting and limited-run shows that are not ongoing Vegas productions and are not currently classified in the Headliners & Residencies index. Recurring restaurant/bar entertainment, resident productions and recurring local series are excluded.",
@@ -1721,6 +1721,16 @@
       "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
+      "name": "Cyclops",
+      "date": "2027-01-15",
+      "doors": "9:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
       "name": "Kozmic Blues — Janis & Jimi",
       "date": "2027-01-16",
       "doors": "See listing",
@@ -1728,6 +1738,15 @@
       "type": "Concert",
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/"
+    },
+    {
+      "name": "Pavlo",
+      "date": "2027-01-17",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "the-space-las-vegas",
+      "official_url": "https://thespacelv.com/event/pavlo-9/"
     },
     {
       "name": "The Outsiders",
@@ -1751,6 +1770,15 @@
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
     },
     {
+      "name": "Scary Kids Scaring Kids",
+      "date": "2027-01-19",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "backstage-bar-billiards",
+      "official_url": "https://www.axs.com/venues/133659/backstage-bar-billiards-las-vegas-tickets"
+    },
+    {
       "name": "Terry Fator — Pure Imagination",
       "date": "2027-01-20",
       "doors": "See listing",
@@ -1770,12 +1798,13 @@
     },
     {
       "name": "Spin Doctors",
-      "date": "2027-01-22",
+      "date": "2027-01-23",
       "doors": "See listing",
       "time_label": "Time",
       "type": "Concert",
       "venue_id": "golden-nugget-showroom",
-      "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
+      "official_url": "https://www.goldennugget.com/las-vegas/entertainment/entertainers/spin-doctors/",
+      "notes": "Corrected from January 22 to January 23, 2027, based on the official Golden Nugget listing checked December 18, 2026."
     },
     {
       "name": "Rick Braun",
@@ -1795,6 +1824,16 @@
       "type": "Touring show",
       "venue_id": "palazzo-theatre",
       "official_url": "https://www.ticketmaster.com/alan-cumming-uncut-las-vegas-nevada-01-24-2027/event/1700651BD25B1439"
+    },
+    {
+      "name": "KAMIJO",
+      "date": "2027-01-24",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "fremont-country-club",
+      "official_url": "https://www.axs.com/events/1694211/kamijo-tickets",
+      "notes": "Official ticketing display has a midnight time; confirm actual show time with the venue."
     },
     {
       "name": "Jesse Cook",
@@ -1825,6 +1864,16 @@
       "room": "Music Hall",
       "official_url": "https://lasvegas.houseofblues.com/shows/rooms/music-hall",
       "venue_id": "house-of-blues-las-vegas"
+    },
+    {
+      "name": "Black Flag",
+      "date": "2027-01-26",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
     },
     {
       "name": "The Lovin' Spoonful",
@@ -1893,6 +1942,16 @@
       "official_url": "https://swandivelasvegas.com/events/"
     },
     {
+      "name": "HOL!",
+      "date": "2027-01-30",
+      "doors": "9:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "A-Lot",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
       "name": "Kodo One Earth Tour 2027: Luminance",
       "date": "2027-02-03",
       "doors": "See listing",
@@ -1900,6 +1959,16 @@
       "type": "Concert",
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/2627/kodo-one-earth-tour-the-smith-center-las-vegas-02-03-2027/"
+    },
+    {
+      "name": "Merkules",
+      "date": "2027-02-03",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Wall",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
     },
     {
       "name": "Jefferson Starship",
@@ -1950,6 +2019,26 @@
       "official_url": "https://thesmithcenter.com/tickets/2627/jimmy-webb-live/"
     },
     {
+      "name": "Ahee",
+      "date": "2027-02-06",
+      "doors": "9:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
+      "name": "Lucy Darling: Bon Voyage",
+      "date": "2027-02-06",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Touring show",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/2627/lucy-darling-bon-voyage",
+      "room": "Reynolds Hall"
+    },
+    {
       "name": "Phat Cat Swinger",
       "date": "2027-02-07",
       "doors": "See listing",
@@ -1957,6 +2046,16 @@
       "type": "Limited engagement",
       "venue_id": "south-point-showroom",
       "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
+      "name": "AJJ",
+      "date": "2027-02-07",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
     },
     {
       "name": "Jumaane Smith",
@@ -1978,6 +2077,15 @@
       "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
+      "name": "Benise",
+      "date": "2027-02-12",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "the-space-las-vegas",
+      "official_url": "https://thespacelv.com/event/benise-strum/"
+    },
+    {
       "name": "Blue October",
       "subtitle": "The Foiled 20th Anniversary World Tour",
       "date": "2027-02-13",
@@ -1985,6 +2093,25 @@
       "type": "Concert",
       "venue_id": "brooklyn-bowl-las-vegas",
       "official_url": "https://www.brooklynbowl.com/las-vegas/events/detail/blue-october-the-foiled-20th-anniversary-world-tour-17ayv0g61ppuqbc"
+    },
+    {
+      "name": "TOQUE",
+      "date": "2027-02-13",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "the-space-las-vegas",
+      "official_url": "https://thespacelv.com/event/toque/"
+    },
+    {
+      "name": "Nero's Day at Disneyland",
+      "date": "2027-02-13",
+      "doors": "8:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Wall",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
     },
     {
       "name": "The Bouncing Souls",
@@ -2099,6 +2226,16 @@
       "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
+      "name": "Hi I'm Ghost",
+      "date": "2027-02-26",
+      "doors": "8:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
       "name": "Jazzmeia Horn",
       "date": "2027-02-27",
       "doors": "See listing",
@@ -2118,6 +2255,24 @@
       "official_url": "https://swandivelasvegas.com/events/"
     },
     {
+      "name": "Passion Pit",
+      "date": "2027-02-27",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "house-of-blues-las-vegas",
+      "official_url": "https://www.ticketmaster.com/house-of-blues-las-vegas-tickets-las-vegas/venue/188737?page=1"
+    },
+    {
+      "name": "Capstan",
+      "date": "2027-02-28",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "backstage-bar-billiards",
+      "official_url": "https://www.axs.com/venues/133659/backstage-bar-billiards-las-vegas-tickets"
+    },
+    {
       "name": "Buena Vista Social Club",
       "subtitle": "Runs Mar 2–7",
       "date": "2027-03-02",
@@ -2128,6 +2283,15 @@
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/broadway-las-vegas-series/",
       "end_date": "2027-03-07"
+    },
+    {
+      "name": "As I Lay Dying",
+      "date": "2027-03-04",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "backstage-bar-billiards",
+      "official_url": "https://www.axs.com/venues/133659/backstage-bar-billiards-las-vegas-tickets"
     },
     {
       "name": "Andrew Dice Clay",
@@ -2176,6 +2340,88 @@
       "official_url": "https://thesmithcenter.com/tickets/myrons/"
     },
     {
+      "name": "The Body & Cel Genesis",
+      "date": "2027-03-07",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Life of Agony with Murphy’s Law",
+      "date": "2027-03-09",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Herman’s Hermits starring Peter Noone",
+      "date": "2027-03-09",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
+      "name": "Grieves",
+      "date": "2027-03-10",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "backstage-bar-billiards",
+      "official_url": "https://www.axs.com/venues/133659/backstage-bar-billiards-las-vegas-tickets"
+    },
+    {
+      "name": "Herman’s Hermits starring Peter Noone",
+      "date": "2027-03-10",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
+      "name": "Herman’s Hermits starring Peter Noone",
+      "date": "2027-03-11",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
+      "name": "Riki",
+      "date": "2027-03-12",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Janis Siegel",
+      "date": "2027-03-12",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "smith-center",
+      "official_url": "https://thesmithcenter.com/tickets/2627/janis-siegel/",
+      "room": "Myron’s"
+    },
+    {
+      "name": "Blue Öyster Cult",
+      "date": "2027-03-12",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "golden-nugget-showroom",
+      "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
+    },
+    {
       "name": "76th Street",
       "date": "2027-03-13",
       "doors": "8:00 PM",
@@ -2211,6 +2457,15 @@
       "type": "Concert",
       "venue_id": "brooklyn-bowl-las-vegas",
       "official_url": "https://www.axs.com/venues/125151/brooklyn-bowl-las-vegas-las-vegas-tickets"
+    },
+    {
+      "name": "Lynch Mob",
+      "date": "2027-03-19",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "golden-nugget-showroom",
+      "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
       "name": "40 Fingers",
@@ -2263,6 +2518,16 @@
       "official_url": "https://virginhotelslv.com/event/the-plot-in-you/"
     },
     {
+      "name": "Thrown",
+      "date": "2027-03-25",
+      "doors": "6:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
       "name": "The Everly Brothers Experience feat. The Zmed Brothers",
       "date": "2027-03-26",
       "doors": "See listing",
@@ -2271,6 +2536,24 @@
       "room": "Myron’s",
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/t/design-your-own-series/"
+    },
+    {
+      "name": "Guitar Wolf",
+      "date": "2027-03-26",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Frank Foster",
+      "date": "2027-03-26",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "golden-nugget-showroom",
+      "official_url": "https://www.goldennugget.com/las-vegas/calendar/"
     },
     {
       "name": "Frank Turner & The Sleeping Souls",
@@ -2294,6 +2577,25 @@
       "official_url": "https://thesmithcenter.com/tickets/t/design-your-own-series/"
     },
     {
+      "name": "Warlord Colossus",
+      "date": "2027-03-29",
+      "doors": "8:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Wall",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
+      "name": "The Righteous Brothers — Hall of Fame Tour",
+      "date": "2027-03-30",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
       "name": "Alexisonfire & Poison the Well",
       "date": "2027-03-31",
       "doors": "See listing",
@@ -2312,6 +2614,15 @@
       "official_url": "https://swandivelasvegas.com/events/"
     },
     {
+      "name": "The Righteous Brothers — Hall of Fame Tour",
+      "date": "2027-03-31",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
       "name": "Meldrop",
       "date": "2027-04-01",
       "doors": "8:00 PM",
@@ -2321,6 +2632,15 @@
       "official_url": "https://swandivelasvegas.com/events/"
     },
     {
+      "name": "The Righteous Brothers — Hall of Fame Tour",
+      "date": "2027-04-01",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Limited engagement",
+      "venue_id": "south-point-showroom",
+      "official_url": "https://southpointcasino.com/entertainment/showroom/"
+    },
+    {
       "name": "Tribal Seeds",
       "date": "2027-04-02",
       "doors": "See listing",
@@ -2328,6 +2648,53 @@
       "type": "Concert",
       "venue_id": "brooklyn-bowl-las-vegas",
       "official_url": "https://lasvegas.brooklynbowl.com/"
+    },
+    {
+      "name": "INFEKT",
+      "date": "2027-04-02",
+      "doors": "9:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
+      "name": "NIIS",
+      "date": "2027-04-03",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "swan-dive-las-vegas",
+      "official_url": "https://swandivelasvegas.com/events/"
+    },
+    {
+      "name": "Melrose Avenue",
+      "date": "2027-04-06",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "backstage-bar-billiards",
+      "official_url": "https://www.axs.com/venues/133659/backstage-bar-billiards-las-vegas-tickets"
+    },
+    {
+      "name": "Molly Santana",
+      "date": "2027-04-08",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "The Portal",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
+      "name": "Flyleaf with Lacey Sturm",
+      "date": "2027-04-09",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "house-of-blues-las-vegas",
+      "official_url": "https://www.ticketmaster.com/house-of-blues-las-vegas-tickets-las-vegas/venue/188737?page=1"
     },
     {
       "name": "Giggly Squad",
@@ -2376,6 +2743,16 @@
       "official_url": "https://swandivelasvegas.com/events/"
     },
     {
+      "name": "LSDREAM",
+      "date": "2027-04-16",
+      "doors": "8:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "A-Lot",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
+    },
+    {
       "name": "The Damned",
       "date": "2027-04-17",
       "doors": "7:30 PM",
@@ -2383,6 +2760,15 @@
       "type": "Concert",
       "venue_id": "house-of-blues-las-vegas",
       "official_url": "https://www.axs.com/venues/128643/house-of-blues-las-vegas-las-vegas-tickets"
+    },
+    {
+      "name": "Mayday Parade",
+      "date": "2027-04-20",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://www.ticketmaster.com/brooklyn-bowl-las-vegas-tickets-las-vegas/venue/336750"
     },
     {
       "name": "Matthew Morrison",
@@ -2412,6 +2798,16 @@
       "type": "Concert",
       "venue_id": "house-of-blues-las-vegas",
       "official_url": "https://www.axs.com/venues/128643/house-of-blues-las-vegas-las-vegas-tickets"
+    },
+    {
+      "name": "The Growlers",
+      "date": "2027-05-01",
+      "doors": "7:00 PM",
+      "time_label": "Time",
+      "type": "Concert",
+      "room": "A-Lot",
+      "venue_id": "area15",
+      "official_url": "https://www.area15.com/entertainment"
     },
     {
       "name": "Danielle Nicole",
@@ -2503,6 +2899,15 @@
       "official_url": "https://www.axs.com/venues/128643/house-of-blues-las-vegas-las-vegas-tickets"
     },
     {
+      "name": "Hippie Sabotage",
+      "date": "2027-06-06",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "house-of-blues-las-vegas",
+      "official_url": "https://www.ticketmaster.com/house-of-blues-las-vegas-tickets-las-vegas/venue/188737?page=2"
+    },
+    {
       "name": "Maybe Happy Ending",
       "subtitle": "Runs Jun 8–13",
       "date": "2027-06-08",
@@ -2513,6 +2918,15 @@
       "room": "Reynolds Hall",
       "venue_id": "smith-center",
       "official_url": "https://thesmithcenter.com/tickets/broadway-las-vegas-series/"
+    },
+    {
+      "name": "A Heartwell Ending",
+      "date": "2027-07-24",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "brooklyn-bowl-las-vegas",
+      "official_url": "https://www.ticketmaster.com/brooklyn-bowl-las-vegas-tickets-las-vegas/venue/336750"
     },
     {
       "name": "Art Garfunkel — Shinier World Tour",
@@ -2526,6 +2940,15 @@
       "notes": "Originally billed as What a Wonderful World Concerts; rescheduled from September 25, 2026 to July 31, 2027. Current official event heading: Shinier World Tour."
     },
     {
+      "name": "Yacht Rock Revue",
+      "date": "2027-08-21",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Concert",
+      "venue_id": "bel-aire-backyard",
+      "official_url": "https://www.belairebackyardlv.com/concertseries/"
+    },
+    {
       "name": "When We Were Young Festival",
       "date": "2027-10-16",
       "doors": "See listing",
@@ -2533,6 +2956,17 @@
       "type": "Festival",
       "venue_id": "las-vegas-festival-grounds",
       "official_url": "https://help.whenwewereyoungfestival.com/article/2171-what-is-when-we-were-young"
+    },
+    {
+      "name": "SEMA Fest 2027",
+      "date": "2027-11-05",
+      "doors": "See listing",
+      "time_label": "Time",
+      "type": "Festival",
+      "room": "Bronze Lot",
+      "venue_id": "las-vegas-convention-center",
+      "official_url": "https://www.semafest.com/",
+      "notes": "2027 festival date announced; lineup and ticket on-sale details pending."
     }
   ]
 }

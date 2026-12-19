@@ -3,7 +3,7 @@
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Vegas Sidekick — https://vegassidekick.com/sidekick-index/headliners-residencies/",
-  "verified_on": "2026-12-11",
+  "verified_on": "2026-12-18",
   "city": "Las Vegas",
   "state": "NV",
   "venues": [
@@ -479,7 +479,8 @@
         "2026-10-17"
       ],
       "sources": [
-        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-10/"
+        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-10/",
+        "https://www.fontainebleaulasvegas.com/entertainment/"
       ]
     },
     {
@@ -503,7 +504,8 @@
         "2026-10-18"
       ],
       "sources": [
-        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-10/"
+        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-10/",
+        "https://www.fontainebleaulasvegas.com/entertainment/"
       ]
     },
     {
@@ -790,7 +792,8 @@
         "2026-10-31"
       ],
       "sources": [
-        "https://www.fontainebleaulasvegas.com/upcoming-events/month/"
+        "https://www.fontainebleaulasvegas.com/upcoming-events/month/",
+        "https://www.fontainebleaulasvegas.com/entertainment/"
       ]
     },
     {
@@ -1959,14 +1962,17 @@
       "act": "Tyla",
       "venue_id": "bleaulive-theater",
       "type": "Headliner",
-      "official_url": "https://www.fontainebleaulasvegas.com/entertainment/",
+      "official_url": "https://www.ticketmaster.com/tyla-the-apop-world-tour-las-vegas-nevada-12-19-2026/event/170064F5EA2217B2",
       "dates": [
         "2026-12-19"
       ],
       "sources": [
         "https://www.fontainebleaulasvegas.com/entertainment/",
-        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-12/"
-      ]
+        "https://www.fontainebleaulasvegas.com/upcoming-events/category/bleaulive/2026-12/",
+        "https://www.ticketmaster.com/tyla-the-apop-world-tour-las-vegas-nevada-12-19-2026/event/170064F5EA2217B2"
+      ],
+      "status": "canceled",
+      "notes": "Canceled, as confirmed by official Ticketmaster event listing on December 18, 2026. Original date retained."
     },
     {
       "act": "Backstreet Boys",
@@ -2391,7 +2397,8 @@
         "2027-09-11"
       ],
       "sources": [
-        "https://investor.caesars.com/news-releases/news-release-details/cyndi-lauper-announces-2027-dates-colosseum-caesars-palace"
+        "https://investor.caesars.com/news-releases/news-release-details/cyndi-lauper-announces-2027-dates-colosseum-caesars-palace",
+        "https://www.ticketmaster.com/the-colosseum-at-caesars-palace-tickets-las-vegas/venue/467930"
       ]
     },
     {
@@ -3096,14 +3103,15 @@
       "act": "Nate Jackson",
       "venue_id": "encore-theater-wynn",
       "type": "Comedy headliner",
-      "official_url": "https://www.ticketmaster.com/search?q=Nate+Jackson+Las+Vegas",
+      "official_url": "https://www.wynnlasvegas.com/entertainment/upcoming-shows/nate-jackson",
       "dates": [
         "2027-07-16",
         "2027-07-17"
       ],
       "sources": [
         "https://www.ticketmaster.com/nate-jackson-miracle-baby-las-vegas-07-16-2027/event/17006570DDABC61E",
-        "https://www.ticketmaster.com/nate-jackson-miracle-baby-las-vegas-nevada-07-17-2027/event/17006570DDB1C631"
+        "https://www.ticketmaster.com/nate-jackson-miracle-baby-las-vegas-nevada-07-17-2027/event/17006570DDB1C631",
+        "https://www.wynnlasvegas.com/entertainment/upcoming-shows/nate-jackson"
       ]
     },
     {
@@ -3202,11 +3210,14 @@
       "type": "Headliner",
       "official_url": "https://www.caesars.com/harrahs-las-vegas/shows",
       "dates": [
+        "2026-12-18",
         "2026-12-19"
       ],
       "sources": [
-        "https://www.caesars.com/harrahs-las-vegas/shows"
-      ]
+        "https://www.caesars.com/harrahs-las-vegas/shows",
+        "https://www.ticketmaster.com/clay-aiken-presents-a-joyful-noise-las-vegas-nevada-12-18-2026/event/3900652DC95F2BB2"
+      ],
+      "notes": "December 18 performance added from official Ticketmaster listing checked December 18, 2026. December 19 has two showtimes."
     },
     {
       "act": "Chris Tucker",
@@ -3493,13 +3504,16 @@
       "act": "Showgirls 30th Anniversary with Elizabeth Berkley",
       "venue_id": "palazzo-theatre",
       "type": "Special engagement",
-      "official_url": "https://www.ticketmaster.com/palazzo-theatre-at-the-venetian-resort-tickets-las-vegas/venue/189346",
+      "official_url": "https://www.ticketmaster.com/showgirls-30th-anniversary-w-elizabeth-berkley-las-vegas-nevada-12-11-2026/event/17006435E06B6F4D",
       "dates": [
         "2026-12-11"
       ],
       "sources": [
-        "https://www.ticketmaster.com/palazzo-theatre-at-the-venetian-resort-tickets-las-vegas/venue/189346"
-      ]
+        "https://www.ticketmaster.com/palazzo-theatre-at-the-venetian-resort-tickets-las-vegas/venue/189346",
+        "https://www.ticketmaster.com/showgirls-30th-anniversary-w-elizabeth-berkley-las-vegas-nevada-12-11-2026/event/17006435E06B6F4D"
+      ],
+      "status": "canceled",
+      "notes": "Canceled, as confirmed by official Ticketmaster event listing on December 18, 2026. Original date retained."
     },
     {
       "act": "Insomniac x Tomorrowland: UNITY",
@@ -3569,7 +3583,8 @@
       ],
       "sources": [
         "https://www.ticketmaster.com/event/39006579F69A9EA4",
-        "https://www.ticketmaster.com/event/39006579F69F9EAB"
+        "https://www.ticketmaster.com/event/39006579F69F9EAB",
+        "https://www.ticketmaster.com/kc-and-the-sunshine-band-tickets/artist/769791"
       ],
       "notes": "PH Live May 30 and September 5, 2027, both at 8 PM."
     },
@@ -3587,6 +3602,491 @@
         "https://news.livenationentertainment.com/news/beck-ride-lonesome-tour-north-america-2027-dates-announced"
       ],
       "notes": "Ride Lonesome Tour with special guest Wayne Faler; 8 PM. Announced December 8, 2026; general on-sale December 11 at 10 AM PT."
+    },
+    {
+      "act": "Louis Koo",
+      "venue_id": "caesars-colosseum",
+      "type": "Headliner",
+      "official_url": "https://www.ticketmaster.com/louis-koo-my-first-show-las-vegas-02-06-2027/event/39006570407D9E32",
+      "dates": [
+        "2027-02-06"
+      ],
+      "sources": [
+        "https://www.ticketmaster.com/louis-koo-my-first-show-las-vegas-02-06-2027/event/39006570407D9E32"
+      ]
+    },
+    {
+      "act": "Fortune Feimster",
+      "venue_id": "palms-pearl",
+      "type": "Comedy headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater",
+      "dates": [
+        "2027-02-19"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater"
+      ]
+    },
+    {
+      "act": "Kenny G",
+      "venue_id": "palms-pearl",
+      "type": "Headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater",
+      "dates": [
+        "2027-02-20"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater"
+      ]
+    },
+    {
+      "act": "Dana Carvey & Kevin Nealon",
+      "venue_id": "palms-pearl",
+      "type": "Comedy headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater",
+      "dates": [
+        "2027-03-20"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater"
+      ]
+    },
+    {
+      "act": "George Thorogood & The Destroyers",
+      "venue_id": "palms-pearl",
+      "type": "Headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater",
+      "dates": [
+        "2027-04-03"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater"
+      ]
+    },
+    {
+      "act": "Nurse John",
+      "venue_id": "palms-pearl",
+      "type": "Comedy headliner",
+      "official_url": "https://www.palms.com/entertainment/pearl-theater",
+      "dates": [
+        "2027-04-23"
+      ],
+      "sources": [
+        "https://www.palms.com/entertainment/pearl-theater"
+      ]
+    },
+    {
+      "act": "Bill Burr",
+      "venue_id": "encore-theater-wynn",
+      "type": "Comedy headliner",
+      "official_url": "https://www.wynnlasvegas.com/entertainment/upcoming-shows/bill-burr-live",
+      "dates": [
+        "2027-02-05",
+        "2027-02-06"
+      ],
+      "sources": [
+        "https://www.wynnlasvegas.com/entertainment/upcoming-shows/bill-burr-live"
+      ]
+    },
+    {
+      "act": "Judas Priest",
+      "venue_id": "bleaulive-theater",
+      "type": "Headliner",
+      "official_url": "https://www.fontainebleaulasvegas.com/entertainment/judas-priest/",
+      "dates": [
+        "2027-05-30"
+      ],
+      "sources": [
+        "https://www.fontainebleaulasvegas.com/entertainment/judas-priest/"
+      ]
+    },
+    {
+      "act": "Heart",
+      "venue_id": "bleaulive-theater",
+      "type": "Limited engagement",
+      "official_url": "https://www.fontainebleaulasvegas.com/entertainment/heart/",
+      "dates": [
+        "2027-06-04",
+        "2027-06-05"
+      ],
+      "sources": [
+        "https://www.fontainebleaulasvegas.com/entertainment/heart/"
+      ]
+    },
+    {
+      "act": "Ricardo Arjona",
+      "venue_id": "michelob-ultra-arena",
+      "type": "Headliner",
+      "official_url": "https://mandalaybay.mgmresorts.com/en/entertainment/michelob-ultra-arena.html",
+      "dates": [
+        "2027-03-06"
+      ],
+      "sources": [
+        "https://mandalaybay.mgmresorts.com/en/entertainment/michelob-ultra-arena.html"
+      ]
+    },
+    {
+      "act": "Don Omar",
+      "venue_id": "michelob-ultra-arena",
+      "type": "Headliner",
+      "official_url": "https://mandalaybay.mgmresorts.com/en/entertainment/don-omar.html",
+      "dates": [
+        "2027-03-19"
+      ],
+      "sources": [
+        "https://mandalaybay.mgmresorts.com/en/entertainment/don-omar.html"
+      ]
+    },
+    {
+      "act": "Katt Williams",
+      "venue_id": "michelob-ultra-arena",
+      "type": "Comedy headliner",
+      "official_url": "https://mandalaybay.mgmresorts.com/en/entertainment/katt-williams.html",
+      "dates": [
+        "2027-05-07"
+      ],
+      "sources": [
+        "https://mandalaybay.mgmresorts.com/en/entertainment/katt-williams.html"
+      ]
+    },
+    {
+      "act": "Jiang Yuheng",
+      "venue_id": "the-theater-virgin-hotels",
+      "type": "Limited engagement",
+      "official_url": "https://virginhotelslv.com/event/jiang-yuheng-01-07-2027/",
+      "dates": [
+        "2027-01-07",
+        "2027-01-08"
+      ],
+      "sources": [
+        "https://virginhotelslv.com/event/jiang-yuheng-01-07-2027/",
+        "https://virginhotelslv.com/event/jiang-yuheng-01-08-2027/"
+      ]
+    },
+    {
+      "act": "Gilberto Santa Rosa",
+      "venue_id": "the-theater-virgin-hotels",
+      "type": "Headliner",
+      "official_url": "https://virginhotelslv.com/event/gilberto-santa-rosa/",
+      "dates": [
+        "2027-11-06"
+      ],
+      "sources": [
+        "https://virginhotelslv.com/event/gilberto-santa-rosa/"
+      ]
+    },
+    {
+      "act": "Filter with Local H",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2026-12-19"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Dogstar",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2027-02-05"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Toad the Wet Sprocket",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2027-02-06"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Better Than Ezra",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2027-02-26"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Grace Potter & The Trespassers",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2027-03-06"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Durand Jones & The Indications",
+      "venue_id": "stage-at-zouk",
+      "type": "Headliner",
+      "official_url": "https://www.rwlasvegas.com/experiences/resorts-world-live/",
+      "dates": [
+        "2027-03-19"
+      ],
+      "sources": [
+        "https://www.rwlasvegas.com/experiences/resorts-world-live/"
+      ]
+    },
+    {
+      "act": "Joan Jett & The Blackhearts",
+      "venue_id": "house-of-blues-mandalay-bay",
+      "type": "Limited engagement",
+      "official_url": "https://www.ticketmaster.com/joan-jett-the-blackhearts-tickets/artist/837666?venueId=188737",
+      "dates": [
+        "2027-06-11",
+        "2027-06-12",
+        "2027-06-16",
+        "2027-06-18",
+        "2027-06-19"
+      ],
+      "sources": [
+        "https://www.ticketmaster.com/joan-jett-the-blackhearts-tickets/artist/837666?venueId=188737"
+      ]
+    },
+    {
+      "act": "Jiaoying Summers",
+      "venue_id": "palazzo-theatre",
+      "type": "Comedy headliner",
+      "official_url": "https://www.venetianlasvegas.com/entertainment/jiaoying-summers.html",
+      "dates": [
+        "2027-02-19"
+      ],
+      "sources": [
+        "https://www.venetianlasvegas.com/entertainment/jiaoying-summers.html"
+      ]
+    },
+    {
+      "act": "The Players",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/the-players/",
+      "dates": [
+        "2027-02-13"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/the-players/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Everclear",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/everclear/",
+      "dates": [
+        "2027-03-11"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/everclear/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "George Clinton & Parliament Funkadelic",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/george-clinton-parliament-funkadelic/",
+      "dates": [
+        "2027-04-22"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/george-clinton-parliament-funkadelic/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Robert Cray Band",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/the-robert-cray-band/",
+      "dates": [
+        "2027-04-24"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/the-robert-cray-band/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Grand Funk Railroad",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/grand-funk-railroad/",
+      "dates": [
+        "2027-05-01"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/grand-funk-railroad/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Gene Simmons",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/gene-simmons/",
+      "dates": [
+        "2027-05-16"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/gene-simmons/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Shaun Cassidy",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/shaun-cassidy/",
+      "dates": [
+        "2027-05-22"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/shaun-cassidy/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Air Supply",
+      "venue_id": "westgate-international-theater",
+      "type": "Limited engagement",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/air-supply/",
+      "dates": [
+        "2027-05-28",
+        "2027-05-29",
+        "2027-09-03",
+        "2027-09-04"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/air-supply/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Celebrating Meat Loaf — BAT 50",
+      "venue_id": "westgate-international-theater",
+      "type": "Special engagement",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/meat-loaf/",
+      "dates": [
+        "2027-06-26"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/meat-loaf/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ],
+      "notes": "Touring tribute; not a performance by Meat Loaf."
+    },
+    {
+      "act": "Bouke Rocks Vegas",
+      "venue_id": "westgate-international-theater",
+      "type": "Limited engagement",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/",
+      "dates": [
+        "2027-08-20",
+        "2027-08-21"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/bouke/"
+      ]
+    },
+    {
+      "act": "A.J. Croce",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/aj-croce/",
+      "dates": [
+        "2027-08-28"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/aj-croce/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Gino Vannelli",
+      "venue_id": "westgate-international-theater",
+      "type": "Headliner",
+      "official_url": "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/gino-vannelli/",
+      "dates": [
+        "2027-10-23"
+      ],
+      "sources": [
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/guest-services/amenities/gino-vannelli/",
+        "https://www.westgateresorts.com/hotels/nevada/las-vegas/westgate-las-vegas-resort-casino/entertainment/"
+      ]
+    },
+    {
+      "act": "Rock Meets Soul",
+      "venue_id": "strat-theater",
+      "type": "Special event",
+      "official_url": "https://thestrat.com/events/special-event",
+      "dates": [
+        "2027-02-05"
+      ],
+      "sources": [
+        "https://thestrat.com/events/special-event"
+      ],
+      "notes": "The official STRAT special-event page confirms two shows on February 5; one calendar date is listed."
+    },
+    {
+      "act": "Robby Krieger",
+      "venue_id": "strat-theater",
+      "type": "Headliner",
+      "official_url": "https://events.thestrat.com/event/robby-krieger-of-the-doors/",
+      "dates": [
+        "2027-03-06"
+      ],
+      "sources": [
+        "https://events.thestrat.com/event/robby-krieger-of-the-doors/"
+      ]
+    },
+    {
+      "act": "Rodney Atkins",
+      "venue_id": "penn-teller-theater",
+      "type": "Headliner",
+      "official_url": "https://www.ticketmaster.com/rodney-atkins-las-vegas-nevada-03-06-2027/event/3900655BE97AB49E",
+      "dates": [
+        "2027-03-06"
+      ],
+      "sources": [
+        "https://www.ticketmaster.com/rodney-atkins-las-vegas-nevada-03-06-2027/event/3900655BE97AB49E",
+        "https://www.riolasvegas.com/news/country-star-rodney-atkins-to-perform-at-rio-hotel-casino"
+      ]
+    },
+    {
+      "act": "Gretchen Wilson",
+      "venue_id": "penn-teller-theater",
+      "type": "Headliner",
+      "official_url": "https://www.riolasvegas.com/rio-events/gretchen-wilson",
+      "dates": [
+        "2027-04-22"
+      ],
+      "sources": [
+        "https://www.riolasvegas.com/rio-events/gretchen-wilson",
+        "https://www.ticketmaster.com/gretchen-wilson-las-vegas-nevada-04-22-2027/event/39006515E361687F"
+      ],
+      "notes": "Rescheduled from November 13, 2026, per the Rio event page checked December 18, 2026."
     }
   ],
   "venue_groups": [
