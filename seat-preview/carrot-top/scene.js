@@ -161,19 +161,55 @@ for(let k of [-1,1]){
  person(()=>[k*.11,.313,-.368,.125,.539,.163,0x282638,.19])
  person(()=>[k*.11,.073,-.498,.126,.139,.268,0x151524])
 }
-function recolor(current,colors,hover){
- for(let o of seatParts)if(o.cloth){seats.forEach((s,i)=>o.setColorAt(i,new T.Color(s===hover?'#ffffff':s===current?'#cfff21':colors?palette[s.cat]:'#453452')));o.instanceColor.needsUpdate=true}
+// Spike swaps places with one randomly chosen guest. Keep the pick stable
+// for the session, and out of ADA positions.
+const spikeCandidates=seats.filter(s=>!s.wheel&&s.cat!==5&&s.r>=6&&Math.abs(s.x)<5)
+const spikeSeat=spikeCandidates[Math.floor(Math.random()*spikeCandidates.length)]
+const spikeIndex=seats.indexOf(spikeSeat),spike=group()
+spike.position.set(spikeSeat.x,spikeSeat.y,spikeSeat.z);spike.rotation.y=spikeSeat.angle
+const cactus=new T.MeshPhongMaterial({color:0x79c83a,emissive:0x264c0c,emissiveIntensity:.52,shininess:15})
+const rib=new T.MeshPhongMaterial({color:0x458d27,emissive:0x142d0a,emissiveIntensity:.4,shininess:12})
+const gold=new T.MeshPhongMaterial({color:0xffc94a,emissive:0x66420a,emissiveIntensity:.4,shininess:74})
+const lens=new T.MeshPhongMaterial({color:0x161b1d,shininess:100})
+oval(spike,cactus,0,.87,-.04,.34,.64,.31)
+for(let i=0;i<9;i++){
+ const a=i*Math.PI*2/9
+ const o=oval(spike,i%2?cactus:rib,.138*Math.sin(a),.87,-.04+.13*Math.cos(a),.075,.57,.07)
+ o.rotation.y=a
 }
-function occupy(except){for(let o of people){if(!o.original)o.original=o.instanceMatrix.array.slice();let a=o.instanceMatrix.array;a.set(o.original);if(except){let j=seats.indexOf(except)*16;a[j+13]=-100}o.instanceMatrix.needsUpdate=true}}
+for(let k of [-1,1]){
+ oval(spike,cactus,k*.18,.82,-.04,.19,.13,.14)
+ oval(spike,cactus,k*.248,.91,-.04,.11,.25,.12,k*-.12)
+ oval(spike,gold,k*.08,.99,-.182,.143,.118,.045,k*.13)
+ oval(spike,lens,k*.08,.99,-.205,.116,.091,.026,k*.13)
+ box(spike,gold,k*.145,1.025,-.12,.025,.018,.15)
+}
+box(spike,gold,0,1.014,-.207,.06,.019,.026)
+const bloom=mat(0xf83e9c);bloom.emissive.setHex(0x8a1645)
+for(let i=0;i<7;i++){
+ const a=i*Math.PI*2/7,o=oval(spike,bloom,.064*Math.cos(a),1.205,-.04+.064*Math.sin(a),.078,.063,.115)
+ o.rotation.y=-a
+}
+oval(spike,0xffba25,0,1.234,-.04,.085,.045,.085)
+// Raycast against an invisible, seat-sized hit area for mobile taps.
+const spikeHit=box(spike,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,colorWrite:false}),0,1.015,-.04,.48,.56,.43)
 
-// Dark blue house spill and the central sightline section
-for(let o of people){o.material.color.set(0x756999);o.material.shininess=5}
-const sight=group()
-for(let r of [0,5,12,6]){
- let [,,z,y]=spec.rows[r]
- let line=new T.Line(new T.BufferGeometry().setFromPoints([V(.39,y+spec.eye,z),V(.39,H+1.65,spec.performerZ)]),new T.LineDashedMaterial({color:0xd3ef60,dashSize:.12,gapSize:.08,transparent:true,opacity:.78,depthTest:false}))
- line.computeLineDistances();line.renderOrder=10;sight.add(line)
+function recolor(current,hover){
+ for(let o of seatParts)if(o.cloth){seats.forEach((s,i)=>o.setColorAt(i,new T.Color(s===hover?'#a7b351':s===current?'#cfff21':'#453452')));o.instanceColor.needsUpdate=true}
 }
+let lastExcept
+function occupy(except){
+ if(lastExcept===except)return
+ lastExcept=except
+ for(let o of people){
+  if(!o.original)o.original=o.instanceMatrix.array.slice()
+  let a=o.instanceMatrix.array;a.set(o.original)
+  a[spikeIndex*16+13]=-100
+  if(except)a[seats.indexOf(except)*16+13]=-100
+  o.instanceMatrix.needsUpdate=true
+ }
+}
+for(let o of people){o.material.color.set(0x756999);o.material.shininess=5}
 box(walls,dark,0,3,-5.51,21,14,.15)
 box(walls,dark,0,-.72,4,21,.2,24)
 for(let s of [-1,1]){
@@ -231,3 +267,4 @@ for(let s of [-1,1]){
  for(let k of [-1,1])box(walls,steel,s*10,4.35,z+k*.94,.045,8,.034)
  }
 }
+
