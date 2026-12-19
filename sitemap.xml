@@ -5,7 +5,7 @@
     <loc>https://vegassidekick.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>2026-09-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
       <image:image>
       <image:loc>https://vegassidekick.com/images/brand/logo-badge.png</image:loc>
     </image:image>
@@ -711,7 +711,7 @@
     <loc>https://vegassidekick.com/news/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-18</lastmod>
       <image:image>
       <image:loc>https://vegassidekick.com/images/news/matt-rife-stay-golden-las-vegas.jpg</image:loc>
     </image:image>
@@ -1281,6 +1281,11 @@
     <lastmod>2026-12-11</lastmod>
   </url>
   <url><loc>https://vegassidekick.com/news/ll-cool-j-rock-the-bells-las-vegas-residency-2027/</loc><lastmod>2026-12-14</lastmod><image:image><image:loc>https://vegassidekick.com/images/news/ll-cool-j-rock-the-bells-seated-portrait.webp</image:loc></image:image></url>
+  <url>
+    <loc>https://vegassidekick.com/news/south-point-christmas-shows-2026/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://vegassidekick.com/images/news/vegas-neon-christmas-street-artwork.webp</image:loc></image:image>
+  </url>
 </urlset>
 
 
