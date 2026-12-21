@@ -1,14 +1,2 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
-  <url>
-    <loc>https://vegassidekick.com/news/south-point-christmas-shows-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Vegas Sidekick</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T22:52:47-08:00</news:publication_date>
-      <news:title>Christmas Off the Strip: South Point Delivers Six Nights of Holiday Entertainment</news:title>
-    </news:news>
-  </url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" />
