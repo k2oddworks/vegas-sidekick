@@ -11,7 +11,7 @@ function texture(w,h,paint){let c=document.createElement('canvas');c.width=w;c.h
 function plane(p,map,x,y,z,w,h,flat=false,add=false){let o=mesh(p,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending}),x,y,z);if(flat)o.rotation.x=-Math.PI/2;return o}
 const glow=texture(128,128,c=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'white');g.addColorStop(.32,'#ffffff69');g.addColorStop(1,'#ffffff00');c.fillStyle=g;c.fillRect(0,0,128,128)})
 function wash(p,x,y,z,w,h,color,flat=false,opacity=1){let o=plane(p,glow,x,y,z,w,h,flat,true);o.material.color.set(color);o.material.opacity=opacity;return o}
-const logo=texture(1024,400,(c,w,h)=>{let g=c.createRadialGradient(512,210,20,512,210,550);g.addColorStop(0,'#ba3309');g.addColorStop(.55,'#441526');g.addColorStop(1,'#100923');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<390;i++){c.fillStyle='rgba(255,142,38,'+Math.random()+')';c.fillRect(Math.random()*w,Math.random()*h,3,3)}c.font='italic 1000 175px Arial';c.textAlign='center';c.lineWidth=13;c.strokeStyle='#ff5911';c.strokeText('CARROT TOP',512,269,933);c.fillStyle='white';c.fillText('CARROT TOP',512,260,933)})
+const logo=texture(1024,400,(c,w,h)=>{let g=c.createRadialGradient(512,210,20,512,210,550);g.addColorStop(0,isFantasy?'#a71365':'#ba3309');g.addColorStop(.55,isFantasy?'#49174f':'#441526');g.addColorStop(1,'#100923');c.fillStyle=g;c.fillRect(0,0,w,h);for(let i=0;i<390;i++){c.fillStyle=(isFantasy?'rgba(255,115,190,':'rgba(255,142,38,')+Math.random()+')';c.fillRect(Math.random()*w,Math.random()*h,3,3)}c.font='italic 1000 175px Arial';c.textAlign='center';c.lineWidth=13;c.strokeStyle=isFantasy?'#f43fa8':'#ff5911';c.strokeText(isFantasy?'FANTASY':'CARROT TOP',512,269,933);c.fillStyle='white';c.fillText(isFantasy?'FANTASY':'CARROT TOP',512,260,933)})
 const dark=mat(0x181929),steel=mat(0x60617a),blue=basic(0x96efff),amber=basic(0xffb05a),H=spec.stage,W=spec.halfWidth
 scene.add(new T.HemisphereLight(0xfffaff,0x8b80be,1.65))
 let key=new T.DirectionalLight(0xfff0e4,2.05);key.position.set(-4,10,6);scene.add(key)
@@ -33,10 +33,10 @@ spec.rows.forEach(([r,n,z,y],i)=>{
 slab(stage,[[-W,-spec.depth],[-W,1.47],...arc(0,4,.055),[W,1.47],[W,-spec.depth]],H,1,mat(0x24223c))
 box(stage,dark,0,H+3.8,-5.25,15.7,8,.24)
 for(let i=-48;i<=48;i++)oval(stage,0x141026,i*.16,H+3.25,-5.06,.28,8.2,.38)
-// Product gallery projection, original 4:3 aspect ratio
+// Approved show artwork on a simulated stage screen, with aspect ratio preserved.
 const screenZ=-3.93,screenY=H+3.94
 box(stage,dark,0,screenY,screenZ-.13,4.84,3.7,.17)
-let photo=new T.TextureLoader().load('/images/product-photos/carrot-top/carrot-top-las-vegas-comedy-closeup.jpg',()=>{requestAnimationFrame(()=>{dirty=true})},undefined,()=>{screenPanel.material.map=logo;dirty=true})
+let photo=new T.TextureLoader().load(previewShow.photo||'/images/product-photos/carrot-top/carrot-top-las-vegas-comedy-closeup.jpg',tex=>{requestAnimationFrame(()=>{if(isFantasy){const a=tex.image.width/tex.image.height;screenPanel.scale.set(Math.min(1,a/(4.64/3.48)),Math.min(1,(4.64/3.48)/a),1)}dirty=true})},undefined,()=>{screenPanel.material.map=logo;dirty=true})
 photo.colorSpace=T.SRGBColorSpace
 const screenPanel=plane(stage,photo,0,screenY,screenZ,4.64,3.48)
 screenPanel.material.transparent=false;screenPanel.material.depthWrite=true
@@ -49,17 +49,18 @@ for(let s of [-1,1]){
  for(let j=0;j<16;j++)box(stage,steel,-2.47+.329*j,screenY+s*1.975,screenZ,.4,.028,.028,(j%2?1:-1)*.61)
 }
 plane(stage,logo,0,H+.014,-.73,4.4,1.02,true).material.opacity=.64
-wash(stage,0,H+.02,-1,8,3,0x5036ff,true);wash(stage,0,H+.03,-.98,2.6,1.5,0xffb588,true,.6)
+wash(stage,0,H+.02,-1,8,3,isFantasy?0xc133be:0x5036ff,true);wash(stage,0,H+.03,-.98,2.6,1.5,isFantasy?0xff639b:0xffb588,true,.6)
 const arch=[[-5.65,0],[-5.82,2.3],[-6,4.6],[-5.6,6.1],[-4.3,6.85],[-2.2,6.94],[0,6.94],[2.2,6.94],[4.3,6.85],[5.6,6.1],[6,4.6],[5.82,2.3],[5.65,0]]
 arch.slice(1).forEach(([x,y],i)=>{let [a,b]=arch[i],l=Math.hypot(x-a,y-b),q=Math.atan2(y-b,x-a),X=(x+a)/2,Y=H+(y+b)/2
-box(stage,dark,X,Y,-1.45,l+.1,.49,.52,q);box(stage,basic(0x3738fe),X,Y,-1.175,l-.04,.35,.04,q);box(stage,blue,X,Y,-1.14,l-.12,.21,.04,q)
-wash(stage,X,Y,-1.09,l*2.2,1.95,0x2745ff).rotation.z=q})
+box(stage,dark,X,Y,-1.45,l+.1,.49,.52,q);box(stage,basic(isFantasy?0xc52f9c:0x3738fe),X,Y,-1.175,l-.04,.35,.04,q);box(stage,isFantasy?basic(0xffa6d6):blue,X,Y,-1.14,l-.12,.21,.04,q)
+wash(stage,X,Y,-1.09,l*2.2,1.95,isFantasy?0xc92dba:0x2745ff).rotation.z=q})
 for(let s of [-1,1]){
- light(4*s,3,-2,0x3434ff,38)
- light(4*s,4,-4,0xff5208,10)
+ light(4*s,3,-2,isFantasy?0xa22bff:0x3434ff,38)
+ light(4*s,4,-4,isFantasy?0xff3588:0xff5208,10)
  for(let k=0;k<7;k++)oval(stage,0x7e2221,s*(3.7+k*.18),3.17,-4.4,.3,6.25,.51)
- wash(stage,s*4.25,4.1,-4,2.1,5.7,0xff6312)
- for(let j=0;j<3;j++){
+ wash(stage,s*4.25,4.1,-4,2.1,5.7,isFantasy?0xd934b7:0xff6312)
+ // Carrot Top's simulated prop cases are production-specific.
+ if(!isFantasy)for(let j=0;j<3;j++){
  let x=s*(1.88+1.23*j)
  box(stage,dark,x,H+.45,-2.72,1.19,.9,.86)
  box(stage,steel,x,H+1.24,-3.13,1.19,.75,.08)
@@ -67,7 +68,7 @@ for(let s of [-1,1]){
  for(let y of [.15,.86])box(stage,steel,x,H+y,-2.28,1.18,.035,.05)
  for(let k of [-1,1])box(stage,steel,x+k*.55,H+.51,-2.28,.027,.73,.05)
  }
- box(stage,steel,s*1.18,H+.03,-2.73,.055,.06,2.65)
+ if(!isFantasy)box(stage,steel,s*1.18,H+.03,-2.73,.055,.06,2.65)
  box(stage,dark,s*4.55,H+.21,-.65,.86,.42,.57)
  for(let j=0;j<6;j++){let z=j*2.95
  box(walls,carpet,s*10.2,4.4,z,.25,10,2.9)
@@ -80,6 +81,8 @@ for(let z of [1,6,11]){
  for(let x=-7;x<=7;x+=2){let o=group(roof);o.position.set(x,8.5,z);o.rotation.x=.82;box(o,dark,0,0,0,.43,.55,.52);box(o,blue,0,-.28,0,.27,.02,.31)}
 }
 actor.position.set(0,H,spec.performerZ)
+// Use only show artwork for Fantasy, not an invented performer or choreography.
+actor.visible=!isFantasy
 const ink=mat(0x0e0e19)
 function lathe(profile,x,z,rot=0){
  let g=new T.LatheGeometry(profile.map(([y,r])=>new T.Vector2(r,y)),24),o=mesh(actor,g,ink,x,0,z)
@@ -216,7 +219,7 @@ for(let s of [-1,1]){
  box(walls,dark,s*10.37,4,5,.15,12,22)
  box(walls,dark,s*8.15,4,-2.01,4.3,10,.25)
  for(let k=0;k<18;k++)oval(walls,0x121024,s*(6.29+k*.219),4,-1.88,.35,12,.31)
- for(let j=0;j<3;j++){
+ if(!isFantasy)for(let j=0;j<3;j++){
    let x=s*(1.88+1.23*j)
    for(let k of [-1,1])box(stage,steel,x+k*.32,H+.78,-2.23,.1,.13,.04)
    for(let k=-2;k<=2;k++)oval(stage,basic(0x7f82ae),x+.17*k,H+.085,-2.24,.09,.09,.045)
@@ -245,7 +248,7 @@ let foot=new T.InstancedMesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:
 house.add(foot)
 seats.forEach((s,i)=>{tmp.position.set(s.x,s.y+.006,s.z);tmp.rotation.set(-Math.PI/2,0,0);tmp.scale.set(.83,.83,1);tmp.updateMatrix();foot.setMatrixAt(i,tmp.matrix)})
 for(let s of [-1,1]){
- for(let j=0;j<3;j++){
+ if(!isFantasy)for(let j=0;j<3;j++){
  let x=s*(1.88+1.23*j)
  plane(stage,shadowMap,x,H+.008,-2.6,2.3,1.8,true)
  box(stage,0x10101c,x,H+.902,-2.72,1.08,.012,.736)

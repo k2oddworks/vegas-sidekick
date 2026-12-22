@@ -1,0 +1,12 @@
+.vs-ct-preview{color:white;background:radial-gradient(ellipse at top right,#302758,transparent 65%),#12101e;border:1px solid #47405c;border-radius:20px;padding:clamp(18px,3vw,32px);display:flex;gap:22px;align-items:center;justify-content:space-between;margin:22px 0}
+.vs-ct-preview div>span{color:#cbe945;font:800 11px/1.4 Inter,sans-serif;letter-spacing:1.6px}
+.vs-ct-preview h3{color:white;font:800 clamp(21px,2.5vw,30px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:-.035em;margin:7px 0}
+.vs-ct-preview p{color:#f0eef6;font-size:15px;line-height:1.5;margin:0 0 8px;max-width:58ch}
+.vs-ct-preview small{display:block;font-size:12px;line-height:1.5;color:#c9c4d6;max-width:65ch}
+.vs-ct-preview a{flex:none;background:#b5d521;color:#12101e;padding:15px 18px;font:bold 14px/1.4 Inter,sans-serif;text-align:center;text-decoration:none;border-radius:30px}
+.vs-ct-preview-action{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.vs-ct-preview small.vs-ct-preview-credit{text-align:center;font-size:11px;color:#c9c4d6}
+.vs-ct-preview-credit strong{color:#c6f22e;font-weight:700}
+.vs-ct-preview a:hover{background:#cce851}
+.vs-ct-preview a:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:800px){.vs-ct-preview{align-items:stretch;flex-direction:column;gap:16px}}

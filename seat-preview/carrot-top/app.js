@@ -6,7 +6,7 @@ const icons={
  Reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',In:'M5 12h14m-7-7v14',Out:'M5 12h14',Back:'M15 5l-7 7 7 7',Next:'M9 5l7 7-7 7'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 const el=id=>$('#'+id),map=el('map'),panel=el('panel'),tip=el('tip'),nav=$('nav'),tools=el('zoomTools'),audienceToggle=el('audienceToggle'),spikeMessage=el('spikeMessage')
-let mode=renderer?'Overview':'Chart',A=seats.find(s=>s.id==='B11'),chosen=false,audience=true,hover=null,Wd,Ht,mobile,short,zoom=1,yaw=.29,pitch=.66,panX=0,panY=0,drag=false,tween,dirty=true,ratio=1.5,spikeBounce=0
+let mode=renderer?'Overview':'Chart',A=seats.find(s=>s.id===(previewShow.defaultSeat||'B11'))||seats[0],chosen=false,audience=true,hover=null,Wd,Ht,mobile,short,zoom=1,yaw=.29,pitch=.66,panX=0,panY=0,drag=false,tween,dirty=true,ratio=1.5,spikeBounce=0
 const camera=new T.PerspectiveCamera(40,1,.03,150),ray=new T.Raycaster(),modes=['Overview','Chart','Seat'],names=['Explore theater','Seating chart','View from seat'],reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function button(p,name,k,fn,txt=''){let b=document.createElement('button');b.type='button';p.append(b);b.title=name;b.ariaLabel=name;b.innerHTML=icon(k)+txt;b.onclick=fn;return b}
 el('full').innerHTML=icon('Fullscreen')
@@ -14,7 +14,7 @@ el('full').onclick=async()=>{try{document.fullscreenElement?await document.exitF
 document.addEventListener('fullscreenchange',resize)
 function hideSpike(){spikeMessage.hidden=true}
 spikeMessage.querySelector('button').onclick=hideSpike
-const spikeLines=['You found me. Now find yourself a good seat.','Don’t tell Carrot Top I’m here.','I’m technically a standing-room-only kind of guy.','Best seat in the house? That’s what we’re here to find out.']
+const spikeLines=previewShow.spikeLines||['You found me. Now find yourself a good seat.','Don’t tell Carrot Top I’m here.','I’m technically a standing-room-only kind of guy.','Best seat in the house? That’s what we’re here to find out.']
 let lastLine=-1
 function foundSpike(e){
  lastLine=lastLine<0?0:(lastLine+1+Math.floor(Math.random()*(spikeLines.length-1)))%spikeLines.length
@@ -34,6 +34,8 @@ function go(m,s){
  mode=renderer?m:'Chart';reset();if(from)tween=from;ui()
 }
 function selectSeat(s){go('Seat',s)}
+const sectionName=s=>isFantasy?'Reserved '+reservedZone(s):''
+const sectionColors=['','#ff2e7e','#7c3aed','#0fb5c9','#159b8c']
 function selector(s){
  const wrap=document.createElement('div');wrap.className='line';panel.append(wrap)
  function select(list,v,label,fn){let a=document.createElement('select');a.ariaLabel=label;for(let n of list)a.add(new Option(label+' '+n,n,false,n===v));a.onchange=()=>fn(a.value);wrap.append(a)}
@@ -57,6 +59,8 @@ function ui(){
  audienceToggle.querySelector('span:last-child').textContent=audience?'Audience on':'Audience off'
  nav.replaceChildren();modes.forEach((m,i)=>{let b=button(nav,names[i],m,()=>{if(mode!==m)go(m)},names[i]);b.classList.toggle('on',m===mode);b.setAttribute('aria-pressed',String(m===mode))})
  panel.replaceChildren();panel.hidden=mode==='Overview'||(mode==='Chart'&&!!renderer)
+ const zoneLabel=el('seatZone');if(zoneLabel){zoneLabel.hidden=panel.hidden;zoneLabel.textContent=sectionName(A)}
+ const legend=el('sectionLegend');if(legend)legend.hidden=!chartMode
  if(!panel.hidden){
   button(panel,'Previous seat','Back',()=>adjacent(-1));selector(A);button(panel,'Next seat','Next',()=>adjacent(1))
  }
@@ -64,7 +68,7 @@ function ui(){
  recolor(chosen&&mode==='Overview'?A:null,null)
 }
 function chart(){
- map.innerHTML='<path fill="#343641" d="M126 1182L245 975 395 1101 Q594 990 794 1101 L943 975 1063 1182Z"/><g text-anchor="middle" fill="white" font-family="Arial"><text x="594" y="1147" font-size="38" font-weight="bold">STAGE</text>'+seats.map(s=>'<g transform="translate('+s.cx+' '+s.cy+') rotate('+s.tilt+')">'+(s.n===1||s.n===spec.rows[s.r][1]?'<text x="'+(s.n===1?-30:30)+'" y="7" font-size="21">'+s.row+'</text>':'')+'<g data-id="'+s.id+'"><rect x="-11" y="-13" width="22" height="26" rx="6" fill="'+(s===A&&chosen?'#cfff21':'#62566f')+'" stroke="'+(s===A&&chosen?'white':'none')+'" stroke-width="3"/><text y="5" font-size="13" font-weight="bold" fill="'+(s===A&&chosen?'#080913':'#fff')+'">'+(s.wheel?'♿':s.n)+'</text></g></g>').join('')+'</g>';chartZoom()
+ map.innerHTML='<path fill="#343641" d="M126 1182L245 975 395 1101 Q594 990 794 1101 L943 975 1063 1182Z"/><g text-anchor="middle" fill="white" font-family="Arial"><text x="594" y="1147" font-size="38" font-weight="bold">STAGE</text>'+seats.map(s=>'<g transform="translate('+s.cx+' '+s.cy+') rotate('+s.tilt+')">'+(s.n===1||s.n===spec.rows[s.r][1]?'<text x="'+(s.n===1?-30:30)+'" y="7" font-size="21">'+s.row+'</text>':'')+'<g data-id="'+s.id+'"><rect x="-11" y="-13" width="22" height="26" rx="6" fill="'+(s===A&&chosen?'#cfff21':isFantasy?sectionColors[reservedZone(s)]:'#62566f')+'" stroke="'+(s===A&&chosen?'white':'none')+'" stroke-width="3"/><text y="5" font-size="13" font-weight="bold" fill="'+(s===A&&chosen?'#080913':isFantasy&&reservedZone(s)!==2?'#080913':'#fff')+'">'+(s.wheel?'♿':s.n)+'</text></g></g>').join('')+'</g>';chartZoom()
 }
 function chartZoom(){if(mode!=='Chart')return;let size=Math.max(1020,900*Wd/Math.max(100,Ht-(short?80:mobile?210:160)))/zoom
  map.setAttribute('viewBox',[594-size/2-panX*size/Wd,777-size*Ht/Wd*.5-panY*size/Wd+(short?25:mobile?15:56)*size/Wd,size,size*Ht/Wd].join(' '))}
@@ -127,7 +131,7 @@ function show(e){
  const hitResult=e&&hit(e),s=hitResult==='spike'?null:hitResult
  if(s!==hover){hover=s;recolor(chosen&&mode==='Overview'?A:null,s);dirty=true}
  tip.hidden=!s;canvas.style.cursor=hitResult?'pointer':'grab'
- if(s){tip.textContent='Row '+s.row+' · Seat '+s.n+(s.wheel?' · ADA':'');tip.style.left=Math.max(0,Math.min(Wd-154,e.clientX+12))+'px';tip.style.top=Math.max(0,e.clientY-$('main').getBoundingClientRect().top-42)+'px'}
+ if(s){tip.textContent=(isFantasy?sectionName(s)+' · ':'')+'Row '+s.row+' · Seat '+s.n+(s.wheel?' · ADA':'');tip.style.left=Math.max(0,Math.min(Wd-(isFantasy?242:154),e.clientX+12))+'px';tip.style.top=Math.max(0,e.clientY-$('main').getBoundingClientRect().top-42)+'px'}
 }
 let fingers=new Map,origin,pinch=()=>{let [a,b]=[...fingers.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
 for(let surface of [canvas,map]){

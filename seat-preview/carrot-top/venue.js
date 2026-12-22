@@ -1,3 +1,6 @@
+// Optional per-show settings. The physical room is shared across productions.
+const previewShow=window.seatSampleShow||{},isFantasy=previewShow.slug==='fantasy';
+const reservedZone=s=>s.r<3?1:s.r<10?2:s.r<12?3:4
 // Distances in meters. Chart coordinates in reference pixels. Physical dimensions estimated.
 const spec={pitch:.565,eye:1.18,stage:.83,depth:5.2,halfWidth:7.8,bend:.037,performerZ:-.96,
  // row, count, center Z, riser, chart center Y, chart half-span, sag, category overrides inclusive

@@ -1,6 +1,6 @@
 // Use the same GA4 property as components/header.js. No production hits from local previews.
 function trackPreview(event, fields={}) {
-  window.gtag?.('event', event, {show_slug:'carrot-top', preview_version:'beta', ...fields})
+  window.gtag?.('event', event, {show_slug:window.seatSampleShow?.slug||'carrot-top', preview_version:'beta', ...fields})
 }
 if (['vegassidekick.com','www.vegassidekick.com'].includes(location.hostname)) {
   window.dataLayer = window.dataLayer || []
