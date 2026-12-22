@@ -36,8 +36,8 @@ function go(m,s){
 function selectSeat(s){go('Seat',s)}
 const sectionName=s=>isFantasy?'Reserved '+reservedZone(s):''
 const sectionColors=['','#ff2e7e','#7c3aed','#0fb5c9','#159b8c']
-function selector(s){
- const wrap=document.createElement('div');wrap.className='line';panel.append(wrap)
+function selector(s,parent=panel){
+ const wrap=document.createElement('div');wrap.className='line';parent.append(wrap)
  function select(list,v,label,fn){let a=document.createElement('select');a.ariaLabel=label;for(let n of list)a.add(new Option(label+' '+n,n,false,n===v));a.onchange=()=>fn(a.value);wrap.append(a)}
  select(spec.rows.map(r=>r[0]),s.row,'Row',r=>selectSeat(seats.filter(t=>t.row===r).slice(0,s.n).at(-1)))
  select(seats.filter(t=>t.row===s.row).map(t=>t.n),s.n,'Seat',n=>selectSeat(seats.find(t=>t.id===s.row+n)))
@@ -59,10 +59,17 @@ function ui(){
  audienceToggle.querySelector('span:last-child').textContent=audience?'Audience on':'Audience off'
  nav.replaceChildren();modes.forEach((m,i)=>{let b=button(nav,names[i],m,()=>{if(mode!==m)go(m)},names[i]);b.classList.toggle('on',m===mode);b.setAttribute('aria-pressed',String(m===mode))})
  panel.replaceChildren();panel.hidden=mode==='Overview'||(mode==='Chart'&&!!renderer)
- const zoneLabel=el('seatZone');if(zoneLabel){zoneLabel.hidden=panel.hidden;zoneLabel.textContent=sectionName(A)}
+ const seatMode=mode==='Seat';panel.classList.toggle('seat-mode',seatMode)
+ const zoneLabel=el('seatZone');if(zoneLabel){zoneLabel.hidden=panel.hidden;zoneLabel.textContent=sectionName(A);zoneLabel.classList.toggle('seat-mode',seatMode)}
  const legend=el('sectionLegend');if(legend)legend.hidden=!chartMode
  if(!panel.hidden){
-  button(panel,'Previous seat','Back',()=>adjacent(-1));selector(A);button(panel,'Next seat','Next',()=>adjacent(1))
+  const controls=document.createElement('div');controls.className='seat-controls';panel.append(controls)
+  button(controls,'Previous seat','Back',()=>adjacent(-1));selector(A,controls);button(controls,'Next seat','Next',()=>adjacent(1))
+  if(seatMode){
+   const primary=el('tickets'),link=document.createElement('a');link.id='seat-tickets';link.className='vs-ticket-primary seat-booking'
+   link.href=primary.href;link.rel=primary.rel;link.target=primary.target;link.textContent='Check Ticket Availability ↗'
+   link.addEventListener('click',()=>ticketClick('seat'));panel.append(link)
+  }
  }
  if(chartMode)chart()
  recolor(chosen&&mode==='Overview'?A:null,null)
@@ -159,5 +166,6 @@ onresize=resize;onkeydown=e=>{
  if(mode==='Seat'&&e.key.startsWith('Arrow')){let k=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;adjacent(k)}
 }
 if(!renderer){document.body.classList.add('fallback');el('intro').innerHTML='<h1>Seating chart</h1><p>3D unavailable on this device. Select a row and seat to explore the chart.</p>'}
-el('tickets').addEventListener('click',()=>trackPreview('seat_preview_ticket_click',{view_mode:mode,seat_id:chosen||mode==='Seat'?A.id:'none'}))
+function ticketClick(placement){trackPreview('seat_preview_ticket_click',{view_mode:mode,seat_id:chosen||mode==='Seat'?A.id:'none',placement})}
+el('tickets').addEventListener('click',()=>ticketClick('header'))
 resize();frame()

@@ -21,3 +21,13 @@ footer{position:absolute;text-align:center;width:100%;bottom:11px;color:#b5b7c3;
 @media(max-height:540px){#sectionLegend{bottom:70px;max-width:165px;font-size:9px;gap:4px 6px}#seatZone{bottom:120px}}
 .fallback #sectionLegend{bottom:174px}.fallback #seatZone{bottom:222px}
 @media(max-height:540px){.fallback #sectionLegend{bottom:120px}.fallback #seatZone{bottom:169px}}
+
+/* The booking link belongs to the seat-selection controls, not the theater exploration canvas. */
+#panel .seat-controls{display:flex;align-items:center;gap:inherit;min-width:0}
+#panel.seat-mode{flex-direction:column;align-items:stretch;gap:7px}
+#panel .seat-booking{display:flex;justify-content:center;align-items:center;align-self:stretch;min-height:44px;padding:9px 14px;border:1px solid;border-radius:11px;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:none!important}
+#seatZone.seat-mode{bottom:212px}
+@media(max-width:960px),(max-height:640px){#seatZone.seat-mode{bottom:225px}#panel .seat-controls{gap:3px}}
+/* In short landscape layouts keep the button beside the controls, preserving the stage. */
+@media(max-height:540px) and (min-width:620px){#panel.seat-mode{flex-direction:row;align-items:center}#panel .seat-booking{min-height:36px}#seatZone.seat-mode{bottom:120px}}
+@media(max-height:540px) and (max-width:619px){#panel .seat-booking{min-height:40px}#seatZone.seat-mode{bottom:167px}}
