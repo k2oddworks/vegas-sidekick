@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="A non-transactional Vegas Sidekick checkout design experiment. No tickets are available through this prototype.">
+<title>Carrot Top · Booking Demo | Vegas Sidekick</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f1a;--navy:#151b2b;--cream:#f8ead6;--paper:#fffaf0;--white:#fff;--lime:#b5d521;--line:#ded7ca;--muted:#5f625e;--pink:#c2185b;--shadow:0 8px 25px #0b0f1a0b;--green:#35620b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f3efe8;color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.35}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7c3aed;outline-offset:4px}button,a,summary{-webkit-tap-highlight-color:transparent}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1,h2{font-family:"Barlow Condensed","Arial Narrow",Inter,sans-serif;text-transform:uppercase;line-height:.98;letter-spacing:-.01em}h1{font-size:clamp(3.35rem,7.6vw,5.8rem);font-weight:800}h2{font-size:clamp(2rem,4vw,2.75rem);font-weight:800}h3{font-size:1.03rem;line-height:1.3}small{font-size:.78rem}strong{font-weight:750}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.top{background:var(--ink);color:var(--cream);border-bottom:3px solid var(--lime)}.top-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:74px}.logo{width:174px;max-height:49px;object-fit:contain;object-position:left center}.top-right{font-size:.74rem;font-weight:800;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.09em}.demo-dot{width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 4px #b5d52122}.notice{background:#ffedb0;border-bottom:1px solid #e5cf94;color:#4d3b14;padding:10px 0;font-size:.78rem;font-weight:650;text-align:center}.hero{background:var(--ink);color:var(--cream);overflow:hidden}.hero-inner{display:grid;grid-template-columns:1fr minmax(220px,.5fr);gap:25px;align-items:center;padding:29px 0 34px}.hero .kicker{font-size:.74rem;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--lime);margin:13px 0 9px}.back-link{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;color:#d5d7de;font-weight:650}.back-link:hover{text-decoration:underline}.hero-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin:12px 0 0;color:#d2d4d8;font-size:.84rem}.hero-meta span{display:flex;align-items:center;gap:6px}.hero-meta span+span:before{content:"";width:4px;height:4px;background:#777f8f;border-radius:50%}.hero-copy{font-size:.96rem;color:#dbdedb;margin-top:9px}.hero-image{border:1px solid #ffffff25;border-radius:14px;overflow:hidden;position:relative;aspect-ratio:2.1/1;min-width:0;background:#25212b}.hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 36%}.hero-image:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 30px #0002;pointer-events:none}.steps-bar{background:#fffaf0;border-bottom:1px solid var(--line)}.steps{display:flex;justify-content:center;gap:clamp(12px,5vw,75px);align-items:center;padding:17px 0}.step{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.85rem;color:#74736e;white-space:nowrap}.step .bubble{display:grid;place-items:center;width:26px;height:26px;border:1px solid #c9c7c0;border-radius:50%;font-size:.76rem;font-weight:800}.step.current{color:var(--ink)}.step.current .bubble{background:var(--ink);border-color:var(--ink);color:var(--lime)}.step.done{color:#446313}.step.done .bubble{background:var(--lime);border-color:var(--lime);color:var(--ink)}.main-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:23px;align-items:start;padding:28px 0 52px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.section{padding:24px}.section+.section{border-top:1px solid #eee9e1}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:14px}.section-heading p{color:var(--muted);font-size:.78rem}.eyebrow{font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--muted)}.date-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.date-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.option{position:relative;display:block;cursor:pointer;min-width:0}.option input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.option .option-box{display:block;border:1.5px solid #dcd8d0;background:#fff;border-radius:11px;transition:background .12s,border-color .12s}.option input:checked+.option-box{border-color:var(--green);background:#f3f9d8;box-shadow:0 0 0 1px var(--green)}.option input:focus-visible+.option-box{outline:3px solid #7c3aed;outline-offset:3px}.date-options .option-box{padding:10px 7px 9px;text-align:center}.weekday{font-size:.76rem;color:var(--muted);font-weight:650}.day{display:block;font-size:1.75rem;font-weight:800;line-height:1.12;margin:3px 0}.time{font-size:.76rem;color:var(--muted);font-weight:650}.qty-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:15px;border-top:1px solid #eee9e1}.qty-row p{font-size:.77rem;color:var(--muted);margin-top:3px}.counter{display:grid;grid-template-columns:40px minmax(36px,46px) 40px;align-items:center;flex-shrink:0;border:1px solid #d8d6cf;border-radius:10px;overflow:hidden;background:#fff}.counter button{height:40px;font-size:1.4rem;font-weight:700;background:#fff;border:0;color:var(--ink)}.counter button:hover:not(:disabled){background:#f0f4dd}.counter output{text-align:center;font-size:1rem;font-weight:800;font-variant-numeric:tabular-nums}.section-intro{font-size:.85rem;color:var(--muted);margin-top:5px}.seat-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:15px;align-items:stretch}.map{background:#100d18;border-radius:12px;padding:9px 9px 13px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;align-self:start}.map img{width:100%;max-height:388px;object-fit:contain;border-radius:7px}.map small{color:#c8c5d1;text-align:center;margin-top:7px;font-size:.69rem}.map button{background:transparent;color:#e7e4ef;font-size:.72rem;font-weight:700;border:0;text-decoration:underline;padding:5px 10px}.section-options{display:grid;gap:8px;align-content:start}.seat-option .option-box{padding:11px 10px;display:grid;grid-template-columns:7px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:76px}.stripe{height:100%;min-height:42px;border-radius:5px;background:var(--swatch)}.seat-name{display:block;font-size:.92rem;font-weight:800;line-height:1.23}.seat-desc{display:block;color:var(--muted);font-size:.74rem;line-height:1.35;margin-top:4px}.seat-price{text-align:right;white-space:nowrap}.seat-price b{font-size:1.11rem;letter-spacing:-.035em}.seat-price small{display:block;color:var(--muted);font-size:.65rem}.pick{display:inline-block;font-size:.61rem;font-weight:800;background:var(--lime);color:var(--ink);border-radius:4px;padding:3px 6px;margin-top:5px;text-transform:uppercase;letter-spacing:.03em}.pick-tip{background:#f3f6e7;border:1px solid #dbe2bd;border-radius:11px;margin-top:16px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px}.pick-tip .cactus{font-size:1.3rem;line-height:1.2}.pick-tip strong{display:block;font-size:.83rem}.pick-tip p{font-size:.79rem;color:#4b5741;margin-top:2px}.side{position:sticky;top:18px;display:grid;gap:12px;min-width:0}.summary{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.summary-head{background:var(--navy);padding:20px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}.summary-head h2{font-size:1.82rem;color:#fff}.summary-head span{color:#dde6b7;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.summary-body{padding:18px 19px}.mini-show{display:flex;align-items:center;gap:11px;padding-bottom:17px;border-bottom:1px solid #e9e6e0}.mini-show img{width:72px;height:62px;border-radius:8px;object-fit:cover;object-position:50% 35%}.mini-show h3{font-size:1.05rem}.mini-show p{font-size:.73rem;color:var(--muted);line-height:1.35;margin-top:3px}.order-line{display:flex;justify-content:space-between;gap:12px;align-items:start;margin:12px 0;font-size:.82rem}.order-line span{color:var(--muted)}.order-line b{text-align:right;line-height:1.4;font-size:.83rem}.divider{border:0;border-top:1px solid #e9e6e0;margin:17px 0}.price-detail{display:flex;justify-content:space-between;font-size:.84rem;margin:9px 0;gap:10px}.price-detail span{color:var(--muted)}.total{display:flex;align-items:end;justify-content:space-between;gap:9px;margin:0 0 3px}.total b{font-size:1.03rem}.amount{font-size:2.35rem;line-height:1;font-weight:800;letter-spacing:-.065em;font-variant-numeric:tabular-nums}.summary-sub{font-size:.73rem;color:var(--muted);margin:7px 0 17px}.primary{width:100%;background:var(--lime);border:1px solid #a6c21e;border-radius:11px;color:var(--ink);font-weight:800;min-height:52px;padding:13px 15px;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 3px 0 #789218;letter-spacing:-.01em}.primary:hover{background:#c2e232}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #789218}.primary-light{background:#fff;border:1px solid #c7d59a;box-shadow:none}.primary-light:hover{background:#f4f9db}.summary-note{text-align:center;color:var(--muted);font-size:.71rem;line-height:1.45;margin-top:13px}.aside-note{padding:0 8px;color:var(--muted);font-size:.76rem;line-height:1.5}.checkout-intro{font-size:.85rem;color:var(--muted);margin-top:6px}.light-btn{background:transparent;color:var(--green);border:0;padding:0;font-size:.8rem;font-weight:800;text-decoration:underline}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:17px}.field{display:block;min-width:0}.field.wide{grid-column:1/-1}.field span{display:block;font-size:.79rem;font-weight:700;margin-bottom:5px}.field input{width:100%;min-width:0;padding:13px 11px;border:1px solid #dddcd4;background:#f9f9f6;border-radius:9px;color:#343a3b;font-size:.9rem;letter-spacing:.005em;cursor:default}.payment-label{display:flex;justify-content:space-between;align-items:center;gap:10px}.visa{font-size:.8rem;background:#12295b;color:#fff;font-style:italic;border-radius:5px;padding:3px 8px;font-weight:800;letter-spacing:.05em}.demo-payment{padding:14px;border:1px solid #d8dfb8;background:#f5f8e8;border-radius:11px;color:#435024;font-size:.8rem;margin-top:17px}.confirm{padding:28px;min-height:330px}.confirm-check{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;background:var(--lime);margin-bottom:16px}.confirm h2{font-size:clamp(2.7rem,5vw,3.9rem)}.confirm p{margin-top:10px;color:var(--muted);font-size:.9rem}.ticket{margin:24px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.ticket-head{background:var(--navy);color:#fff;padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:8px}.ticket-head h3{font-family:"Barlow Condensed",Inter,sans-serif;text-transform:uppercase;font-size:1.85rem;line-height:1}.ticket-head span{font-size:.66rem;font-weight:800;background:var(--lime);border-radius:5px;padding:5px 8px;color:var(--ink);white-space:nowrap}.ticket-data{padding:19px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.ticket-data div small{display:block;color:var(--muted);margin-bottom:3px}.ticket-data strong{font-size:.89rem}.ticket-foot{border-top:1px dashed #cfc9bd;padding:14px 19px;color:var(--muted);font-size:.8rem;background:#faf9f6}.footer{border-top:1px solid var(--line);padding:22px 0 28px;color:var(--muted);font-size:.78rem;text-align:center}.footer a{text-decoration:underline;font-weight:700}.footline{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.noscript{padding:15px;text-align:center;background:#ffedb0}.map-dialog{width:min(590px,calc(100% - 28px));max-height:92vh;padding:0;border:0;border-radius:12px;background:#100d18;color:#fff}.map-dialog::backdrop{background:#000b}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;background:#242033;font-size:.84rem;font-weight:700}.dialog-head button{color:white;background:none;border:1px solid #ffffff4d;border-radius:7px;padding:7px 11px}.map-dialog img{width:100%;max-height:77vh;object-fit:contain}.mobile-cta{display:none}[hidden]{display:none!important}
+@media(max-width:960px){.main-grid{grid-template-columns:minmax(0,1fr) 300px;gap:15px}.section{padding:18px}.seat-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}.seat-option .option-box{gap:6px;padding:10px 8px}.seat-name{font-size:.85rem}.seat-desc{font-size:.7rem}.seat-price b{font-size:1rem}}
+@media(max-width:760px){.wrap{width:min(100% - 28px,560px)}.top-inner{min-height:62px}.logo{width:148px}.top-right{font-size:.67rem}.notice{padding:9px 0;font-size:.73rem}.hero-inner{grid-template-columns:minmax(0,1fr) 104px;gap:11px;padding:19px 0 24px}.hero-image{aspect-ratio:3/4;border-radius:10px}.hero-image img{object-position:46% 35%}.hero .kicker{font-size:.65rem;letter-spacing:.09em;margin:10px 0 7px}.hero-meta{gap:3px 7px;font-size:.69rem;margin-top:9px}.hero-meta span+span:before{display:none}.hero-copy{font-size:.79rem;line-height:1.4;margin-top:6px}.back-link{font-size:.73rem}h1{font-size:clamp(2.95rem,12vw,4.5rem)}.steps{gap:12px;padding:13px 0;justify-content:space-between}.step{gap:5px;font-size:.72rem}.step .bubble{height:22px;width:22px;font-size:.66rem}.main-grid{grid-template-columns:1fr;gap:14px;padding:15px 0 105px}.section{padding:17px}.section-heading{gap:5px;margin-bottom:11px}.seat-grid{grid-template-columns:minmax(0,1fr);gap:11px}.map{padding:9px;display:flex;min-width:0}.map img{width:auto;height:240px;max-width:100%;max-height:240px}.map small{font-size:.69rem}.section-options{gap:8px}.seat-option .option-box{min-height:73px;padding:10px;gap:10px}.seat-name{font-size:.91rem}.seat-desc{font-size:.76rem}.seat-price b{font-size:1.12rem}.side{position:static}.summary-head{padding:16px}.summary-body{padding:16px}.summary .primary{display:none}.summary-note{margin-top:9px;text-align:left}.mobile-cta{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:30;background:#fffaf0;border-top:1px solid #d8d4c8;box-shadow:0 -6px 24px #0b0f1a14;align-items:center;gap:15px;padding:10px max(14px,env(safe-area-inset-left)) calc(15px + env(safe-area-inset-bottom))}.mobile-total{min-width:87px}.mobile-total small{display:block;font-size:.69rem;color:var(--muted)}.mobile-total strong{font-size:1.45rem;font-variant-numeric:tabular-nums;letter-spacing:-.055em;line-height:1}.mobile-cta .primary{min-height:48px}.confirm{padding:19px}.footer{padding:17px 0 95px}.ticket-data{padding:16px;gap:12px}.amount{font-size:2.1rem}}
+@media(max-width:360px){.wrap{width:calc(100% - 22px)}.hero-inner{grid-template-columns:minmax(0,1fr) 81px}.hero-meta{font-size:.65rem}.section{padding:14px}.step{font-size:.65rem}.mobile-cta{gap:10px}.fields{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner"><a href="/" aria-label="Vegas Sidekick home"><img class="logo" src="/images/brand/2027/vegas-sidekick-logo-pill.png" alt="Vegas Sidekick"></a><div class="top-right"><span class="demo-dot" aria-hidden="true"></span> Checkout lab</div></div></header>
+<div class="notice"><div class="wrap">Design demo only · Example dates and prices · No tickets, real payments, or personal information</div></div>
+<div class="hero"><div class="wrap hero-inner"><div><a class="back-link" href="/shows/comedy/carrot-top/">← Back to show guide</a><p class="kicker">Comedy at Luxor Las Vegas</p><h1>Carrot Top</h1><div class="hero-meta"><span>Atrium Showroom</span><span>75 min</span><span>16+</span></div><p class="hero-copy">Pick your section. We'll handle the rest in this mock checkout.</p></div><div class="hero-image"><img src="/images/product-photos/carrot-top/carrot-top-las-vegas-comedy-closeup.jpg" alt="Carrot Top performing onstage"></div></div></div>
+<nav class="steps-bar" aria-label="Booking progress"><div class="wrap steps"><div class="step current" data-step="1" aria-current="step"><span class="bubble">1</span> Tickets</div><div class="step" data-step="2"><span class="bubble">2</span> Checkout</div><div class="step" data-step="3"><span class="bubble">3</span> Confirmation</div></div></nav>
+<noscript><p class="noscript">Please enable JavaScript to try this interactive demo. No real booking is possible.</p></noscript>
+<main class="wrap main-grid" id="main">
+<div>
+<section class="panel" id="tickets" aria-labelledby="tickets-heading">
+<div class="section">
+<div class="section-heading"><h2 id="tickets-heading" tabindex="-1">Choose your date</h2><p>Example performances · January 2027</p></div>
+<div class="date-options" role="group" aria-label="Example performance dates">
+<label class="option"><input type="radio" name="date" value="0" checked><span class="option-box"><span class="weekday">Thu · Jan</span><span class="day">7</span><span class="time">8:00 PM</span></span></label>
+<label class="option"><input type="radio" name="date" value="1"><span class="option-box"><span class="weekday">Fri · Jan</span><span class="day">8</span><span class="time">8:00 PM</span></span></label>
+<label class="option"><input type="radio" name="date" value="2"><span class="option-box"><span class="weekday">Sat · Jan</span><span class="day">9</span><span class="time">8:00 PM</span></span></label>
+</div>
+<div class="qty-row"><div><h3>How many tickets?</h3><p>Ages 16 and up</p></div><div class="counter" aria-label="Ticket quantity"><button type="button" id="minus" aria-label="Remove one ticket">−</button><output id="qty" aria-live="polite">2</output><button type="button" id="plus" aria-label="Add one ticket">+</button></div></div>
+</div>
+<div class="section"><div class="section-heading"><div><h2>Choose your section</h2><p class="section-intro">Section only · No individual seat selection</p></div><p>Sample price per ticket</p></div>
+<div class="seat-grid">
+<div class="map"><img src="/images/seating-charts/carrot-top/carrot-top-atrium-showroom-seating-chart.svg" alt="Atrium Showroom seating chart with Reserved 1 through Reserved 4; stage at the bottom"><small>Section reference · Stage at the bottom</small><button type="button" id="open-map">View larger chart</button></div>
+<div class="section-options" role="group" aria-label="Seating sections">
+<label class="option seat-option" style="--swatch:#ff2e7e"><input type="radio" name="seat" value="0"><span class="option-box"><span class="stripe"></span><span><span class="seat-name">Reserved 1</span><span class="seat-desc">Closest to the stage</span></span><span class="seat-price"><b>$105</b><small>per ticket</small></span></span></label>
+<label class="option seat-option" style="--swatch:#7c3aed"><input type="radio" name="seat" value="1" checked><span class="option-box"><span class="stripe"></span><span><span class="seat-name">Reserved 2</span><span class="seat-desc">See the details and the whole stage</span><span class="pick">Sidekick Sweet Spot</span></span><span class="seat-price"><b>$85</b><small>per ticket</small></span></span></label>
+<label class="option seat-option" style="--swatch:#0fb5c9"><input type="radio" name="seat" value="2"><span class="option-box"><span class="stripe"></span><span><span class="seat-name">Reserved 3</span><span class="seat-desc">Farther back, full-stage view</span></span><span class="seat-price"><b>$72</b><small>per ticket</small></span></span></label>
+<label class="option seat-option" style="--swatch:#159b8c"><input type="radio" name="seat" value="3"><span class="option-box"><span class="stripe"></span><span><span class="seat-name">Reserved 4</span><span class="seat-desc">Back of the room</span></span><span class="seat-price"><b>$62</b><small>per ticket</small></span></span></label>
+</div></div>
+<div class="pick-tip"><span class="cactus" aria-hidden="true">🌵</span><div><strong>Kris's pick: Reserved 2</strong><p>Close enough to catch the little details on the props, far enough back to see the whole stage.</p></div></div>
+</div>
+</section>
+<section class="panel" id="checkout" aria-labelledby="checkout-heading" hidden>
+<div class="section"><div class="section-heading"><h2 id="checkout-heading" tabindex="-1">Contact details</h2><button type="button" class="light-btn" id="edit">← Edit tickets</button></div><p class="checkout-intro">Pre-filled sample information for the checkout preview.</p>
+<div class="fields">
+<label class="field"><span>First name</span><input value="Jamie" readonly tabindex="-1" autocomplete="off"></label>
+<label class="field"><span>Last name</span><input value="Example" readonly tabindex="-1" autocomplete="off"></label>
+<label class="field wide"><span>Email address</span><input value="jamie@example.com" readonly tabindex="-1" autocomplete="off"></label>
+</div></div>
+<div class="section"><div class="section-heading"><h2>Payment details</h2><span class="pick">Test card</span></div><p class="checkout-intro">A realistic checkout layout, without any payment processor.</p><div class="fields">
+<label class="field wide"><span>Name on card</span><input value="Jamie Example" readonly tabindex="-1" autocomplete="off"></label>
+<label class="field wide"><span class="payment-label">Card number <b class="visa">VISA</b></span><input value="4242 4242 4242 4242" readonly tabindex="-1" autocomplete="off" inputmode="none"></label>
+<label class="field"><span>Expiration</span><input value="12 / 30" readonly tabindex="-1" autocomplete="off" inputmode="none"></label>
+<label class="field"><span>Security code</span><input value="123" readonly tabindex="-1" autocomplete="off" inputmode="none"></label>
+<label class="field wide"><span>Billing ZIP code</span><input value="89119" readonly tabindex="-1" autocomplete="off" inputmode="none"></label>
+</div><div class="demo-payment"><strong>No charge will be made.</strong> The test details are locked to prevent entry of real payment or personal information. Nothing is sent or stored.</div></div>
+</section>
+<section class="panel confirm" id="confirmation" aria-labelledby="confirm-heading" hidden><div class="confirm-check" aria-hidden="true">✓</div><h2 id="confirm-heading" tabindex="-1">You're all set.</h2><p>Your simulated booking is complete. No money changed hands and no ticket or email was issued.</p>
+<div class="ticket"><div class="ticket-head"><h3>Carrot Top</h3><span>Demo receipt</span></div><div class="ticket-data">
+<div><small>Performance</small><strong id="receipt-date">Jan 7, 2027 · 8:00 PM</strong></div>
+<div><small>Venue</small><strong>Atrium Showroom · Luxor</strong></div>
+<div><small>Seating section</small><strong id="receipt-seat">Reserved 2</strong></div>
+<div><small>Tickets</small><strong id="receipt-qty">2</strong></div>
+<div><small>Example total</small><strong id="receipt-total">$170.00</strong></div>
+<div><small>Reference</small><strong>VS-DEMO-4242</strong></div>
+</div><div class="ticket-foot">Sample only — not valid for entry. No seat assignments or reservations were made.</div></div>
+</section>
+</div>
+<aside class="side" aria-label="Order review">
+<div class="summary"><div class="summary-head"><h2>Order summary</h2><span>Demo</span></div><div class="summary-body">
+<div class="mini-show"><img src="/images/product-photos/carrot-top/carrot-top-show-2.jpg" alt=""><div><h3>Carrot Top</h3><p>Luxor Las Vegas<br>Atrium Showroom</p></div></div>
+<div class="order-line"><span>Date &amp; time</span><b id="sum-date">Thu, Jan 7, 2027<br>8:00 PM</b></div>
+<div class="order-line"><span>Section</span><b id="sum-seat">Reserved 2</b></div>
+<div class="order-line"><span>Tickets</span><b id="sum-qty">2 tickets</b></div>
+<hr class="divider">
+<div class="price-detail"><span id="sum-line">2 × $85.00</span><b id="sum-subtotal">$170.00</b></div>
+<div class="price-detail"><span>Additional fees (demo)</span><b>$0.00</b></div>
+<hr class="divider">
+<div class="total"><b>Example total</b><span class="amount" id="total" aria-live="polite">$170.00</span></div>
+<p class="summary-sub">USD · Illustrative all-in pricing</p>
+<button class="primary" type="button" id="desktop-action">Continue to checkout <span aria-hidden="true">→</span></button>
+<p class="summary-note" id="summary-note">You're trying a booking concept, not reserving real tickets.</p>
+</div></div>
+<p class="aside-note">For the real show and verified booking options, <a href="/shows/comedy/carrot-top/" style="text-decoration:underline;font-weight:700">visit the Carrot Top guide.</a></p>
+</aside>
+</main>
+<div class="mobile-cta"><div class="mobile-total"><small>Example total</small><strong id="mobile-total">$170.00</strong></div><button class="primary" type="button" id="mobile-action">Continue to checkout <span aria-hidden="true">→</span></button></div>
+<footer class="footer"><div class="wrap footline"><span>Vegas Sidekick · Checkout design experiment</span><span>·</span><a href="/shows/comedy/carrot-top/">Return to the real show page</a></div></footer>
+<dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title"><div class="dialog-head"><span id="map-title">Atrium Showroom section chart</span><button type="button" id="close-map">Close</button></div><img src="/images/seating-charts/carrot-top/carrot-top-atrium-showroom-seating-chart.svg" alt="Full seating section chart for the Atrium Showroom at Luxor"></dialog>
+<script>
+(function(){
+  'use strict';
+  const dates=[
+    {label:'Thu, Jan 7, 2027',receipt:'Jan 7, 2027'},
+    {label:'Fri, Jan 8, 2027',receipt:'Jan 8, 2027'},
+    {label:'Sat, Jan 9, 2027',receipt:'Jan 9, 2027'}
+  ];
+  const seats=[
+    {name:'Reserved 1',price:10500},
+    {name:'Reserved 2',price:8500},
+    {name:'Reserved 3',price:7200},
+    {name:'Reserved 4',price:6200}
+  ];
+  const state={date:0,seat:1,quantity:2,step:1};
+  const $=id=>document.getElementById(id);
+  const currency=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+  const cost=()=>seats[state.seat].price*state.quantity;
+  const actions=[$('desktop-action'),$('mobile-action')];
+  function sync(){
+    const seat=seats[state.seat],date=dates[state.date],qty=state.quantity,money=currency(cost());
+    $('qty').textContent=qty;
+    $('minus').disabled=qty<=1;$('plus').disabled=qty>=8;
+    $('sum-date').replaceChildren(document.createTextNode(date.label),document.createElement('br'),document.createTextNode('8:00 PM'));
+    $('sum-seat').textContent=seat.name;
+    $('sum-qty').textContent=qty+' '+(qty===1?'ticket':'tickets');
+    $('sum-line').textContent=qty+' × '+currency(seat.price);
+    $('sum-subtotal').textContent=money;
+    $('total').textContent=money;$('mobile-total').textContent=money;
+    $('receipt-date').textContent=date.receipt+' · 8:00 PM';
+    $('receipt-seat').textContent=seat.name;
+    $('receipt-qty').textContent=qty;
+    $('receipt-total').textContent=money;
+    document.querySelectorAll('[name=date]').forEach(el=>el.checked=Number(el.value)===state.date);
+    document.querySelectorAll('[name=seat]').forEach(el=>el.checked=Number(el.value)===state.seat);
+    const text=state.step===1?'Continue to checkout →':state.step===2?'Place demo order →':'Start over ↺';
+    actions.forEach(el=>el.textContent=text);
+    $('summary-note').textContent=state.step===2?'Simulated payment only. No money will be charged.':state.step===3?'Demo complete. No tickets were issued.':'You’re trying a booking concept, not reserving real tickets.';
+  }
+  function stepTo(n){
+    if(n<1||n>3)return;
+    state.step=n;
+    ['tickets','checkout','confirmation'].forEach((id,index)=>$(id).hidden=index!==n-1);
+    document.querySelectorAll('[data-step]').forEach(el=>{
+      const index=Number(el.dataset.step);
+      el.classList.toggle('current',index===n);
+      el.classList.toggle('done',index<n);
+      if(index===n)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+      el.querySelector('.bubble').textContent=index<n?'✓':index;
+    });
+    sync();
+    const heading=$(['tickets-heading','checkout-heading','confirm-heading'][n-1]);
+    heading.focus({preventScroll:true});
+    const top=$('main').getBoundingClientRect().top+window.scrollY-12;
+    window.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  function next(){
+    if(state.step===1){stepTo(2);return}
+    if(state.step===2){stepTo(3);return}
+    Object.assign(state,{date:0,seat:1,quantity:2});stepTo(1);
+  }
+  $('minus').addEventListener('click',()=>{state.quantity=Math.max(1,state.quantity-1);sync()});
+  $('plus').addEventListener('click',()=>{state.quantity=Math.min(8,state.quantity+1);sync()});
+  document.querySelectorAll('[name=date]').forEach(el=>el.addEventListener('change',()=>{if(el.checked){state.date=Number(el.value);sync()}}));
+  document.querySelectorAll('[name=seat]').forEach(el=>el.addEventListener('change',()=>{if(el.checked){state.seat=Number(el.value);sync()}}));
+  actions.forEach(el=>el.addEventListener('click',next));
+  $('edit').addEventListener('click',()=>stepTo(1));
+  $('open-map').addEventListener('click',()=>$('map-dialog').showModal());
+  $('close-map').addEventListener('click',()=>$('map-dialog').close());
+  $('map-dialog').addEventListener('click',event=>{if(event.target===$('map-dialog'))$('map-dialog').close()});
+  sync();
+})();
+</script>
+</body>
+</html>
